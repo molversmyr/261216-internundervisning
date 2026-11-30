@@ -1766,3 +1766,102 @@ body.impress-on-overview .step:not(#overview):hover {
 #bio-notes code {
   overflow-wrap: anywhere;
 }
+
+/* Phred / ASCII reference table on the sequencing slide. */
+.qscore-open {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  margin: 0 0 12px;
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  color: var(--cyan);
+  background: rgba(0, 242, 254, 0.07);
+  font: 14px var(--font-mono);
+  cursor: pointer;
+}
+.qscore-open:hover {
+  background: rgba(0, 242, 254, 0.14);
+}
+#qscore-dialog {
+  width: min(900px, 90vw);
+  max-height: 86vh;
+  margin: auto;
+  padding: 28px 32px;
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  background: #0d1626;
+  color: var(--text-main);
+  font: 17px/1.5 var(--font-sans);
+}
+#qscore-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+#qscore-dialog .qscore-close {
+  float: right;
+}
+#qscore-dialog h2 {
+  font-size: 27px;
+  margin: 10px 100px 12px 0;
+}
+#qscore-dialog p {
+  margin: 12px 0;
+  color: var(--text-muted);
+}
+#qscore-dialog a {
+  color: var(--cyan);
+}
+.qscore-formulas {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding: 12px;
+  color: var(--cyan);
+  font-size: 22px;
+}
+.qscore-table-wrap {
+  max-height: 48vh;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+.qscore-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.qscore-table th,
+.qscore-table td {
+  padding: 6px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.qscore-table thead {
+  position: sticky;
+  top: 0;
+  background: #142038;
+  color: var(--cyan);
+}
+.qscore-table tbody th {
+  color: var(--text-main);
+}
+.qscore-table code {
+  color: var(--green);
+  font-size: 18px;
+}
+.ascii-code {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.qscore-footnote {
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .qscore-formulas {
+    flex-direction: column;
+    gap: 8px;
+  }
+  #qscore-dialog {
+    padding: 20px;
+  }
+}

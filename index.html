@@ -272,7 +272,7 @@
         <ul>
           <li>Low tumour content and damaged material can reduce the ability to detect a variant.</li>
           <li><strong>Computational analysis cannot reliably recover information that was never measured.</strong></li>
-          <li>The cell diagram is schematic rather than a histological image.</li>
+          <!-- <li>The cell diagram is schematic rather than a histological image.</li> -->
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
@@ -292,6 +292,8 @@
       </div>
       <img class="bio-figure" src="./assets/sequencing-reads.svg"
         alt="Short DNA sequences and a simplified four-line FASTQ record with sequence and quality characters.">
+      <button type="button" class="qscore-open" aria-haspopup="dialog" aria-controls="qscore-dialog">View Phred / ASCII
+        quality table</button>
       <div class="callout info">
         <div class="callout-content">
           <strong>FASTQ: nucleotide sequence + a quality score for each base call.</strong>The sequencer’s signals are
@@ -310,7 +312,8 @@
           <li>Illumina instrument-level output can be BCL, which is converted into FASTQ for downstream analysis.</li>
           <li>The displayed read and quality string are synthetic, shortened examples.</li>
         </ul>
-        <h4>Phred quality scores</h4>
+        <h4>Phred quality scores (<a href="https://www.drive5.com/usearch/manual/qscores.gif" target="_blank"
+            rel="noopener">Q scores &harr; ASCII Table</a>)</h4>
         <ul>
           <li><strong>P</strong> is the base caller’s estimated probability that a base call is incorrect.</li>
           <li><strong>Higher Q means a lower estimated error probability.</strong> These scores concern base calls, not
@@ -719,7 +722,8 @@
         <h4>Reading the transcript</h4>
         <ul>
           <li><code>$</code> marks the shell prompt; the following text is a command. Lines beginning with
-            <code>#</code> are comments. Other lines show example output.</li>
+            <code>#</code> are comments. Other lines show example output.
+          </li>
           <li><code>R1</code> and <code>R2</code> are paired-end read files. All identifiers, file sizes and results are
             synthetic.</li>
         </ul>
@@ -847,7 +851,8 @@
         </ul>
         <h4>3. Open a remote session</h4>
         <p><code>ssh analyst@hpc.example</code> opens an interactive session on the HPC login node. The subsequent
-          <code>cd</code>, checksum and sample-sheet commands run on that system.</p>
+          <code>cd</code>, checksum and sample-sheet commands run on that system.
+        </p>
         <h4>4. Verify the transferred files</h4>
         <p><code>sha256sum -c checksums.sha256</code> compares the destination files against the manifest created at the
           source. <strong>Matching hashes verify file contents, not sample identity or biological quality.</strong></p>
@@ -971,7 +976,8 @@
           <li><code>#!/usr/bin/env bash</code> selects Bash as the script interpreter.</li>
           <li><code>#SBATCH</code> lines are instructions read by Slurm: <code>--job-name</code> labels the job,
             <code>--cpus-per-task=2</code> requests two CPUs, <code>--mem=4G</code> requests memory, and
-            <code>--time=04:00:00</code> sets a four-hour runtime limit.</li>
+            <code>--time=04:00:00</code> sets a four-hour runtime limit.
+          </li>
           <li><code>--output=logs/panel-%j.log</code> sets the log path; Slurm replaces <code>%j</code> with the job ID.
           </li>
           <li>These requests cover the <strong>Nextflow controller</strong>. The configured Slurm profile submits
@@ -1358,6 +1364,7 @@
       });
       // Capture before impress.js: a modal terminal must not navigate the deck.
       window.addEventListener('keydown', function (event) {
+        if (document.getElementById('qscore-dialog').open) { event.stopImmediatePropagation(); return; }
         if (document.getElementById('bio-notes').open) return;
         const toggle = event.key.toLowerCase() === 'e' && !event.ctrlKey && !event.metaKey && !event.altKey;
         if (expandedTerminal) {
@@ -1546,6 +1553,297 @@
       dialog.showModal();
     }, true);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('impress').dataset.transitionDuration = '0';
+  </script>
+
+  <dialog id="qscore-dialog" aria-labelledby="qscore-title">
+    <button type="button" class="hud-btn qscore-close">Close</button>
+    <h2 id="qscore-title">Phred quality scores and FASTQ characters</h2>
+    <p>For a Phred+33 FASTQ record, the ASCII code is <strong>Q + 33</strong>. The quality character encodes the
+      estimated probability that the corresponding base call is incorrect.</p>
+    <div class="qscore-formulas"><span><var>Q</var> = −10
+        log<sub>10</sub>(<var>P</var><sub>error</sub>)</span><span>ASCII = <var>Q</var> + 33</span></div>
+    <div class="qscore-table-wrap" tabindex="0" aria-label="Scrollable Phred quality score table">
+      <table class="qscore-table">
+        <thead>
+          <tr>
+            <th scope="col">Q score</th>
+            <th scope="col">P<sub>error</sub></th>
+            <th scope="col">Phred score</th>
+            <th scope="col">ASCII character</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">0</th>
+            <td>1</td>
+            <td>0</td>
+            <td><code>!</code> <span class="ascii-code">(33)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">1</th>
+            <td>0.794</td>
+            <td>1</td>
+            <td><code>&quot;</code> <span class="ascii-code">(34)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>0.631</td>
+            <td>2</td>
+            <td><code>#</code> <span class="ascii-code">(35)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>0.501</td>
+            <td>3</td>
+            <td><code>$</code> <span class="ascii-code">(36)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">4</th>
+            <td>0.398</td>
+            <td>4</td>
+            <td><code>%</code> <span class="ascii-code">(37)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">5</th>
+            <td>0.316</td>
+            <td>5</td>
+            <td><code>&amp;</code> <span class="ascii-code">(38)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">6</th>
+            <td>0.251</td>
+            <td>6</td>
+            <td><code>&#x27;</code> <span class="ascii-code">(39)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">7</th>
+            <td>0.2</td>
+            <td>7</td>
+            <td><code>(</code> <span class="ascii-code">(40)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">8</th>
+            <td>0.158</td>
+            <td>8</td>
+            <td><code>)</code> <span class="ascii-code">(41)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">9</th>
+            <td>0.126</td>
+            <td>9</td>
+            <td><code>*</code> <span class="ascii-code">(42)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">10</th>
+            <td>0.1</td>
+            <td>10</td>
+            <td><code>+</code> <span class="ascii-code">(43)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">11</th>
+            <td>0.0794</td>
+            <td>11</td>
+            <td><code>,</code> <span class="ascii-code">(44)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">12</th>
+            <td>0.0631</td>
+            <td>12</td>
+            <td><code>-</code> <span class="ascii-code">(45)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">13</th>
+            <td>0.0501</td>
+            <td>13</td>
+            <td><code>.</code> <span class="ascii-code">(46)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">14</th>
+            <td>0.0398</td>
+            <td>14</td>
+            <td><code>/</code> <span class="ascii-code">(47)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">15</th>
+            <td>0.0316</td>
+            <td>15</td>
+            <td><code>0</code> <span class="ascii-code">(48)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">16</th>
+            <td>0.0251</td>
+            <td>16</td>
+            <td><code>1</code> <span class="ascii-code">(49)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">17</th>
+            <td>0.02</td>
+            <td>17</td>
+            <td><code>2</code> <span class="ascii-code">(50)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">18</th>
+            <td>0.0158</td>
+            <td>18</td>
+            <td><code>3</code> <span class="ascii-code">(51)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">19</th>
+            <td>0.0126</td>
+            <td>19</td>
+            <td><code>4</code> <span class="ascii-code">(52)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">20</th>
+            <td>0.01</td>
+            <td>20</td>
+            <td><code>5</code> <span class="ascii-code">(53)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">21</th>
+            <td>0.00794</td>
+            <td>21</td>
+            <td><code>6</code> <span class="ascii-code">(54)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">22</th>
+            <td>0.00631</td>
+            <td>22</td>
+            <td><code>7</code> <span class="ascii-code">(55)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">23</th>
+            <td>0.00501</td>
+            <td>23</td>
+            <td><code>8</code> <span class="ascii-code">(56)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">24</th>
+            <td>0.00398</td>
+            <td>24</td>
+            <td><code>9</code> <span class="ascii-code">(57)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">25</th>
+            <td>0.00316</td>
+            <td>25</td>
+            <td><code>:</code> <span class="ascii-code">(58)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">26</th>
+            <td>0.00251</td>
+            <td>26</td>
+            <td><code>;</code> <span class="ascii-code">(59)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">27</th>
+            <td>0.002</td>
+            <td>27</td>
+            <td><code>&lt;</code> <span class="ascii-code">(60)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">28</th>
+            <td>0.00158</td>
+            <td>28</td>
+            <td><code>=</code> <span class="ascii-code">(61)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">29</th>
+            <td>0.00126</td>
+            <td>29</td>
+            <td><code>&gt;</code> <span class="ascii-code">(62)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">30</th>
+            <td>0.001</td>
+            <td>30</td>
+            <td><code>?</code> <span class="ascii-code">(63)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">31</th>
+            <td>7.94e-04</td>
+            <td>31</td>
+            <td><code>@</code> <span class="ascii-code">(64)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">32</th>
+            <td>6.31e-04</td>
+            <td>32</td>
+            <td><code>A</code> <span class="ascii-code">(65)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">33</th>
+            <td>5.01e-04</td>
+            <td>33</td>
+            <td><code>B</code> <span class="ascii-code">(66)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">34</th>
+            <td>3.98e-04</td>
+            <td>34</td>
+            <td><code>C</code> <span class="ascii-code">(67)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">35</th>
+            <td>3.16e-04</td>
+            <td>35</td>
+            <td><code>D</code> <span class="ascii-code">(68)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">36</th>
+            <td>2.51e-04</td>
+            <td>36</td>
+            <td><code>E</code> <span class="ascii-code">(69)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">37</th>
+            <td>2.00e-04</td>
+            <td>37</td>
+            <td><code>F</code> <span class="ascii-code">(70)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">38</th>
+            <td>1.58e-04</td>
+            <td>38</td>
+            <td><code>G</code> <span class="ascii-code">(71)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">39</th>
+            <td>1.26e-04</td>
+            <td>39</td>
+            <td><code>H</code> <span class="ascii-code">(72)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">40</th>
+            <td>1.00e-04</td>
+            <td>40</td>
+            <td><code>I</code> <span class="ascii-code">(73)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">41</th>
+            <td>7.94e-05</td>
+            <td>41</td>
+            <td><code>J</code> <span class="ascii-code">(74)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="qscore-footnote">The table shows Q scores 0–41 (ASCII 33–74). Actual sequencer output ranges and
+      quality-score distributions depend on platform and analysis settings. <a
+        href="https://www.drive5.com/usearch/manual/qscores.gif" target="_blank" rel="noopener">View the referenced
+        chart</a>.</p>
+  </dialog>
+
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('qscore-dialog');
+      document.querySelector('.qscore-open').addEventListener('click', function () { dialog.showModal(); });
+      document.querySelector('.qscore-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
   </script>
 </body>
 
