@@ -240,6 +240,7 @@ body.impress-on-overview .step:hover {
 
 .slide-title .gradient-text {
   background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 100%);
+  /* background: linear-gradient(135deg, #ffffff 30%, #85FF66 100%); */
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
