@@ -148,6 +148,90 @@
            IMPRESS.JS 3D CANVAS & SLIDES (16 content slides + overview)
            ========================================================================== -->
   <main id="impress" data-transition-duration="1000" data-width="1920" data-height="1080">
+    <section id="title" data-hud-title="Large Gene Panels: Bioinformatics" class="step" data-x="0" data-y="0"
+      data-z="1500" data-rotate-y="0" data-rotate-z="0">
+      <div class="title-zoom-scene">
+        <div class="slide-header">
+          <div class="eyebrow-container">
+            <span class="eyebrow">
+              🏥 Stavanger University Hospital
+            </span>
+            <span class="eyebrow purple">
+              Department of Pathology
+            </span>
+            <span class="dna-badge">
+              December 16<sup>th</sup>, 2026
+            </span>
+          </div>
+          <h1 class="intro-hero-title">
+            Large Gene Panels: <span class="gradient-text">Advantages &amp; Disadvantages</span>
+            <br><span class="intro-hero-subtitle">from Bench to <strong>Bioinformatics</strong></span>
+          </h1>
+          <div class="presenter-badge-container">
+            <div class="presenter-pill bench handoff-card bench-presenter-badge">
+              <span>
+                🔬
+              </span>
+              <span>
+                <strong>
+                  Sigmund Sperstad, PhD
+                </strong>
+                · Molecular Biologist
+              </span>
+            </div>
+            <div class="presenter-pill bioinfo handoff-card bioinfo-presenter-badge">
+              <span>
+                💻
+              </span>
+              <span>
+                <strong>
+                  Håvard Molversmyr, MSc
+                </strong>
+                · Bioinformatician
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2 title-handoff-grid">
+          <div class="card highlight-magenta handoff-card bench-card">
+            <div class="card-title">
+              <span class="icon">
+                ◆
+              </span>
+              Bench perspective
+            </div>
+            <div class="card-body">
+              Sigmund has shown us how the panel is made and what the bench can reveal. The reads are ready; I’ll take
+              it
+              from here and show what the computer can (and cannot) tell us.
+            </div>
+          </div>
+          <div class="card highlight-cyan handoff-card bioinfo-card">
+            <div class="card-title">
+              <span class="icon">
+                ◆
+              </span>
+              Bioinformatics perspective
+            </div>
+            <div class="card-body">
+              Thanks, Sigmund—excellent bench work. I’ll take the files from here and turn them into evidence.
+            </div>
+            <div class="bioinfo-portal" aria-hidden="true"><span>READS</span><b>→</b><span>INSIGHT</span></div>
+          </div>
+        </div>
+        <div class="callout info callout-compact together-card">
+          <span class="callout-icon">
+            💡
+          </span>
+          <div class="callout-content">
+            <strong>
+              Together
+            </strong>
+            We validate the complete test, investigate discordant results and improve quality across the whole pathway.
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="intro" data-hud-title="Bioinformatics in the specimen journey" class="step" data-x="0" data-y="0"
       data-z="0" data-rotate-y="0">
       <div class="slide-header">
@@ -1363,6 +1447,24 @@
       });
       // Capture before impress.js: a modal terminal must not navigate the deck.
       window.addEventListener('keydown', function (event) {
+        if (previousHandoffKeys.has(event.code)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        if (['ArrowLeft', 'PageUp'].includes(event.key) && isTitleSlideCurrent() && handoffStage > 0) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          previousHandoffKeys.add(event.code);
+          if (!event.repeat) resetTitleHandoff();
+          return;
+        }
+        if ([' ', 'ArrowRight', 'PageDown'].includes(event.key) && (isTitleSlideCurrent() || handoffBusy)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (!event.repeat) advancePresentation();
+          return;
+        }
         if (document.getElementById('qscore-dialog').open) { event.stopImmediatePropagation(); return; }
         if (document.getElementById('bio-notes').open) return;
         const toggle = event.key.toLowerCase() === 'e' && !event.ctrlKey && !event.metaKey && !event.altKey;
@@ -1382,6 +1484,19 @@
           event.stopImmediatePropagation();
           terminalKeys.add(event.code);
           if (!event.repeat) toggleTerminal(frame);
+        }
+      }, true);
+      // impress.js advances on keyup too; consume the release on the title slide.
+      window.addEventListener('keyup', function (event) {
+        if (previousHandoffKeys.has(event.code)) {
+          previousHandoffKeys.delete(event.code);
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        if ([' ', 'ArrowRight', 'PageDown'].includes(event.key) && (isTitleSlideCurrent() || handoffBusy)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
         }
       }, true);
       window.addEventListener('keyup', function (event) {
@@ -1427,6 +1542,7 @@
         var activeStep = event.target;
         var stepId = activeStep.id;
         var stepIndex = steps.indexOf(activeStep);
+        if (stepId === 'title' || stepId === 'intro') resetTitleHandoff();
 
         // Body class for overview mode
         if (stepId === 'overview') {
@@ -1456,9 +1572,63 @@
         });
       });
 
+      // The title slide uses two deliberate advances for the speaker handoff.
+      let handoffStage = 0;
+      let handoffBusy = false;
+      let zoomAnimationEnd = null;
+      const previousHandoffKeys = new Set();
+      const titleSlide = document.getElementById('title');
+      const titleZoomScene = titleSlide.querySelector('.title-zoom-scene');
+      function resetTitleHandoff() {
+        if (zoomAnimationEnd) {
+          titleZoomScene.removeEventListener('animationend', zoomAnimationEnd);
+          zoomAnimationEnd = null;
+        }
+        handoffStage = 0;
+        handoffBusy = false;
+        document.body.classList.remove('handoff-stage-one');
+        document.body.classList.remove('handoff-zoom-through');
+        btnNext.setAttribute('aria-label', 'Next slide');
+      }
+      function isTitleSlideCurrent() {
+        // impress.js exposes the current step through its `.active` class;
+        // its public API does not provide a currentStep() method.
+        return titleSlide.classList.contains('active') || document.body.classList.contains('impress-on-title');
+      }
+      function advancePresentation() {
+        if (handoffBusy) return;
+        if (!isTitleSlideCurrent()) { api.next(); return; }
+        if (handoffStage === 0) {
+          handoffStage = 1;
+          document.body.classList.add('handoff-stage-one');
+          btnNext.setAttribute('aria-label', 'Zoom through bioinformatics card to first content slide');
+          return;
+        }
+        handoffBusy = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          api.goto('intro', 0);
+          return;
+        }
+        const sceneRect = titleZoomScene.getBoundingClientRect();
+        const wordRect = titleSlide.querySelector('.intro-hero-subtitle strong').getBoundingClientRect();
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-x', `${((wordRect.left + wordRect.width / 2 - sceneRect.left) / sceneRect.width) * 100}%`);
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-y', `${((wordRect.top + wordRect.height / 2 - sceneRect.top) / sceneRect.height) * 100}%`);
+        zoomAnimationEnd = function (event) {
+          if (event.target !== titleZoomScene || event.animationName !== 'handoff-title-zoom') return;
+          titleZoomScene.removeEventListener('animationend', zoomAnimationEnd);
+          zoomAnimationEnd = null;
+          api.goto('intro', 0);
+        };
+        titleZoomScene.addEventListener('animationend', zoomAnimationEnd);
+        document.body.classList.add('handoff-zoom-through');
+      }
+
       // HUD Button Listeners
-      btnPrev.addEventListener('click', function () { api.prev(); });
-      btnNext.addEventListener('click', function () { api.next(); });
+      btnPrev.addEventListener('click', function () {
+        if (isTitleSlideCurrent() && handoffStage > 0) resetTitleHandoff();
+        else api.prev();
+      });
+      btnNext.addEventListener('click', function () { advancePresentation(); });
       btnOverview.addEventListener('click', function () { api.goto('overview'); });
 
       // Toggle HUD visibility (H key or eye button)
