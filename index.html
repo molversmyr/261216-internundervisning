@@ -1611,8 +1611,15 @@
         }
         const sceneRect = titleZoomScene.getBoundingClientRect();
         const wordRect = titleSlide.querySelector('.intro-hero-subtitle strong').getBoundingClientRect();
-        titleZoomScene.style.setProperty('--handoff-zoom-origin-x', `${((wordRect.left + wordRect.width / 2 - sceneRect.left) / sceneRect.width) * 100}%`);
-        titleZoomScene.style.setProperty('--handoff-zoom-origin-y', `${((wordRect.top + wordRect.height / 2 - sceneRect.top) / sceneRect.height) * 100}%`);
+        const focusX = wordRect.left + wordRect.width / 2;
+        const focusY = wordRect.top + wordRect.height / 2;
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-x', `${((focusX - sceneRect.left) / sceneRect.width) * 100}%`);
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-y', `${((focusY - sceneRect.top) / sceneRect.height) * 100}%`);
+        document.querySelectorAll('#presentation-hud .hud-brand, #presentation-hud .hud-top-right').forEach(function (panel) {
+          const panelRect = panel.getBoundingClientRect();
+          panel.style.setProperty('--handoff-panel-origin-x', `${focusX - panelRect.left}px`);
+          panel.style.setProperty('--handoff-panel-origin-y', `${focusY - panelRect.top}px`);
+        });
         zoomAnimationEnd = function (event) {
           if (event.target !== titleZoomScene || event.animationName !== 'handoff-title-zoom') return;
           titleZoomScene.removeEventListener('animationend', zoomAnimationEnd);

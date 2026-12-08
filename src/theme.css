@@ -1914,6 +1914,19 @@ body.handoff-zoom-through #title .title-zoom-scene {
     );
   will-change: transform;
 }
+body.handoff-zoom-through #presentation-hud .hud-brand,
+body.handoff-zoom-through #presentation-hud .hud-top-right {
+  transform-origin: var(--handoff-panel-origin-x, center)
+    var(--handoff-panel-origin-y, center);
+  animation:
+    handoff-title-zoom var(--handoff-zoom-duration) var(--handoff-zoom-easing)
+      forwards,
+    handoff-title-fade var(--handoff-zoom-fade-duration) ease-out
+      calc(var(--handoff-zoom-duration) - var(--handoff-zoom-fade-duration))
+      forwards;
+  pointer-events: none;
+  will-change: transform;
+}
 @keyframes handoff-title-zoom {
   to {
     transform: scale(var(--handoff-zoom-scale));
