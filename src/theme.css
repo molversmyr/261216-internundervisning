@@ -934,6 +934,18 @@ body.impress-on-overview .step:hover {
   gap: 12px;
 }
 
+.hud-controls-top.hud-controls-stacked {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.hud-controls-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .hud-btn {
   background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(12px);
@@ -960,6 +972,61 @@ body.impress-on-overview .step:hover {
   border-color: var(--cyan);
   color: var(--cyan);
   background: rgba(0, 242, 254, 0.1);
+}
+
+#hud-btn-captions.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 242, 254, 0.12);
+}
+
+#hud-btn-captions:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.live-caption-output {
+  position: fixed;
+  z-index: 12000;
+  left: 50%;
+  bottom: clamp(72px, 8vh, 120px);
+  width: min(84vw, 1500px);
+  max-height: 30vh;
+  transform: translateX(-50%);
+  padding: clamp(14px, 1.6vw, 28px) clamp(20px, 2.4vw, 42px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(5, 10, 20, 0.92);
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: clamp(24px, 2.5vw, 44px);
+  font-weight: 650;
+  line-height: 1.28;
+  text-align: center;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.live-caption-output[hidden] {
+  display: none;
+}
+
+.live-caption-output.is-message {
+  width: min(82vw, 1000px);
+  padding: 14px 22px;
+  font-size: clamp(18px, 1.5vw, 26px);
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .live-caption-output {
+    bottom: 64px;
+    width: 92vw;
+    border-radius: 12px;
+  }
 }
 
 /* Bottom HUD Controls */
