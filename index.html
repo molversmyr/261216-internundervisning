@@ -57,23 +57,46 @@
             Presentation Title
           </span>
         </div>
-        <div class="hud-controls-top">
-          <button id="hud-btn-shortcuts" class="hud-btn" title="View Keyboard Shortcuts (or press ?)">
-            <span>
-              ⌨
-            </span>
-            <span>
-              Help
-            </span>
-          </button>
-          <button id="hud-btn-fullscreen" class="hud-btn" title="Toggle Fullscreen (F)">
-            <span>
-              ⛶
-            </span>
-            <span>
-              Fullscreen
-            </span>
-          </button>
+        <div class="hud-controls-top hud-controls-stacked">
+          <div class="hud-controls-main">
+            <button id="hud-btn-shortcuts" class="hud-btn" title="View Keyboard Shortcuts (or press ?)">
+              <span>
+                ⌨
+              </span>
+              <span>
+                Help
+              </span>
+            </button>
+            <button id="hud-btn-fullscreen" class="hud-btn" title="Toggle Fullscreen (F)">
+              <span>
+                ⛶
+              </span>
+              <span>
+                Fullscreen
+              </span>
+            </button>
+          </div>
+          <div class="hud-caption-controls">
+            <button id="hud-btn-captions" class="hud-btn" type="button" aria-pressed="false"
+              aria-label="Start Norsk live captions" title="Start Norsk live captions (C)">
+              <span aria-hidden="true">CC</span>
+              <span>Captions</span>
+            </button>
+            <label class="caption-language-control" for="caption-language-select">
+              <span>Language</span>
+              <select id="caption-language-select" aria-label="Caption recognition language">
+                <option value="nb-NO" selected>Norsk</option>
+                <option value="en-US">English</option>
+              </select>
+            </label>
+            <!-- Optional visibility control. Auto-hide stays enabled when this block is commented out.
+            Uncomment the checkbox block below to let users turn the behavior off. -->
+            <!-- <label class="caption-silence-control" for="caption-hide-on-silence">
+              <input id="caption-hide-on-silence" type="checkbox" checked>
+              <span>Hide after 5s silence</span>
+            </label> -->
+
+          </div>
         </div>
       </div>
     </div>
@@ -141,6 +164,8 @@
         </button>
       </div>
     </div>
+  </div>
+  <div id="live-caption-output" class="live-caption-output" role="status" aria-live="polite" aria-atomic="true" hidden>
   </div>
   <!-- ==========================================================================
            IMPRESS.JS 3D CANVAS & SLIDES (13-Slide Starter Deck)
@@ -1794,6 +1819,7 @@
           '• Left Arrow / PageUp: Previous slide\n' +
           '• Esc / O: 3D Galaxy Overview\n' +
           '• H: Toggle HUD buttons (Hide / Show)\n' +
+          '• C: Toggle Norwegian live captions (browser speech recognition may use an online service)\n' +
           '• Click any card in 3D space: Fly camera to card\n' +
           '• Click dots on bottom bar: Quick jump to topic\n' +
           '• F: Fullscreen mode'
@@ -1818,6 +1844,369 @@
         }
       });
       api.init();
+    });
+  </script>
+  <!-- Norwegian live captions for the room display and shared screen -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var captionsButton = document.getElementById('hud-btn-captions');
+      var languageSelect = document.getElementById('caption-language-select');
+      var hideOnSilence = document.getElementById('caption-hide-on-silence');
+      var captionOutput = document.getElementById('live-caption-output');
+      var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var recognition;
+      var listening = false;
+      var restartTimer = null;
+      var silenceTimer = null;
+      var restartFailures = 0;
+      var finalizedResultCount = 0;
+      var captionSentences = [];
+      var interimText = '';
+      var captionMeasureCanvas = document.createElement('canvas');
+      var captionMeasureContext = captionMeasureCanvas.getContext('2d');
+      var privacyHint = 'Browser speech recognition may process microphone audio online.';
+      var braveCheck = Promise.resolve(false);
+      var languageNames = {
+        'nb-NO': 'Norsk',
+        'en-US': 'English'
+      };
+
+      function selectedLanguageName() {
+        return languageNames[languageSelect.value] || 'selected language';
+      }
+
+      if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
+        braveCheck = navigator.brave.isBrave().catch(function () { return false; });
+      }
+
+      function setButtonState(isListening) {
+        captionsButton.setAttribute('aria-pressed', String(isListening));
+        captionsButton.classList.toggle('active', isListening);
+        captionsButton.querySelector('span:last-child').textContent = isListening ? 'Stop captions' : 'Captions';
+        languageSelect.disabled = isListening;
+        captionsButton.setAttribute('aria-label', (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions. ' + privacyHint);
+        captionsButton.title = (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions (C). ' + privacyHint;
+      }
+
+      function showMessage(message) {
+        clearSilenceTimer();
+        captionOutput.textContent = message;
+        captionOutput.classList.add('is-message');
+        captionOutput.hidden = false;
+      }
+
+      function clearSilenceTimer() {
+        if (silenceTimer !== null) {
+          window.clearTimeout(silenceTimer);
+          silenceTimer = null;
+        }
+      }
+
+      function silenceHideEnabled() {
+        return !hideOnSilence || hideOnSilence.checked;
+      }
+
+      function scheduleSilenceHide() {
+        clearSilenceTimer();
+        if (!listening || !silenceHideEnabled() || !captionOutput.textContent || captionOutput.classList.contains('is-message')) return;
+
+        silenceTimer = window.setTimeout(function () {
+          silenceTimer = null;
+          if (listening && silenceHideEnabled() && !captionOutput.classList.contains('is-message')) {
+            captionOutput.hidden = true;
+          }
+        }, 5000);
+      }
+
+      function splitCaptionSentences(text) {
+        text = (text || '').replace(/\s+/g, ' ').trim();
+        if (!text) return [];
+
+        if (window.Intl && typeof window.Intl.Segmenter === 'function') {
+          try {
+            var segmenter = new window.Intl.Segmenter(languageSelect.value, { granularity: 'sentence' });
+            return Array.from(segmenter.segment(text), function (part) {
+              return part.segment.trim();
+            }).filter(Boolean);
+          } catch (error) {
+            // Fall through to punctuation-based splitting if this locale is unavailable.
+          }
+        }
+
+        return (text.match(/[^.!?…。]+[.!?…。]*["'’”»)]*/g) || [text])
+          .map(function (sentence) { return sentence.trim(); })
+          .filter(Boolean);
+      }
+
+      function appendRecognizedSentences(text) {
+        var sentences = splitCaptionSentences(text);
+        if (!sentences.length && text) sentences = [text.trim()];
+        captionSentences = captionSentences.concat(sentences).slice(-2);
+      }
+
+      function wrapCaptionSentences(sentences, maxWidth, measureContext) {
+        var wrappedLines = [];
+        var captionStyle = window.getComputedStyle(captionOutput);
+        measureContext.font = captionStyle.fontWeight + ' ' + captionStyle.fontSize + ' ' + captionStyle.fontFamily;
+
+        sentences.forEach(function (sentence) {
+          var words = sentence.split(/\s+/);
+          var currentLine = '';
+
+          words.forEach(function (word) {
+            var candidate = currentLine ? currentLine + ' ' + word : word;
+            if (measureContext.measureText(candidate).width <= maxWidth) {
+              currentLine = candidate;
+              return;
+            }
+
+            if (currentLine) {
+              wrappedLines.push(currentLine);
+              currentLine = '';
+            }
+
+            if (measureContext.measureText(word).width <= maxWidth) {
+              currentLine = word;
+              return;
+            }
+
+            // Keep even an unusually long unbroken token within one visual line.
+            Array.from(word).forEach(function (character) {
+              var nextChunk = currentLine + character;
+              if (currentLine && measureContext.measureText(nextChunk).width > maxWidth) {
+                wrappedLines.push(currentLine);
+                currentLine = character;
+              } else {
+                currentLine = nextChunk;
+              }
+            });
+          });
+
+          if (currentLine) wrappedLines.push(currentLine);
+        });
+
+        return wrappedLines;
+      }
+
+      function renderCaption() {
+        var lines = captionSentences.slice(-2);
+        if (interimText) lines = lines.concat(splitCaptionSentences(interimText));
+        captionOutput.classList.remove('is-message');
+        captionOutput.hidden = false;
+
+        var style = window.getComputedStyle(captionOutput);
+        var horizontalPadding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+        var availableWidth = captionOutput.clientWidth - horizontalPadding;
+        var visibleLines = lines.slice(-2);
+
+        if (captionMeasureContext && availableWidth > 0) {
+          visibleLines = wrapCaptionSentences(lines, availableWidth, captionMeasureContext);
+        }
+
+        captionOutput.textContent = visibleLines.slice(-2).join('\n');
+        captionOutput.hidden = !captionOutput.textContent;
+      }
+
+      function clearRestartTimer() {
+        if (restartTimer !== null) {
+          window.clearTimeout(restartTimer);
+          restartTimer = null;
+        }
+      }
+
+      function detachAndStopRecognition(useAbort) {
+        var activeRecognition = recognition;
+        recognition = null;
+        if (!activeRecognition) return;
+
+        try {
+          if (useAbort) activeRecognition.abort();
+          else activeRecognition.stop();
+        } catch (error) {
+          // Safari can report InvalidStateError when a session ended just before Stop.
+          try { activeRecognition.abort(); } catch (abortError) { /* already stopped */ }
+        }
+      }
+
+      function stopWithMessage(message) {
+        listening = false;
+        clearRestartTimer();
+        clearSilenceTimer();
+        detachAndStopRecognition(true);
+        setButtonState(false);
+        showMessage(message);
+        window.setTimeout(function () {
+          if (!listening) captionOutput.hidden = true;
+        }, 6500);
+      }
+
+      if (!Recognition) {
+        captionsButton.disabled = true;
+        captionsButton.title = 'Live speech recognition is unavailable in this browser. Try current Microsoft Edge or Google Chrome.';
+        captionsButton.setAttribute('aria-label', captionsButton.title);
+        showMessage('Live captions need a browser with speech recognition. Try current Microsoft Edge or Google Chrome.');
+        return;
+      }
+
+      function scheduleRecognitionRestart() {
+        if (!listening || restartTimer !== null) return;
+        restartTimer = window.setTimeout(function () {
+          restartTimer = null;
+          if (!listening) return;
+          restartFailures += 1;
+          startRecognitionSession();
+        }, 300);
+      }
+
+      function startRecognitionSession() {
+        if (!listening || recognition) return;
+
+        var session = new Recognition();
+        recognition = session;
+        finalizedResultCount = 0;
+        interimText = '';
+        session.lang = languageSelect.value;
+        session.continuous = true;
+        session.interimResults = true;
+        session.maxAlternatives = 1;
+        // Supported by newer Chromium browsers; Safari currently ignores this API option.
+        if ('unspokenPunctuation' in session) session.unspokenPunctuation = true;
+
+        session.onstart = function () {
+          if (recognition !== session || !listening) return;
+          restartFailures = 0;
+          if (captionOutput.classList.contains('is-message')) {
+            captionOutput.textContent = '';
+            captionOutput.classList.remove('is-message');
+            captionOutput.hidden = true;
+          }
+        };
+
+        session.onresult = function (event) {
+          if (recognition !== session || !listening) return;
+          interimText = '';
+
+          // Safari may resend earlier final results with resultIndex at zero.
+          // Count final entries per recognition session to append each only once.
+          for (var i = finalizedResultCount; i < event.results.length; i += 1) {
+            var result = event.results[i];
+            var phrase = result[0].transcript.trim();
+            if (result.isFinal) {
+              if (phrase) appendRecognizedSentences(phrase);
+              finalizedResultCount = i + 1;
+            } else if (phrase) {
+              interimText += (interimText ? ' ' : '') + phrase;
+            }
+          }
+
+          renderCaption();
+          scheduleSilenceHide();
+        };
+
+        session.onerror = function (event) {
+          if (recognition !== session || !listening) return;
+          if (event.error === 'no-speech' || event.error === 'aborted') return;
+
+          var messages = {
+            'not-allowed': 'Microphone access was blocked. Allow microphone access for this page, then try again.',
+            'service-not-allowed': 'The browser speech service is unavailable or blocked by device policy.',
+            'language-not-supported': selectedLanguageName() + ' speech recognition is not available in this browser.',
+            'network': 'The browser speech service could not complete recognition. Check this computer’s internet or network policy, then press C to retry.'
+          };
+
+          if (event.error === 'network') {
+            braveCheck.then(function (isBrave) {
+              if (recognition !== session || !listening) return;
+              var networkMessage = isBrave && languageSelect.value === 'nb-NO'
+                ? 'Brave’s built-in speech recognition currently supports English only, not Norwegian. Use another browser or a separate speech recognition service for Norwegian.'
+                : messages.network;
+              stopWithMessage(networkMessage);
+            });
+            return;
+          }
+
+          stopWithMessage(messages[event.error] || 'Speech recognition stopped: ' + event.error + '.');
+        };
+
+        session.onend = function () {
+          if (recognition !== session) return;
+          recognition = null;
+          if (listening) scheduleRecognitionRestart();
+        };
+
+        try {
+          session.start();
+        } catch (error) {
+          recognition = null;
+          if (restartFailures < 3) {
+            scheduleRecognitionRestart();
+          } else {
+            stopWithMessage('Could not restart speech recognition. Press C to try again.');
+          }
+        }
+      }
+
+      function toggleCaptions() {
+        if (!listening) {
+          captionSentences = [];
+          interimText = '';
+          restartFailures = 0;
+          clearRestartTimer();
+          clearSilenceTimer();
+          captionOutput.hidden = true;
+          listening = true;
+          setButtonState(true);
+          showMessage('Starting ' + selectedLanguageName() + ' captions…');
+          startRecognitionSession();
+          return;
+        }
+
+        listening = false;
+        clearRestartTimer();
+        clearSilenceTimer();
+        detachAndStopRecognition(false);
+        setButtonState(false);
+        captionOutput.hidden = true;
+        captionSentences = [];
+        interimText = '';
+      }
+
+      captionsButton.addEventListener('click', function (event) {
+        event.stopPropagation();
+        toggleCaptions();
+      });
+
+      languageSelect.addEventListener('click', function (event) {
+        event.stopPropagation();
+      });
+      languageSelect.addEventListener('change', function () {
+        setButtonState(false);
+      });
+
+      if (hideOnSilence) {
+        hideOnSilence.parentNode.addEventListener('click', function (event) {
+          event.stopPropagation();
+        });
+        hideOnSilence.addEventListener('change', function () {
+          if (hideOnSilence.checked) {
+            scheduleSilenceHide();
+          } else {
+            clearSilenceTimer();
+            if (listening && captionOutput.textContent && !captionOutput.classList.contains('is-message')) {
+              captionOutput.hidden = false;
+            }
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key.toLowerCase() !== 'c' || event.altKey || event.ctrlKey || event.metaKey) return;
+        var target = event.target;
+        if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
+        event.preventDefault();
+        toggleCaptions();
+      });
+
     });
   </script>
 </body>
