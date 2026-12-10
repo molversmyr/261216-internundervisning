@@ -2034,14 +2034,15 @@ body.handoff-stage-one #title .bioinfo-card {
   box-shadow: 0 0 60px rgba(0, 242, 254, 0.4);
 }
 body.handoff-stage-one #title .bioinfo-presenter-badge {
-  transform: translateY(-50px);
+  transform: translateY(-55px);
 }
 body.handoff-stage-one #title .intro-hero-subtitle strong {
   transform: scale(1.18);
   filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.72));
   font-weight: 800;
   padding-right: 0.1em;
-  background: linear-gradient(135deg, var(--magenta) 30%, var(--cyan) 100%);
+  /* background: linear-gradient(135deg, var(--magenta) 30%, var(--cyan) 100%); */
+  background: linear-gradient(135deg, var(--amber) 10%, var(--cyan) 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
