@@ -76,11 +76,27 @@
               </span>
             </button>
           </div>
-          <button id="hud-btn-captions" class="hud-btn" type="button" aria-pressed="false"
-            aria-label="Start Norwegian live captions" title="Start Norwegian live captions (C)">
-            <span aria-hidden="true">CC</span>
-            <span>Captions</span>
-          </button>
+          <div class="hud-caption-controls">
+            <button id="hud-btn-captions" class="hud-btn" type="button" aria-pressed="false"
+              aria-label="Start Norsk live captions" title="Start Norsk live captions (C)">
+              <span aria-hidden="true">CC</span>
+              <span>Captions</span>
+            </button>
+            <label class="caption-language-control" for="caption-language-select">
+              <span>Language</span>
+              <select id="caption-language-select" aria-label="Caption recognition language">
+                <option value="nb-NO" selected>Norsk</option>
+                <option value="en-US">English</option>
+              </select>
+            </label>
+            <!-- Optional visibility control. Auto-hide stays enabled when this block is commented out.
+            Uncomment the checkbox block below to let users turn the behavior off. -->
+            <!-- <label class="caption-silence-control" for="caption-hide-on-silence">
+              <input id="caption-hide-on-silence" type="checkbox" checked>
+              <span>Hide after 5s silence</span>
+            </label> -->
+
+          </div>
         </div>
       </div>
     </div>
@@ -149,7 +165,8 @@
       </div>
     </div>
   </div>
-  <div id="live-caption-output" class="live-caption-output" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <div id="live-caption-output" class="live-caption-output" role="status" aria-live="polite" aria-atomic="true" hidden>
+  </div>
   <!-- ==========================================================================
            IMPRESS.JS 3D CANVAS & SLIDES (13-Slide Starter Deck)
            ========================================================================== -->
@@ -1833,17 +1850,30 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var captionsButton = document.getElementById('hud-btn-captions');
+      var languageSelect = document.getElementById('caption-language-select');
+      var hideOnSilence = document.getElementById('caption-hide-on-silence');
       var captionOutput = document.getElementById('live-caption-output');
       var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       var recognition;
       var listening = false;
       var restartTimer = null;
+      var silenceTimer = null;
       var restartFailures = 0;
       var finalizedResultCount = 0;
-      var committedText = '';
+      var captionSentences = [];
       var interimText = '';
+      var captionMeasureCanvas = document.createElement('canvas');
+      var captionMeasureContext = captionMeasureCanvas.getContext('2d');
       var privacyHint = 'Browser speech recognition may process microphone audio online.';
       var braveCheck = Promise.resolve(false);
+      var languageNames = {
+        'nb-NO': 'Norsk',
+        'en-US': 'English'
+      };
+
+      function selectedLanguageName() {
+        return languageNames[languageSelect.value] || 'selected language';
+      }
 
       if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
         braveCheck = navigator.brave.isBrave().catch(function () { return false; });
@@ -1853,22 +1883,127 @@
         captionsButton.setAttribute('aria-pressed', String(isListening));
         captionsButton.classList.toggle('active', isListening);
         captionsButton.querySelector('span:last-child').textContent = isListening ? 'Stop captions' : 'Captions';
-        captionsButton.setAttribute('aria-label', (isListening ? 'Stop Norwegian live captions. ' : 'Start Norwegian live captions. ') + privacyHint);
-        captionsButton.title = (isListening ? 'Stop Norwegian live captions (C). ' : 'Start Norwegian live captions (C). ') + privacyHint;
+        languageSelect.disabled = isListening;
+        captionsButton.setAttribute('aria-label', (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions. ' + privacyHint);
+        captionsButton.title = (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions (C). ' + privacyHint;
       }
 
       function showMessage(message) {
+        clearSilenceTimer();
         captionOutput.textContent = message;
         captionOutput.classList.add('is-message');
         captionOutput.hidden = false;
       }
 
+      function clearSilenceTimer() {
+        if (silenceTimer !== null) {
+          window.clearTimeout(silenceTimer);
+          silenceTimer = null;
+        }
+      }
+
+      function silenceHideEnabled() {
+        return !hideOnSilence || hideOnSilence.checked;
+      }
+
+      function scheduleSilenceHide() {
+        clearSilenceTimer();
+        if (!listening || !silenceHideEnabled() || !captionOutput.textContent || captionOutput.classList.contains('is-message')) return;
+
+        silenceTimer = window.setTimeout(function () {
+          silenceTimer = null;
+          if (listening && silenceHideEnabled() && !captionOutput.classList.contains('is-message')) {
+            captionOutput.hidden = true;
+          }
+        }, 5000);
+      }
+
+      function splitCaptionSentences(text) {
+        text = (text || '').replace(/\s+/g, ' ').trim();
+        if (!text) return [];
+
+        if (window.Intl && typeof window.Intl.Segmenter === 'function') {
+          try {
+            var segmenter = new window.Intl.Segmenter(languageSelect.value, { granularity: 'sentence' });
+            return Array.from(segmenter.segment(text), function (part) {
+              return part.segment.trim();
+            }).filter(Boolean);
+          } catch (error) {
+            // Fall through to punctuation-based splitting if this locale is unavailable.
+          }
+        }
+
+        return (text.match(/[^.!?…。]+[.!?…。]*["'’”»)]*/g) || [text])
+          .map(function (sentence) { return sentence.trim(); })
+          .filter(Boolean);
+      }
+
+      function appendRecognizedSentences(text) {
+        var sentences = splitCaptionSentences(text);
+        if (!sentences.length && text) sentences = [text.trim()];
+        captionSentences = captionSentences.concat(sentences).slice(-2);
+      }
+
+      function wrapCaptionSentences(sentences, maxWidth, measureContext) {
+        var wrappedLines = [];
+        var captionStyle = window.getComputedStyle(captionOutput);
+        measureContext.font = captionStyle.fontWeight + ' ' + captionStyle.fontSize + ' ' + captionStyle.fontFamily;
+
+        sentences.forEach(function (sentence) {
+          var words = sentence.split(/\s+/);
+          var currentLine = '';
+
+          words.forEach(function (word) {
+            var candidate = currentLine ? currentLine + ' ' + word : word;
+            if (measureContext.measureText(candidate).width <= maxWidth) {
+              currentLine = candidate;
+              return;
+            }
+
+            if (currentLine) {
+              wrappedLines.push(currentLine);
+              currentLine = '';
+            }
+
+            if (measureContext.measureText(word).width <= maxWidth) {
+              currentLine = word;
+              return;
+            }
+
+            // Keep even an unusually long unbroken token within one visual line.
+            Array.from(word).forEach(function (character) {
+              var nextChunk = currentLine + character;
+              if (currentLine && measureContext.measureText(nextChunk).width > maxWidth) {
+                wrappedLines.push(currentLine);
+                currentLine = character;
+              } else {
+                currentLine = nextChunk;
+              }
+            });
+          });
+
+          if (currentLine) wrappedLines.push(currentLine);
+        });
+
+        return wrappedLines;
+      }
+
       function renderCaption() {
-        var text = (committedText + ' ' + interimText).replace(/\s+/g, ' ').trim();
-        // Keep a short rolling window; newer speech always replaces older text.
-        var words = text ? text.split(/\s+/) : [];
-        captionOutput.textContent = words.slice(-18).join(' ');
+        var lines = captionSentences.slice(-2);
+        if (interimText) lines = lines.concat(splitCaptionSentences(interimText));
         captionOutput.classList.remove('is-message');
+        captionOutput.hidden = false;
+
+        var style = window.getComputedStyle(captionOutput);
+        var horizontalPadding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+        var availableWidth = captionOutput.clientWidth - horizontalPadding;
+        var visibleLines = lines.slice(-2);
+
+        if (captionMeasureContext && availableWidth > 0) {
+          visibleLines = wrapCaptionSentences(lines, availableWidth, captionMeasureContext);
+        }
+
+        captionOutput.textContent = visibleLines.slice(-2).join('\n');
         captionOutput.hidden = !captionOutput.textContent;
       }
 
@@ -1896,6 +2031,7 @@
       function stopWithMessage(message) {
         listening = false;
         clearRestartTimer();
+        clearSilenceTimer();
         detachAndStopRecognition(true);
         setButtonState(false);
         showMessage(message);
@@ -1929,10 +2065,12 @@
         recognition = session;
         finalizedResultCount = 0;
         interimText = '';
-        session.lang = 'nb-NO';
+        session.lang = languageSelect.value;
         session.continuous = true;
         session.interimResults = true;
         session.maxAlternatives = 1;
+        // Supported by newer Chromium browsers; Safari currently ignores this API option.
+        if ('unspokenPunctuation' in session) session.unspokenPunctuation = true;
 
         session.onstart = function () {
           if (recognition !== session || !listening) return;
@@ -1954,7 +2092,7 @@
             var result = event.results[i];
             var phrase = result[0].transcript.trim();
             if (result.isFinal) {
-              if (phrase) committedText = (committedText + ' ' + phrase).trim();
+              if (phrase) appendRecognizedSentences(phrase);
               finalizedResultCount = i + 1;
             } else if (phrase) {
               interimText += (interimText ? ' ' : '') + phrase;
@@ -1962,6 +2100,7 @@
           }
 
           renderCaption();
+          scheduleSilenceHide();
         };
 
         session.onerror = function (event) {
@@ -1971,15 +2110,15 @@
           var messages = {
             'not-allowed': 'Microphone access was blocked. Allow microphone access for this page, then try again.',
             'service-not-allowed': 'The browser speech service is unavailable or blocked by device policy.',
-            'language-not-supported': 'Norwegian speech recognition is not available in this browser.',
+            'language-not-supported': selectedLanguageName() + ' speech recognition is not available in this browser.',
             'network': 'The browser speech service could not complete recognition. Check this computer’s internet or network policy, then press C to retry.'
           };
 
           if (event.error === 'network') {
             braveCheck.then(function (isBrave) {
               if (recognition !== session || !listening) return;
-              var networkMessage = isBrave
-                ? 'Brave’s built-in speech recognition currently supports English only, not Norwegian. Use Safari for Norwegian, or switch to a separate speech recognition service.'
+              var networkMessage = isBrave && languageSelect.value === 'nb-NO'
+                ? 'Brave’s built-in speech recognition currently supports English only, not Norwegian. Use another browser or a separate speech recognition service for Norwegian.'
                 : messages.network;
               stopWithMessage(networkMessage);
             });
@@ -2009,24 +2148,26 @@
 
       function toggleCaptions() {
         if (!listening) {
-          committedText = '';
+          captionSentences = [];
           interimText = '';
           restartFailures = 0;
           clearRestartTimer();
+          clearSilenceTimer();
           captionOutput.hidden = true;
           listening = true;
           setButtonState(true);
-          showMessage('Starting Norwegian captions…');
+          showMessage('Starting ' + selectedLanguageName() + ' captions…');
           startRecognitionSession();
           return;
         }
 
         listening = false;
         clearRestartTimer();
+        clearSilenceTimer();
         detachAndStopRecognition(false);
         setButtonState(false);
         captionOutput.hidden = true;
-        committedText = '';
+        captionSentences = [];
         interimText = '';
       }
 
@@ -2034,6 +2175,29 @@
         event.stopPropagation();
         toggleCaptions();
       });
+
+      languageSelect.addEventListener('click', function (event) {
+        event.stopPropagation();
+      });
+      languageSelect.addEventListener('change', function () {
+        setButtonState(false);
+      });
+
+      if (hideOnSilence) {
+        hideOnSilence.parentNode.addEventListener('click', function (event) {
+          event.stopPropagation();
+        });
+        hideOnSilence.addEventListener('change', function () {
+          if (hideOnSilence.checked) {
+            scheduleSilenceHide();
+          } else {
+            clearSilenceTimer();
+            if (listening && captionOutput.textContent && !captionOutput.classList.contains('is-message')) {
+              captionOutput.hidden = false;
+            }
+          }
+        });
+      }
 
       document.addEventListener('keydown', function (event) {
         if (event.key.toLowerCase() !== 'c' || event.altKey || event.ctrlKey || event.metaKey) return;
