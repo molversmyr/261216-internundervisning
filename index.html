@@ -53,7 +53,7 @@
       <div class="hud-top-right">
         <div class="hud-center-title">
           <strong id="hud-chapter-num">
-            01 / 17
+            01 / 18
           </strong>
           <span id="hud-chapter-title">
             Presentation Title
@@ -145,7 +145,7 @@
     </div>
   </div>
   <!-- ==========================================================================
-           IMPRESS.JS 3D CANVAS & SLIDES (16 content slides + overview)
+           IMPRESS.JS 3D CANVAS: title, core slides, overview and technical appendix
            ========================================================================== -->
   <main id="impress" data-transition-duration="1000" data-width="1920" data-height="1080">
     <section id="title" data-hud-title="Large Gene Panels: Bioinformatics" class="step" data-x="0" data-y="0"
@@ -201,7 +201,8 @@
               Bench perspective
             </div>
             <div class="card-body">
-              Turning tissue into intact, sufficient DNA and RNA, with enough tumour, sets the ceiling on what the data can ever show.
+              Sigmund has shown how careful bench work turns tissue into sequence data. Suitable tissue and nucleic-acid
+              quality set the starting point for analysis.
             </div>
           </div>
           <div class="card highlight-cyan handoff-card bioinfo-card">
@@ -212,8 +213,8 @@
               Bioinformatics perspective
             </div>
             <div class="card-body">
-              Turning complex molecular data, with thousands to millions of signals, into reliable evidence for
-              diagnosis, prognosis and therapy.
+              Thanks, Sigmund. I’ll take the sequence files from here, make the computer earn its keep, and prepare
+              findings for clinical review.
             </div>
             <div class="bioinfo-portal" aria-hidden="true"><span>DATA</span><b>→</b><span>INSIGHT</span></div>
           </div>
@@ -230,12 +231,23 @@
           </div>
         </div> -->
       </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Large Gene Panels: Advantages &amp; Disadvantages</h3>
+        <h4>Handoff</h4>
+        <ul>
+          <li>The molecular laboratory prepares the specimen, sequencing library and run, then assesses laboratory
+            quality.</li>
+          <li>Bioinformatics checks sequencing data, runs validated analyses and prepares findings with evidence and
+            limitations for clinical review.</li>
+          <li>The pathologist interprets the report with morphology and other clinical information.</li>
+        </ul>
+      </aside>
     </section>
     <section id="intro" data-hud-title="Bioinformatics in the specimen journey" class="step" data-x="0" data-y="0"
       data-z="0" data-rotate-y="0">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 01</span>
+          <span class="eyebrow">Specimen journey</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Bioinformatics in the specimen journey</h2>
         <p class="slide-subtitle">How sequencing data become findings a pathologist can interpret.</p>
@@ -244,24 +256,23 @@
         alt="Biopsy, wet lab, sequencing, bioinformatics, then clinical review.">
       <div class="callout info">
         <div class="callout-content">
-          <strong>The wet lab makes the measurements. Bioinformatics makes those measurements usable.</strong>One
-          specimen, several kinds of expertise.
+          <strong>The laboratory generates sequencing data. Bioinformatics checks and analyses those data for
+            review.</strong> Each part of the pathway contributes to the final interpretation.
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Bioinformatics in the specimen journey</h3>
-        <h4>The specimen journey</h4>
+        <h4>Bioinformatics</h4>
         <ul>
-          <li><strong>Bioinformatics</strong> combines computing and biological knowledge to turn sequencing
-            measurements into interpretable evidence.</li>
-          <li>The workflow connects tissue assessment, laboratory preparation, sequencing, computational analysis and
-            clinical review.</li>
-          <li>The diagram shows a simplified tumour-panel workflow; the exact steps depend on the assay.</li>
+          <li>Bioinformatics applies computational methods and biological knowledge to sequencing data.</li>
+          <li>The work includes data checks, alignment, variant analysis and annotation. The assay determines which
+            analyses the data can support.</li>
+          <li>The output supports review. It does not replace the pathologist’s integrated interpretation.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a href="https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"
-              target="_blank" rel="noopener">NCI: biomarker testing</a></li>
+              target="_blank" rel="noopener">National Cancer Institute: Biomarker Testing for Cancer Treatment</a></li>
         </ul>
       </aside>
     </section>
@@ -269,14 +280,14 @@
       data-y="-200" data-z="-500" data-rotate-y="-25">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 02</span>
+          <span class="eyebrow">Roles &amp; responsibilities</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Different roles, shared responsibility</h2>
-        <p class="slide-subtitle">Job boundaries vary between laboratories; quality connects the whole team.</p>
+        <p class="slide-subtitle">Laboratory roles vary. Quality assessment links the whole team.</p>
       </div>
       <div class="grid-3">
         <div class="card highlight-magenta">
-          <div class="card-title">Molecular biology</div>
+          <div class="card-title">Molecular laboratory</div>
           <div class="card-body">
             <p>Handle the specimen and prepare DNA/RNA.</p>
             <p>Make a library, sequence it, and assess laboratory quality.</p>
@@ -285,39 +296,40 @@
         <div class="card highlight-cyan">
           <div class="card-title">Bioinformatics</div>
           <div class="card-body">
-            <p>Process the files and assess data quality.</p>
-            <p>Find changes, attach context, and keep the analysis reproducible.</p>
+            <p>Process sequencing files and assess data quality.</p>
+            <p>Identify findings within assay scope and keep the analysis traceable.</p>
           </div>
         </div>
         <div class="card highlight-purple">
           <div class="card-title">Clinical interpretation</div>
           <div class="card-body">
-            <p>Review findings alongside tissue and clinical information.</p>
-            <p>Pathologists and the treating team use the report to support decisions.</p>
+            <p>Pathologists integrate findings with morphology and other results.</p>
+            <p>The clinical team considers diagnosis and treatment in context.</p>
           </div>
         </div>
       </div>
       <div class="callout info">
         <div class="callout-content">
-          <strong>Shared work:</strong> Investigate unexpected results, resolve quality problems, and agree what can be
-          reported.
+          <strong>Shared work:</strong> Investigate unexpected results and quality problems together. Agree what the
+          assay can support in the report.
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Different roles, shared responsibility</h3>
-        <h4>Responsibilities</h4>
+        <h4>Roles</h4>
         <ul>
-          <li><strong>Molecular biology:</strong> specimen handling, DNA/RNA preparation, library preparation and
-            laboratory quality assessment.</li>
-          <li><strong>Bioinformatics:</strong> data processing, quality assessment, variant detection, annotation and
-            reproducibility.</li>
-          <li><strong>Clinical interpretation:</strong> integration of molecular findings with tissue and clinical
-            information.</li>
+          <li>Molecular laboratory staff handle tissue and nucleic-acid preparation, library preparation, sequencing and
+            laboratory quality checks, according to local responsibilities.</li>
+          <li>Bioinformatics staff process sequencing files, assess analytical quality, run validated analyses and
+            maintain traceable results.</li>
+          <li>Pathologists integrate molecular findings with morphology and other results. The treating team considers
+            diagnosis and treatment in context.</li>
         </ul>
         <h4>Shared work</h4>
         <ul>
-          <li>Variant review, assay validation and troubleshooting can involve several professions.</li>
-          <li>Role boundaries and report authorisation depend on the laboratory.</li>
+          <li>Laboratory validation, troubleshooting and review of unexpected results can involve several professions.
+          </li>
+          <li>Report authorisation and role boundaries depend on the laboratory’s quality system.</li>
         </ul>
       </aside>
     </section>
@@ -325,42 +337,37 @@
       data-z="-1000" data-rotate-y="-50">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 03</span>
+          <span class="eyebrow">Specimen quality</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">The specimen sets the limits</h2>
-        <p class="slide-subtitle">A good analysis starts before a computer receives any files.</p>
+        <p class="slide-subtitle">Analysis starts before the computer receives sequencing files.</p>
       </div>
       <img class="bio-figure" src="./assets/tissue-to-library.svg"
         alt="Mixed tumour and other cells in tissue, followed by nucleic acid extraction and library preparation.">
       <div class="grid-2">
         <div class="card highlight-magenta">
           <div class="card-title">What enters the process</div>
-          <div class="card-body">Selected tissue → extracted DNA/RNA → prepared fragments.</div>
+          <div class="card-body">Selected tissue, extracted DNA/RNA and a prepared sequencing library.</div>
         </div>
         <div class="card highlight-cyan">
           <div class="card-title">Why it matters later</div>
-          <div class="card-body">Too little tumour or damaged material can hide a real change.</div>
+          <div class="card-body">Low tumour content or degraded nucleic acid can reduce sensitivity for some
+            alterations.</div>
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>The specimen sets the limits</h3>
         <h4>Specimen and library</h4>
         <ul>
-          <li>Pathologists assess tissue suitability and tumour content.</li>
-          <li>A <strong>sequencing library</strong> contains prepared nucleic acid fragments suitable for sequencing.
-          </li>
-          <li>DNA, RNA or both are analysed according to the assay.</li>
+          <li>Pathologists assess tissue suitability and tumour content. Molecular laboratory staff extract DNA or RNA
+            and prepare a sequencing library.</li>
+          <li>Input type, quality and quantity affect assay performance. Low tumour content or degraded nucleic acid can
+            reduce sensitivity for some alterations.</li>
         </ul>
-        <h4>Limits of the input</h4>
+        <h4>Analytical limits</h4>
         <ul>
-          <li>Low tumour content and damaged material can reduce the ability to detect a variant.</li>
-          <li><strong>Computational analysis cannot reliably recover information that was never measured.</strong></li>
-          <!-- <li>The cell diagram is schematic rather than a histological image.</li> -->
-        </ul>
-        <h4>Sources</h4>
-        <ul class="notes-sources">
-          <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
-              target="_blank" rel="noopener">Illumina: analysis methods</a></li>
+          <li>The effect depends on the alteration, assay design and validated thresholds.</li>
+          <li>Computational analysis cannot recover sequence information the assay did not measure.</li>
         </ul>
       </aside>
     </section>
@@ -368,7 +375,7 @@
       data-z="-800" data-rotate-y="-35">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 04</span>
+          <span class="eyebrow">Sequencing output</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Sequencing produces short reads</h2>
         <p class="slide-subtitle">A read records the nucleotide sequence of a DNA or cDNA fragment.</p>
@@ -379,40 +386,40 @@
         quality table</button>
       <div class="callout info">
         <div class="callout-content">
-          <strong>FASTQ: nucleotide sequence + a quality score for each base call.</strong>The sequencer’s signals are
-          converted and
-          assigned to samples before these files reach analysis.
+          <strong>FASTQ stores each read and a quality score for every base call.</strong> Instrument signals become
+          base
+          calls, then software assigns reads to samples and writes the files.
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Sequencing produces short reads</h3>
         <h4>Reads and files</h4>
         <ul>
-          <li><strong>Base calling</strong> infers the nucleotide sequence from instrument signals. RNA libraries are
-            typically sequenced as cDNA.</li>
-          <li><strong>FASTQ</strong> stores the sequence and a quality score for each base call. Paired-end sequencing
-            commonly produces R1 and R2 files.</li>
-          <li>Illumina instrument-level output can be BCL, which is converted into FASTQ for downstream analysis.</li>
-          <li>The displayed read and quality string are synthetic, shortened examples.</li>
+          <li>Base calling converts instrument signals into nucleotide calls. Many targeted RNA workflows convert RNA to
+            cDNA before sequencing.</li>
+          <li>Illumina instruments may produce BCL output. Conversion and demultiplexing assign reads to samples and
+            write FASTQ files.</li>
+          <li>A FASTQ record contains a read identifier, sequence, separator and one encoded quality score for each
+            base. Paired-end runs usually provide R1 and R2 files.</li>
         </ul>
         <h4>Phred quality scores</h4>
         <ul>
-          <li><strong>P</strong> is the base caller’s estimated probability that a base call is incorrect.</li>
-          <li><strong>Higher Q means a lower estimated error probability.</strong> These scores concern base calls, not
-            clinical interpretation.</li>
+          <li>The base caller estimates the probability that each base call is incorrect. The Phred score converts that
+            probability to a logarithmic scale.</li>
+          <li>In common Phred+33 FASTQ encoding, the quality character represents Q plus 33 in ASCII. Encoding
+            conventions depend on the file format version.</li>
+          <li>Q30 corresponds to an estimated error probability of 0.001, or 0.1%. Q40 corresponds to 0.0001, or 0.01%.
+            These scores describe base-call confidence, not clinical significance.</li>
         </ul>
-        <div class="notes-equation" aria-label="Q equals minus ten times log base ten of P"><var>Q</var> = −10
-          log<sub>10</sub>(<var>P</var>)</div>
-        <p class="notes-equation-detail"><var>P</var> = 10<sup>−<var>Q</var>/10</sup></p>
-        <ul>
-          <li><strong>Q30:</strong> <var>P</var> = 0.001 = <strong>0.1%</strong> estimated error probability.</li>
-          <li><strong>Q40:</strong> <var>P</var> = 0.0001 = <strong>0.01%</strong> estimated error probability.</li>
-        </ul>
+        <div class="notes-equation"
+          aria-label="Q equals minus ten times the base ten logarithm of the base-call error probability"><var>Q</var> =
+          −10 log<sub>10</sub>(<var>P</var><sub>error</sub>)</div>
+        <p class="notes-equation-detail"><var>P</var><sub>error</sub> = 10<sup>−<var>Q</var>/10</sup></p>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a
               href="https://supportassets.illumina.com/informatics/sequencing-data-analysis/sequence-file-formats.html"
-              target="_blank" rel="noopener">Illumina: sequencing file formats</a></li>
+              target="_blank" rel="noopener">Illumina: Sequencing file formats</a></li>
         </ul>
       </aside>
     </section>
@@ -420,7 +427,7 @@
       data-y="2800" data-z="-300" data-rotate-y="0">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 05</span>
+          <span class="eyebrow">Common analysis workflow</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">A repeatable workflow, with different branches</span></h2>
         <p class="slide-subtitle">Common foundations support several kinds of analysis.</p>
@@ -436,7 +443,7 @@
         <b>→</b>
         <span>Review<br>&amp; report</span>
       </div>
-      <p class="bio-branch-caption">Detection branches · selected for the test’s purpose</p>
+      <p class="bio-branch-caption">Detection branches selected for the test’s purpose</p>
       <div class="bio-branches">
         <span>SNVs / short indels</span>
         <span>Extra or missing copies</span>
@@ -444,29 +451,115 @@
       </div>
       <div class="callout info">
         <div class="callout-content">
-          <strong>Standardised within a validated test, not identical for every question.</strong>Quality checks and
-          filtering occur at several stages.
+          <strong>Validated workflows share core steps.</strong>The detection branch and scoring method depend on the
+          assay and clinical question.
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>A repeatable workflow, with different branches</h3>
-        <h4>Common workflow</h4>
+        <h4>Common steps</h4>
         <ul>
-          <li><strong>QC and read filtering → mapping → variant detection → annotation and prioritisation → review and
-              reporting.</strong></li>
-          <li>Quality checks occur before and after mapping and variant calling.</li>
-          <li>Annotation generally follows detection and can also contribute to filtering and scoring.</li>
+          <li>A typical sequence-data workflow checks and filters reads, aligns them to a reference, calls variants,
+            annotates candidates, then reviews and reports supported findings.</li>
+          <li>Quality checks occur at several points. Read filtering and candidate-variant filtering address different
+            data.</li>
         </ul>
         <h4>Analysis branches</h4>
         <ul>
-          <li>SNV/indel, copy-number and fusion analyses are <strong>parallel branches</strong>, rather than consecutive
-            steps.</li>
-          <li>A validated pipeline specifies methods and acceptance criteria for its intended use.</li>
+          <li>Small variants, copy-number changes and gene fusions require different evidence and methods. Biomarker
+            analyses such as TMB, MSI and HRD also use assay-specific approaches.</li>
+          <li>A validated pipeline defines the intended use, analytical methods and acceptance criteria. The method
+            varies with the assay and clinical question.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
-              target="_blank" rel="noopener">Illumina: analysis methods</a></li>
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 analysis methods</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="assay-comparison" data-hud-title="Why assay results can differ" class="step" data-x="5000"
+      data-y="3900" data-z="-500" data-rotate-y="10">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Assay comparability</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Why assay results can differ</span></h2>
+        <p class="slide-subtitle">The same biomarker label may come from different assay designs and scoring rules.</p>
+      </div>
+      <div class="grid-2 assay-comparison-grid">
+        <div class="card assay-card highlight-cyan">
+          <div class="assay-card-heading">
+            <span class="assay-mark">TMB</span>
+            <div>
+              <h3>Tumour mutational burden</h3>
+              <p>Often reported as mutations per megabase</p>
+            </div>
+          </div>
+          <div class="tmb-equation"
+            aria-label="Qualifying variants divided by callable coding territory gives mutations per megabase">
+            <span>Qualifying variants</span><b>/</b><span>Callable panel territory
+              (Mb)</span><b>=</b><strong>mutations/Mb</strong>
+          </div>
+          <div class="assay-steps" aria-label="Factors that can affect a TMB estimate">
+            <span>Panel size<br>and gene content</span>
+            <span>Variant<br>filters</span>
+            <span>Calibration<br>and threshold</span>
+          </div>
+        </div>
+        <div class="card assay-card highlight-purple">
+          <div class="assay-card-heading">
+            <span class="assay-mark">HRD</span>
+            <div>
+              <h3>Homologous recombination deficiency</h3>
+              <p>Some assays score genomic scars</p>
+            </div>
+          </div>
+          <div class="assay-tags" aria-label="Examples of genomic-scar features used in some HRD assays">
+            <span>LOH</span><span>TAI</span><span>LST</span>
+          </div>
+          <p class="assay-caption">Examples of features used in some genomic-scar methods</p>
+          <div class="assay-steps" aria-label="Factors that can affect an HRD result">
+            <span>Features<br>measured</span>
+            <span>Scoring<br>model</span>
+            <span>Validated<br>cut-off</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>A shared label or unit does not make results interchangeable.</strong>Interpret each result with the
+          assay, validated method and clinical cut-off that produced it. MSI methods also vary by marker selection and
+          validated calling rules.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Why assay results can differ</h3>
+        <h4>Tumour mutational burden</h4>
+        <ul>
+          <li>Panel TMB is commonly reported as the number of qualifying variants per megabase of callable territory.
+            The displayed equation is schematic because assays define their own territory and qualifying variants.</li>
+          <li>Panel size, gene content, variant inclusion, germline and artefact filtering, and calibration can affect
+            the estimate.</li>
+          <li>The Friends of Cancer Research phase II study evaluated TruSight Oncology 500 and Oncomine Comprehensive
+            Assay Plus among other panels and reported variation in panel TMB estimates.</li>
+          <li>Matching units do not establish that scores or clinical cut-offs are interchangeable.</li>
+        </ul>
+        <h4>Homologous recombination deficiency and MSI</h4>
+        <ul>
+          <li>Some HRD genomic-scar methods use loss of heterozygosity (LOH), telomeric allelic imbalance (TAI) and
+            large-scale state transitions (LST). Assays can differ in the features, scoring model and threshold.</li>
+          <li>MSI methods also depend on marker selection and validated calling rules. A biomarker label alone does not
+            define the measurement method.</li>
+          <li>Cross-assay comparison depends on the assay definitions, validation evidence and clinical context. No
+            universal conversion applies across scores.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/34606929/" target="_blank" rel="noopener">Friends of Cancer
+              Research: TMB Harmonization Project, phase II</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12212637/" target="_blank" rel="noopener">Evaluative
+              methodology for HRD testing and score consistency</a></li>
         </ul>
       </aside>
     </section>
@@ -474,7 +567,7 @@
       data-y="4000" data-z="200" data-rotate-y="30">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 06</span>
+          <span class="eyebrow">QC &amp; filtering</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Quality control: can we trust the evidence?</span></h2>
         <p class="slide-subtitle">QC means checking whether the data are suitable for the intended question.</p>
@@ -488,37 +581,37 @@
         </div>
         <div class="card highlight-purple">
           <div class="card-title">Coverage</div>
-          <div class="card-body">Was each target read enough times?</div>
+          <div class="card-body">Does each target have sufficient coverage?</div>
         </div>
         <div class="card highlight-magenta">
           <div class="card-title">Sample checks</div>
-          <div class="card-body">Is there evidence of contamination or a mix-up?</div>
+          <div class="card-body">Do sample identity and contamination checks pass?</div>
         </div>
       </div>
       <div class="callout info">
-        <div class="callout-content">A failed region may need a repeat test or a clear limitation in the report.</div>
+        <div class="callout-content">A region that fails QC may need repeat testing or a limitation in the report.</div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Quality control: can we trust the evidence?</h3>
         <h4>Quality measures</h4>
         <ul>
-          <li><strong>Base quality:</strong> confidence in individual base calls.</li>
-          <li><strong>Coverage:</strong> the evidence available at each target region; total file size alone does not
-            establish adequate coverage.</li>
-          <li><strong>Sample checks:</strong> contamination, identity and molecular complexity, as supported by the
-            assay.</li>
+          <li>Base-call quality estimates confidence in individual nucleotide calls. Coverage measures the evidence
+            available at each target region.</li>
+          <li>Sample checks can assess identity, contamination and molecular complexity when the assay supports those
+            checks.</li>
+          <li>Total read count or file size alone does not show whether every region has sufficient coverage.</li>
         </ul>
         <h4>Interpretation</h4>
         <ul>
-          <li>Trimming, filtering and acceptance thresholds are specific to the validated workflow.</li>
-          <li><strong>Repeated reads are not necessarily independent evidence:</strong> duplicates can originate from
-            the same molecule.</li>
-          <li>The question marks in the diagram indicate uncertainty; they are not literal FASTQ quality notation.</li>
+          <li>Trimming, filtering and acceptance thresholds follow the validated workflow.</li>
+          <li>Duplicate reads can come from the same original molecule, so repeated observations do not always represent
+            independent evidence.</li>
+          <li>A region that fails quality criteria may require repeat testing or a report limitation.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
-              target="_blank" rel="noopener">Illumina: analysis methods</a></li>
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 analysis methods</a></li>
         </ul>
       </aside>
     </section>
@@ -526,7 +619,7 @@
       data-y="4600" data-z="700" data-rotate-y="65">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 07</span>
+          <span class="eyebrow">Read mapping</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Mapping: where does each read belong?</span></h2>
         <p class="slide-subtitle">Place short sequences against a reference genome.</p>
@@ -550,22 +643,21 @@
         <h3>Mapping: where does each read belong?</h3>
         <h4>Alignment to a reference</h4>
         <ul>
-          <li>The reference genome provides genomic coordinates; it is <strong>not a matched normal sample</strong> from
-            the patient.</li>
-          <li>Overlapping aligned reads provide observations of the same region.</li>
-          <li>BAM/CRAM files record read alignments.</li>
+          <li>An aligner places reads against a reference genome and records the likely genomic coordinates.</li>
+          <li>The reference genome supplies coordinates. It is not a matched normal sample from the patient.</li>
+          <li>BAM and CRAM files store read alignments. The displayed reads are schematic.</li>
         </ul>
         <h4>Mapping uncertainty</h4>
         <ul>
-          <li>Repetitive sequences can make read placement ambiguous.</li>
-          <li>RNA alignment must account for splicing.</li>
-          <li>Reference choice and mapping settings depend on the assay.</li>
+          <li>Repetitive regions can allow more than one plausible read placement. RNA alignment must account for
+            splicing.</li>
+          <li>Mapping quality and reference choice affect downstream variant analysis.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a
               href="https://supportassets.illumina.com/informatics/sequencing-data-analysis/sequence-file-formats.html"
-              target="_blank" rel="noopener">Illumina: file formats</a></li>
+              target="_blank" rel="noopener">Illumina: Sequencing file formats</a></li>
         </ul>
       </aside>
     </section>
@@ -573,7 +665,7 @@
       data-y="4400" data-z="1100" data-rotate-y="100">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 08</span>
+          <span class="eyebrow">Small variants</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Analysis example: a base substitution</span></h2>
         <p class="slide-subtitle">A single-nucleotide variant (SNV): an A-to-T substitution relative to the reference.
@@ -583,58 +675,60 @@
         alt="Five synthetic reads; three have a highlighted T where the reference has an A.">
       <div class="callout info">
         <div class="callout-content">
-          <strong>Variant calling:</strong> decide which differences have enough reliable evidence to become candidate
-          findings.
+          <strong>Variant calling:</strong> compare reads with the reference and flag differences that meet
+          assay-specific
+          evidence thresholds.
         </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Analysis example: a base substitution</h3>
         <h4>Variant types</h4>
         <ul>
-          <li><strong>SNV:</strong> a single-nucleotide difference, such as the illustrated A-to-T substitution.</li>
-          <li><strong>Indel:</strong> an insertion or deletion; short indels are another class of small variant.</li>
-          <li><strong>SNP</strong> usually refers to a population polymorphism. SNV is the general term and is
-            appropriate for an unspecified tumour variant.</li>
+          <li>The schematic shows an A-to-T single-nucleotide variant (SNV) relative to the reference sequence.</li>
+          <li>An insertion or deletion is an indel. SNV is the general term for a single-nucleotide difference. SNP
+            conventionally refers to a polymorphism observed in a population.</li>
         </ul>
-        <h4>Evidence and interpretation</h4>
+        <h4>Calling and interpretation</h4>
         <ul>
-          <li>Three of the five schematic reads differ from the reference. This alone is <strong>not a clinical calling
-              criterion</strong>.</li>
-          <li>Variant calling combines validated rules, adequate coverage, independent support and error models.</li>
-          <li>VCF files commonly store candidate variants.</li>
-          <li>A reference difference does not establish clinical relevance or distinguish somatic from germline origin.
-          </li>
+          <li>A variant caller applies assay-specific evidence rules to read data. The illustrated count of three
+            differing reads out of five is not a clinical calling threshold.</li>
+          <li>A VCF file commonly stores candidate variants. A candidate call does not establish pathogenicity or
+            treatment relevance.</li>
+          <li>Without matched normal analysis, a tumour-only result may not reliably distinguish somatic from germline
+            origin.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
-              target="_blank" rel="noopener">Illumina: small variant analysis</a></li>
+              target="_blank" rel="noopener">Illumina: Small variant analysis</a></li>
           <li><a
               href="https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/single-nucleotide-variant"
-              target="_blank" rel="noopener">NCI: SNV terminology</a></li>
+              target="_blank" rel="noopener">National Cancer Institute: Single-nucleotide variant</a></li>
         </ul>
       </aside>
     </section>
-    <section id="sidebar" data-hud-title="Analysis examples: copies &amp; fusions" class="step" data-x="-1200"
-      data-y="3600" data-z="1300" data-rotate-y="135">
+    <section id="sidebar" data-hud-title="Copy-number and fusion analysis" class="step" data-x="-1200" data-y="3600"
+      data-z="1300" data-rotate-y="135">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 09</span>
+          <span class="eyebrow">Copy-number and fusions</span>
         </div>
-        <h2 class="slide-title"><span class="gradient-text">Analysis examples: copies &amp; fusions</span></h2>
+        <h2 class="slide-title"><span class="gradient-text">Copy-number and fusion analysis</span></h2>
         <p class="slide-subtitle">Different biological changes require different evidence and algorithms.</p>
       </div>
       <img class="bio-figure" src="./assets/copies-and-fusions.svg"
         alt="Schematic extra gene copies compared with a baseline, and gene A joined to gene B.">
       <div class="grid-2">
         <div class="card highlight-cyan">
-          <div class="card-title">Copy number analysis</div>
-          <div class="card-body">Measure relative signal across a region.<br>Example question: is a gene amplified?
+          <div class="card-title">Copy-number analysis</div>
+          <div class="card-body">Compare normalised signal across genomic regions.<br>Example question: is this gene
+            amplified?
           </div>
         </div>
         <div class="card highlight-magenta">
           <div class="card-title">Fusion analysis</div>
-          <div class="card-body">Find evidence connecting two genes.<br>Example question: is an RNA fusion present?
+          <div class="card-body">Look for evidence of a rearrangement joining genes.<br>Example question: does the RNA
+            assay detect an expressed fusion?
           </div>
         </div>
       </div>
@@ -643,28 +737,24 @@
           answer.</div>
       </div>
       <aside class="speaker-notes" hidden>
-        <h3>Analysis examples: copies &amp; fusions</h3>
+        <h3>Copy-number and fusion analysis</h3>
         <h4>Copy-number analysis</h4>
         <ul>
-          <li>Normalised signal is compared with a suitable baseline.</li>
-          <li>Sample composition and other confounders affect interpretation; raw read depth alone does not give an
-            exact copy count.</li>
+          <li>Copy-number methods compare normalised signal across genomic regions with a baseline. Tumour purity,
+            ploidy and assay design can affect the estimate.</li>
+          <li>Read depth alone does not provide an exact copy count in every sample.</li>
         </ul>
         <h4>Fusion analysis</h4>
         <ul>
-          <li>Reads or read pairs can support a new junction between genes.</li>
-          <li>RNA analysis can identify an expressed fusion; some DNA assays detect the underlying rearrangement.</li>
-        </ul>
-        <h4>Assay scope</h4>
-        <ul>
-          <li>These are separate analysis branches with their own validation requirements.</li>
-          <li>Tumour mutational burden and microsatellite instability also require suitable assays and validated
-            methods.</li>
+          <li>Split reads or read pairs can support a rearrangement joining genes. RNA analysis can show an expressed
+            fusion. Some DNA assays detect the underlying rearrangement.</li>
+          <li>The panel, DNA or RNA input and validation determine which alterations the test can detect.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
           <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
-              target="_blank" rel="noopener">Illumina: copy number and fusion workflows</a></li>
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 copy-number and fusion workflows</a>
+          </li>
         </ul>
       </aside>
     </section>
@@ -672,11 +762,11 @@
       data-x="-2400" data-y="2400" data-z="1200" data-rotate-y="170">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 10</span>
+          <span class="eyebrow">Annotation &amp; curation</span>
         </div>
         <h2 class="slide-title"><span class="gradient-text">Annotation: give a finding biological context</span></h2>
-        <p class="slide-subtitle">Annotation links a variant to a gene, transcript, predicted consequence and existing
-          evidence.</p>
+        <p class="slide-subtitle">Annotation adds gene, transcript and predicted consequence. Clinical curation reviews
+          disease-specific evidence.</p>
       </div>
       <div class="bio-flow">
         <span>Candidate<br>change</span>
@@ -690,11 +780,12 @@
       <div class="grid-2">
         <div class="card highlight-cyan">
           <div class="card-title">A simplified example</div>
-          <div class="card-body">Missense variant → amino acid substitution → published evidence to review.</div>
+          <div class="card-body">A missense variant changes an amino acid. Review the evidence for the relevant disease.
+          </div>
         </div>
         <div class="card highlight-purple">
           <div class="card-title">Prioritisation and filtering</div>
-          <div class="card-body">Set aside artefacts and assess relevance to the clinical question.</div>
+          <div class="card-body">Filter technical artefacts and prioritise candidates for clinical review.</div>
         </div>
       </div>
       <div class="callout info">
@@ -707,18 +798,18 @@
         <h3>Annotation: give a finding biological context</h3>
         <h4>Annotation</h4>
         <ul>
-          <li>Variant annotations can include the <strong>gene, transcript, predicted consequence and population
-              frequency</strong>.</li>
-          <li>A missense variant changes an amino acid. Other variants can have synonymous, splice-related or noncoding
-            consequences.</li>
+          <li>Variant annotation can add the gene, transcript, predicted consequence and population frequency to a
+            candidate variant.</li>
+          <li>A missense annotation predicts an amino-acid substitution. The prediction alone does not establish
+            pathogenicity or treatment response.</li>
         </ul>
         <h4>Curation and filtering</h4>
         <ul>
-          <li>Clinical curation adds disease-specific evidence from knowledge bases and literature.</li>
-          <li><strong>Predicted effects do not establish pathogenicity or treatment response.</strong></li>
-          <li>Read filtering concerns sequencing observations; candidate-variant filtering concerns detected
-            differences.</li>
-          <li>Validated review rules and recorded evidence sources and versions support traceability.</li>
+          <li>Clinical curation evaluates disease-specific evidence from knowledge bases and literature.</li>
+          <li>Read filtering removes unreliable sequencing observations. Candidate filtering prioritises called variants
+            for review. These are separate operations.</li>
+          <li>Reference genome, transcript, software and database versions support reproducibility and traceability.
+          </li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
@@ -727,12 +818,71 @@
         </ul>
       </aside>
     </section>
-    <section id="computer-input" class="step bio-compute" data-hud-title="At the computer: inspect the inputs"
-      data-x="-4200" data-y="4000" data-z="0" data-rotate-y="0">
+    <section id="summary" data-hud-title="The report: findings with their limits" class="step" data-x="-2200"
+      data-y="400" data-z="500" data-rotate-y="245">
       <div class="slide-header">
-        <div class="eyebrow-container"><span class="eyebrow">Bioinformatics · 11</span></div>
-        <h2 class="slide-title"><span class="gradient-text">At the computer: inspect the inputs</span></h2>
-        <p class="slide-subtitle">The same specimen now appears as files and a sample identifier.</p>
+        <div class="eyebrow-container">
+          <span class="eyebrow">Clinical report</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">The report: findings with their limits</span></h2>
+        <p class="slide-subtitle">A reviewed molecular report supports the pathologist’s interpretation.</p>
+      </div>
+      <div class="grid-sidebar">
+        <div class="bio-report">
+          <div class="bio-report-top">MOLECULAR FINDINGS · teaching example</div>
+          <h3>Sample &amp; test</h3>
+          <p>Tissue specimen, targeted DNA/RNA panel</p>
+          <h3>Reviewed finding</h3>
+          <p>A candidate variant with supporting evidence</p>
+          <h3>Quality &amp; limitations</h3>
+          <p>Assay scope and any regions that did not meet quality thresholds</p>
+          <h3>Interpretive context</h3>
+          <p>Relevant evidence, uncertainty and authorised review</p>
+        </div>
+        <div>
+          <h3 class="bio-side-title">From results to decisions</h3>
+          <p class="bio-lead"><strong>Bioinformatics:</strong> checks data suitability, detects assay-supported
+            findings, and records evidence and limitations.</p>
+          <p class="bio-lead"><strong>Pathologist:</strong> combines molecular findings with morphology and other
+            results.</p>
+          <p class="bio-lead"><strong>Treating team:</strong> considers diagnosis, treatment options and the patient’s
+            situation.</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">A negative panel result does not exclude malignancy or alterations outside the
+          assay’s validated scope.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>The report: findings with their limits</h3>
+        <h4>Reporting stages</h4>
+        <ul>
+          <li>Pipeline output contains computational findings and quality metrics. Laboratory review assesses whether
+            the result meets the assay’s requirements.</li>
+          <li>The molecular report states the test scope, methods, findings, supporting evidence, quality limitations
+            and authorised review.</li>
+          <li>The pathologist integrates molecular results with morphology and other clinical information. The treating
+            team considers diagnosis and treatment options in the patient’s context.</li>
+        </ul>
+        <h4>Limits</h4>
+        <ul>
+          <li>A negative panel result applies only to the alterations and regions the validated assay can assess. It
+            does not exclude malignancy or changes outside that scope.</li>
+          <li>A biomarker may inform treatment selection. It does not guarantee treatment benefit.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"
+              target="_blank" rel="noopener">National Cancer Institute: Interpreting biomarker test results</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="computer-input" class="step bio-compute" data-hud-title="Inspect the input files" data-x="-4200"
+      data-y="4000" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container"><span class="eyebrow">Input review · 1 of 4</span></div>
+        <h2 class="slide-title"><span class="gradient-text">Inspect the input files</span></h2>
+        <p class="slide-subtitle">Confirm file names, sample IDs and sample-sheet paths before analysis.</p>
       </div>
       <div class="grid-sidebar">
         <pre class="bio-terminal bio-terminal-scroll" tabindex="0" role="region"
@@ -796,72 +946,34 @@
           transcript.</strong><br>Illustrative commands and identifiers throughout these four slides; no patient data
         or live job.</p>
       <div class="callout info">
-        <div class="callout-content">A sample sheet is the link between the specimen ID and the correct sequencing
-          files.</div>
+        <div class="callout-content">A sample sheet links each sample ID to its read files and assay details.</div>
       </div>
       <aside class="speaker-notes" hidden>
-        <h3>At the computer: inspect the inputs</h3>
-        <h4>Reading the transcript</h4>
+        <h3>Inspect the input files</h3>
+        <h4>Files and sample sheet</h4>
         <ul>
-          <li><code>$</code> marks the shell prompt; the following text is a command. Lines beginning with
-            <code>#</code> are comments. Other lines show example output.
-          </li>
-          <li><code>R1</code> and <code>R2</code> are paired-end read files. All identifiers, file sizes and results are
-            synthetic.</li>
+          <li>The transcript uses synthetic file names, sample identifiers, sizes and output. No patient data or live
+            job appears.</li>
+          <li><code>ls -lh</code> lists matching FASTQ files with sizes and permissions. The sample sheet associates a
+            sample ID with read paths and assay metadata.</li>
+          <li>The shell loop checks whether each R1 file has an expected R2 partner. File presence alone does not
+            confirm matching read counts, synchronised read identifiers or sample identity.</li>
         </ul>
-        <h4>1. Locate and list the input files</h4>
-        <dl class="notes-commands">
-          <dt><code>cd run_042</code> and <code>pwd</code></dt>
-          <dd>Change into the run directory, then display its full path.</dd>
-          <dt><code>ls -lh *.fastq.gz</code></dt>
-          <dd>List matching compressed FASTQ files. <code>-l</code> includes details; <code>-h</code> displays readable
-            file sizes. The wildcard <code>*</code> matches filenames.</dd>
-        </dl>
-        <p>The listing includes file permissions, owner, group and size. <code>-rw-r-----</code> means the owner can
-          read/write, the group can read, and other users have no access.</p>
-        <h4>2. Inspect the sample sheet</h4>
-        <p><code>head -n 3 samples.csv</code> displays the header and two sample rows. Each row links a <strong>sample
-            ID</strong> to its R1/R2 paths, library type, panel and run ID.</p>
-        <h4>3. Check paired-file presence</h4>
+        <h4>FASTQ and file integrity</h4>
         <ul>
-          <li><code>for r1 in *_R1.fastq.gz</code> loops over the R1 files.</li>
-          <li><code>${r1%_R1.fastq.gz}</code> removes the R1 suffix; adding <code>_R2.fastq.gz</code> constructs the
-            expected partner filename.</li>
-          <li><code>test -f "$r2"</code> checks whether that file exists. <code>printf</code> displays the corresponding
-            message; <code>%s</code> inserts a value and <code>\n</code> starts a new line.</li>
-          <li><strong>PAIR FOUND confirms file presence only:</strong> it does not establish matched read counts,
-            synchronised read identifiers or biological sample identity.</li>
+          <li><code>gzip -cd</code> streams decompressed text. <code>head -n 8</code> displays two four-line FASTQ
+            records.</li>
+          <li><code>gzip -t</code> checks compressed-file integrity. It does not validate FASTQ structure or biological
+            quality.</li>
+          <li><code>sha256sum</code> creates or checks a checksum manifest. Matching checksums confirm file contents
+            match the manifest, not that the sample is correctly identified.</li>
         </ul>
-        <h4>4. Preview the FASTQ contents</h4>
-        <p><code>gzip -cd … | head -n 8</code> decompresses the file to standard output without replacing the original.
-          The pipe <code>|</code> passes that output to <code>head</code>, which displays eight lines: two four-line
-          FASTQ records.</p>
-        <ol>
-          <li>Read identifier beginning with <code>@</code>.</li>
-          <li>Nucleotide sequence.</li>
-          <li>The <code>+</code> separator.</li>
-          <li>One encoded quality score per base.</li>
-        </ol>
-        <h4>5. Check compression integrity</h4>
-        <p><code>gzip -t *.fastq.gz</code> tests the compressed files. <code>&amp;&amp;</code> runs the success message
-          only if that command succeeds. This checks compression integrity, <strong>not FASTQ structure or biological
-            quality</strong>.</p>
-        <h4>6. Record and verify checksums</h4>
-        <dl class="notes-commands">
-          <dt><code>sha256sum *.fastq.gz &gt; checksums.sha256</code></dt>
-          <dd>Calculate a SHA-256 fingerprint for each file and write the results to a manifest. <code>&gt;</code>
-            creates or replaces that file.</dd>
-          <dt><code>sha256sum -c checksums.sha256</code></dt>
-          <dd>Recalculate fingerprints and compare them with the manifest. <code>OK</code> indicates a matching
-            checksum.</dd>
-        </dl>
-        <p><strong>Sample identity still depends on reconciliation with laboratory records.</strong></p>
       </aside>
     </section>
     <section id="computer-transfer" class="step bio-compute" data-hud-title="Send the data to HPC" data-x="-4200"
       data-y="2500" data-z="0" data-rotate-y="0">
       <div class="slide-header">
-        <div class="eyebrow-container"><span class="eyebrow">Bioinformatics · 12</span></div>
+        <div class="eyebrow-container"><span class="eyebrow">HPC transfer · 2 of 4</span></div>
         <h2 class="slide-title"><span class="gradient-text">Send the data to HPC</span></h2>
         <p class="slide-subtitle">Copy the run, verify the transfer, then make it available to the analysis.</p>
       </div>
@@ -898,8 +1010,8 @@
 <span class="comment"># Matching checksums confirm file integrity, not sample identity.</span>
 <span class="comment"># The source files remain in place; rsync here copies rather than moves.</span></code></pre>
         <div>
-          <h3 class="bio-side-title">HPC = shared computing power</h3>
-          <p class="bio-lead">Large analyses run on dedicated servers.</p>
+          <h3 class="bio-side-title">High-performance computing (HPC)</h3>
+          <p class="bio-lead">Large analyses run on managed, shared servers.</p>
           <p class="bio-lead">A checksum is a file fingerprint: matching fingerprints help confirm that the copy is
             intact.</p>
         </div>
@@ -912,50 +1024,28 @@
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Send the data to HPC</h3>
-        <h4>1. Prepare the destination</h4>
-        <p><code>ssh analyst@hpc.example "mkdir -p …"</code> connects as <code>analyst</code> and runs the quoted
-          command remotely. <code>mkdir -p</code> creates the destination and any missing parent directories; an
-          existing directory is accepted.</p>
-        <h4>2. Copy the run</h4>
-        <dl class="notes-commands">
-          <dt><code>rsync -av --progress run_042/ analyst@hpc.example:/project/…/run_042/</code></dt>
-          <dd>Copy the run directory’s contents to the remote system over SSH in this example.</dd>
-        </dl>
+        <h4>Transfer</h4>
         <ul>
-          <li><code>-a</code>: archive mode, including recursive copying and preservation of common file attributes
-            where permissions allow.</li>
-          <li><code>-v</code>: verbose output showing the transfer activity.</li>
-          <li><code>--progress</code>: display progress for transferred files.</li>
-          <li>The trailing slash in <code>run_042/</code> means <strong>copy the directory’s contents</strong>. The
-            colon after the hostname separates the remote host from its destination path.</li>
-          <li>The source files remain in place. A transfer listing alone does not replace independent checksum
-            verification.</li>
+          <li>HPC means high-performance computing. The example uses synthetic paths and a placeholder host name.</li>
+          <li><code>ssh</code> opens a remote connection. <code>rsync -av --progress</code> copies the run contents over
+            SSH and shows transfer progress.</li>
+          <li>The source files remain in place. A successful transfer listing does not replace checksum verification.
+          </li>
         </ul>
-        <h4>3. Open a remote session</h4>
-        <p><code>ssh analyst@hpc.example</code> opens an interactive session on the HPC login node. The subsequent
-          <code>cd</code>, checksum and sample-sheet commands run on that system.
-        </p>
-        <h4>4. Verify the transferred files</h4>
-        <p><code>sha256sum -c checksums.sha256</code> compares the destination files against the manifest created at the
-          source. <strong>Matching hashes verify file contents, not sample identity or biological quality.</strong></p>
-        <h4>5. Check the analysis input paths</h4>
-        <p><code>head -n 3 samples.csv</code> displays the header and two sample rows. Here the remote files use the
-          same absolute paths as the sample sheet. A different destination layout requires corresponding input-path
-          updates.</p>
-        <h4>Infrastructure and scope</h4>
+        <h4>Verification and access</h4>
         <ul>
-          <li><strong>HPC</strong> means high-performance computing on shared servers; <code>hpc.example</code> is a
-            placeholder hostname.</li>
-          <li>Commands and outputs are synthetic. Managed transfer services or shared storage are alternatives.</li>
-          <li>Permissions, encryption and storage location follow local requirements. The source checksum manifest is
-            retained with the run records.</li>
+          <li><code>sha256sum -c</code> checks the copied files against the source manifest. Matching hashes verify file
+            integrity, not sample identity or biological quality.</li>
+          <li>If the destination path changes, the sample sheet must point to the correct remote files.</li>
+          <li>Transfer method, encryption, permissions and storage location follow local information-security and
+            retention requirements.</li>
         </ul>
       </aside>
     </section>
     <section id="computer-pipeline" class="step bio-compute" data-hud-title="Run and monitor the pipeline"
       data-x="-4200" data-y="1000" data-z="0" data-rotate-y="0">
       <div class="slide-header">
-        <div class="eyebrow-container"><span class="eyebrow">Bioinformatics · 13</span></div>
+        <div class="eyebrow-container"><span class="eyebrow">Pipeline run · 3 of 4</span></div>
         <h2 class="slide-title"><span class="gradient-text">Run and monitor the pipeline</span></h2>
         <p class="slide-subtitle">One submitted job can coordinate many tools and analysis steps.</p>
       </div>
@@ -1030,80 +1120,31 @@
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Run and monitor the pipeline</h3>
-        <h4>Left pane · Submit and monitor</h4>
-        <dl class="notes-commands">
-          <dt><code>mkdir -p logs results</code></dt>
-          <dd>Create the output directories. The log directory must exist before submission because Slurm opens the job
-            log before the script runs.</dd>
-          <dt><code>sbatch run-panel.sh</code></dt>
-          <dd>Submit the script to Slurm. The returned job ID, <code>8421</code>, identifies this submission; it does
-            not mean analysis has finished.</dd>
-          <dt><code>squeue -j 8421 -o "%.8i %.12j %.10T %.20R"</code></dt>
-          <dd>Show this job’s queue status. <code>-j</code> selects the job and <code>-o</code> formats the columns: job
-            ID, name, state, and allocated node or waiting reason. The numbers set column widths.</dd>
-          <dt><code>tail -n 8 logs/panel-8421.log</code></dt>
-          <dd>Display the last eight lines of the execution log. The messages shown summarise pipeline stages and output
-            locations.</dd>
-          <dt><code>ls results/</code></dt>
-          <dd>List the outputs available for subsequent review.</dd>
-        </dl>
+        <h4>Slurm submission</h4>
         <ul>
-          <li><strong>PENDING (Resources):</strong> queued while waiting for resources.</li>
-          <li><strong>RUNNING:</strong> resources have been allocated and the job is executing.</li>
-          <li><strong>Execution completion is not clinical approval.</strong> Sample QC and result review remain
-            separate steps.</li>
+          <li><code>sbatch</code> submits a job script to Slurm. Slurm returns a job ID. <code>squeue</code> shows
+            whether the job is waiting or running.</li>
+          <li><code>PENDING</code> means the job waits for resources or another condition. <code>RUNNING</code> means
+            the scheduler has started it.</li>
+          <li>The shown job ID, resource requests, paths and log messages are synthetic. Resource needs depend on the
+            validated workflow and sample.</li>
         </ul>
-        <h4>Right pane · Job script and resource requests</h4>
+        <h4>Nextflow and outputs</h4>
         <ul>
-          <li><code>#!/usr/bin/env bash</code> selects Bash as the script interpreter.</li>
-          <li><code>#SBATCH</code> lines are instructions read by Slurm: <code>--job-name</code> labels the job,
-            <code>--cpus-per-task=2</code> requests two CPUs, <code>--mem=4G</code> requests memory, and
-            <code>--time=04:00:00</code> sets a four-hour runtime limit.
+          <li>The Bash script loads a site-provided Nextflow environment and starts a configured pipeline. The fictional
+            <code>-profile slurm</code> supplies site-specific scheduler and task settings.</li>
+          <li>The example input and output parameters belong to this fictional pipeline. They are not universal Nextflow
+            options.</li>
+          <li>The execution report and task trace describe computational execution. A completed job does not establish
+            sample QC or clinical approval.</li>
+          <li>Reproducibility depends on recording pipeline, software, reference, annotation and parameter versions.
           </li>
-          <li><code>--output=logs/panel-%j.log</code> sets the log path; Slurm replaces <code>%j</code> with the job ID.
-          </li>
-          <li>These requests cover the <strong>Nextflow controller</strong>. The configured Slurm profile submits
-            analysis tasks with their own resource requirements.</li>
-        </ul>
-        <h4>Script environment</h4>
-        <ul>
-          <li><code>set -euo pipefail</code> enables stricter shell error handling: failures can stop the script, unset
-            variables produce errors, and a failed command within a pipe makes that pipeline fail. Bash has exceptions
-            to <code>-e</code>; this is not a replacement for checking outputs.</li>
-          <li><code>cd</code> selects the run directory. <code>module load nextflow</code> activates the site-provided
-            Nextflow environment.</li>
-          <li>A trailing <code>\</code> continues the command onto the next line.</li>
-        </ul>
-        <h4>Nextflow command · What each option provides</h4>
-        <dl class="notes-commands">
-          <dt><code>nextflow run /pipelines/panel/1.0/main.nf</code></dt>
-          <dd>Run the selected pipeline release.</dd>
-          <dt><code>-profile slurm</code></dt>
-          <dd>Load an existing site-configured profile defining scheduler integration, task resources and software
-            settings. The profile name alone does not create that configuration.</dd>
-          <dt><code>--input samples.csv</code> and <code>--outdir results</code></dt>
-          <dd>Supply the sample sheet and output directory. These parameters are defined by this fictional pipeline, not
-            universally by Nextflow.</dd>
-          <dt><code>-with-report results/execution.html</code></dt>
-          <dd>Generate an HTML summary of computational execution.</dd>
-          <dt><code>-with-trace results/tasks.tsv</code></dt>
-          <dd>Generate a tab-separated record of task status and execution metrics.</dd>
-        </dl>
-        <h4>Interpretation and traceability</h4>
-        <ul>
-          <li>DNA inputs here support the configured DNA analysis branches. RNA fusion analysis requires suitable RNA
-            inputs and its own validated workflow.</li>
-          <li>The job ID, resource values, profile, paths and log messages are illustrative; a fixed release path does
-            not itself establish validation.</li>
-          <li>Traceability includes software/container versions, reference genome, annotation database versions,
-            parameters and logs. Failed tasks require investigation before rerunning.</li>
-          <li><code>execution.html</code> is a computational report, <strong>not the clinical report</strong>.</li>
         </ul>
         <h4>Sources</h4>
         <ul class="notes-sources">
-          <li><a href="https://slurm.schedmd.com/sbatch.html" target="_blank" rel="noopener">Slurm sbatch</a></li>
-          <li><a href="https://slurm.schedmd.com/squeue.html" target="_blank" rel="noopener">Slurm squeue</a></li>
-          <li><a href="https://docs.seqera.io/nextflow/reports/" target="_blank" rel="noopener">Nextflow reports</a>
+          <li><a href="https://slurm.schedmd.com/sbatch.html" target="_blank" rel="noopener">Slurm: sbatch</a></li>
+          <li><a href="https://slurm.schedmd.com/squeue.html" target="_blank" rel="noopener">Slurm: squeue</a></li>
+          <li><a href="https://docs.seqera.io/nextflow/reports/" target="_blank" rel="noopener">Nextflow: Reports</a>
           </li>
         </ul>
       </aside>
@@ -1111,9 +1152,10 @@
     <section id="computer-outputs" class="step bio-compute" data-hud-title="Manage, curate and store the outputs"
       data-x="-4200" data-y="-500" data-z="0" data-rotate-y="0">
       <div class="slide-header">
-        <div class="eyebrow-container"><span class="eyebrow">Bioinformatics · 14</span></div>
+        <div class="eyebrow-container"><span class="eyebrow">Output records · 4 of 4</span></div>
         <h2 class="slide-title"><span class="gradient-text">Manage, curate and store the outputs</span></h2>
-        <p class="slide-subtitle">The result is a traceable record, not just a folder of files.</p>
+        <p class="slide-subtitle">Retain files, software versions, review decisions and the released report together.
+        </p>
       </div>
       <div class="grid-sidebar">
         <pre class="bio-terminal"><code><span class="comment">run_042/</span>
@@ -1133,150 +1175,37 @@
         </div>
       </div>
       <div class="callout info">
-        <div class="callout-content">Temporary compute space is not the archive. Keep reviewed releases distinct from
-          working results.</div>
+        <div class="callout-content">Keep working files separate from the approved report and retained analysis record.
+        </div>
       </div>
       <aside class="speaker-notes" hidden>
         <h3>Manage, curate and store the outputs</h3>
-        <h4>Reading the directory tree</h4>
-        <p><code>run_042/</code> is the run’s parent directory. The branch characters show the folders beneath it; this
-          is a schematic file organisation, not executable code.</p>
-        <dl class="notes-commands">
-          <dt><code>inputs/</code></dt>
-          <dd>Original FASTQ files and the sample sheet linking identifiers to inputs.</dd>
-          <dt><code>results/</code></dt>
-          <dd>Computational findings: BAM alignments, VCF candidate variants and result tables from other analysis
-            branches.</dd>
-          <dt><code>qc/</code></dt>
-          <dd>Quality summaries supporting the assessment of sample and analysis suitability.</dd>
-          <dt><code>logs/</code></dt>
-          <dd>Execution records and software/version information supporting troubleshooting and reproducibility.</dd>
-          <dt><code>review/</code></dt>
-          <dd>Curation decisions, supporting evidence and reviewer records.</dd>
-          <dt><code>released/</code></dt>
-          <dd>Approved, versioned reports, kept distinct from working results.</dd>
-        </dl>
+        <h4>Analysis record</h4>
+        <ul>
+          <li><code>inputs/</code> holds source FASTQ files and sample metadata. <code>results/</code> holds alignments,
+            candidate variants and other analysis outputs.</li>
+          <li><code>qc/</code> holds quality summaries. <code>logs/</code> holds execution messages and software
+            details. <code>review/</code> records curation decisions and supporting evidence.</li>
+          <li><code>released/</code> identifies the approved report version. The directory tree is schematic. Local
+            systems may store the same records in other places.</li>
+        </ul>
         <h4>Curation and retention</h4>
         <ul>
-          <li>Each reviewed finding is linked to evidence sources and dates, reviewer, software/reference versions and
-            report version.</li>
-          <li>Changes to released reports require <strong>traceable revisions</strong>.</li>
-          <li>Retention of raw data, alignments, intermediates and reports follows local policy.</li>
-          <li><strong>HPC scratch space can be purged.</strong> Long-term storage requires retained copies and backups
-            with restoration checks.</li>
-          <li>The tree illustrates record types; information systems, review platforms, databases or object stores may
-            hold the same information.</li>
-        </ul>
-      </aside>
-    </section>
-    <section id="summary" data-hud-title="The report: findings with their limits" class="step" data-x="-2200"
-      data-y="400" data-z="500" data-rotate-y="245">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 15</span>
-        </div>
-        <h2 class="slide-title"><span class="gradient-text">The report: findings with their limits</span></h2>
-        <p class="slide-subtitle">A reviewed molecular report supports the pathologist’s interpretation.</p>
-      </div>
-      <div class="grid-sidebar">
-        <div class="bio-report">
-          <div class="bio-report-top">MOLECULAR FINDINGS · teaching example</div>
-          <h3>Sample &amp; test</h3>
-          <p>Tissue specimen • targeted DNA/RNA panel</p>
-          <h3>Reviewed finding</h3>
-          <p>A gene change detected with supporting evidence</p>
-          <h3>Quality &amp; limitations</h3>
-          <p>State what was assessed, and what could not be assessed reliably</p>
-          <h3>Interpretive context</h3>
-          <p>Relevant evidence, uncertainty, and authorised review</p>
-        </div>
-        <div>
-          <h3 class="bio-side-title">Clinical context</h3>
-          <p class="bio-lead">The pathologist combines molecular findings with morphology and other results.</p>
-          <p class="bio-lead">The treating team considers diagnosis, treatment options and the patient’s situation.</p>
-        </div>
-      </div>
-      <div class="callout info">
-        <div class="callout-content">“No relevant change detected” does not mean “no cancer” or “every possible change
-          excluded”.</div>
-      </div>
-      <aside class="speaker-notes" hidden>
-        <h3>The report: findings with their limits</h3>
-        <h4>Reporting stages</h4>
-        <ul>
-          <li><strong>Software output:</strong> computational findings and quality metrics.</li>
-          <li><strong>Reviewed molecular report:</strong> findings with supporting evidence, interpretation and
-            limitations.</li>
-          <li><strong>Integrated diagnosis:</strong> molecular results considered alongside morphology and other
-            clinical information.</li>
-        </ul>
-        <h4>Report content and limits</h4>
-        <ul>
-          <li>Reports include identifiers, methods and scope, findings, relevant evidence, quality limitations and
-            authorisation.</li>
-          <li>Reporting and sign-out pathways are laboratory-specific.</li>
-          <li>A biomarker may inform diagnosis or treatment, but <strong>does not guarantee an effective
-              treatment</strong>.</li>
-          <li>The displayed report is schematic and contains no patient result.</li>
-        </ul>
-        <h4>Sources</h4>
-        <ul class="notes-sources">
-          <li><a href="https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"
-              target="_blank" rel="noopener">NCI: interpreting biomarker results</a></li>
-        </ul>
-      </aside>
-    </section>
-    <section id="decisions" data-hud-title="What bioinformatics contributes" class="step" data-x="-1100" data-y="-1500"
-      data-z="200" data-rotate-y="285">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">Bioinformatics · 16</span>
-        </div>
-        <h2 class="slide-title"><span class="gradient-text">What bioinformatics contributes</span></h2>
-        <p class="slide-subtitle">Reliable evidence that people can interpret.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card highlight-cyan">
-          <div class="card-title">Checks</div>
-          <div class="card-body">Is the available evidence good enough?</div>
-        </div>
-        <div class="card highlight-magenta">
-          <div class="card-title">Finds</div>
-          <div class="card-body">Which kinds of change does this test support?</div>
-        </div>
-        <div class="card highlight-purple">
-          <div class="card-title">Explains</div>
-          <div class="card-body">What is known, and what remains uncertain?</div>
-        </div>
-      </div>
-      <img class="bio-figure" src="./assets/specimen-journey.svg"
-        alt="The full specimen journey returns to clinical review.">
-      <div class="callout info">
-        <div class="callout-content">
-          <strong>The final handoff is a reviewed finding with context and limits.</strong>
-        </div>
-      </div>
-      <aside class="speaker-notes" hidden>
-        <h3>What bioinformatics contributes</h3>
-        <h4>Bioinformatics contributions</h4>
-        <ul>
-          <li><strong>Checks:</strong> assessment of data quality and analytical suitability.</li>
-          <li><strong>Finds:</strong> detection of the variant types supported by the assay.</li>
-          <li><strong>Explains:</strong> annotation and evidence that support interpretation, with uncertainty made
-            explicit.</li>
-        </ul>
-        <h4>The final handoff</h4>
-        <ul>
-          <li>Wet-lab measurements and computational analysis are interdependent.</li>
-          <li>Consistent, traceable processing supports a reviewed finding with context and limitations.</li>
-          <li>Analytical scope varies by test; no single assay detects every type of change.</li>
+          <li>Link each reviewed finding to its evidence, reviewer, date, software and reference versions, and report
+            version.</li>
+          <li>Keep working results separate from approved releases. Track later report changes with version history.
+          </li>
+          <li>Retention periods, access controls, backups and restoration checks follow local policy. HPC scratch
+            storage may be temporary.</li>
         </ul>
       </aside>
     </section>
     <section id="overview" data-hud-title="Overview &amp; discussion" class="step" data-x="1200" data-y="1400"
       data-z="4800" data-scale="5.2">
       <h2 class="slide-title"><span class="gradient-text">Overview &amp; discussion</span></h2>
-      <p>Select a topic to revisit it. Press <strong>N</strong> on a slide for presenter notes and sources.</p>
+      <p>Select a topic to revisit it. Press <strong>N</strong> for presenter notes and sources. The four computer
+        slides
+        contain optional implementation detail.</p>
       <div class="overview-grid">
         <button class="overview-pill-btn" data-target="intro"><span>01</span>Bioinformatics in the specimen
           journey</button>
@@ -1285,30 +1214,36 @@
         <button class="overview-pill-btn" data-target="three-cards"><span>03</span>The specimen sets the limits</button>
         <button class="overview-pill-btn" data-target="four-metrics"><span>04</span>Sequencing produces short
           reads</button>
-        <button class="overview-pill-btn" data-target="comparison"><span>05</span>A repeatable workflow, with different
-          branches</button>
-        <button class="overview-pill-btn" data-target="specifications"><span>06</span>Quality control: can we trust the
-          evidence?</button>
-        <button class="overview-pill-btn" data-target="two-perspectives"><span>07</span>Mapping: where does each read
-          belong?</button>
-        <button class="overview-pill-btn" data-target="workflow"><span>08</span>Analysis example: a base
-          substitution</button>
-        <button class="overview-pill-btn" data-target="sidebar"><span>09</span>Analysis examples: copies &amp;
-          fusions</button>
-        <button class="overview-pill-btn" data-target="technical-example"><span>10</span>Annotation: give a finding
-          biological context</button>
-        <button class="overview-pill-btn" data-target="computer-input"><span>11</span>At the computer: inspect the
-          inputs</button>
-        <button class="overview-pill-btn" data-target="computer-transfer"><span>12</span>Send the data to HPC</button>
-        <button class="overview-pill-btn" data-target="computer-pipeline"><span>13</span>Run and monitor the
-          pipeline</button>
-        <button class="overview-pill-btn" data-target="computer-outputs"><span>14</span>Manage, curate and store the
-          outputs</button>
-        <button class="overview-pill-btn" data-target="summary"><span>15</span>The report: findings with their
-          limits</button>
-        <button class="overview-pill-btn" data-target="decisions"><span>16</span>What bioinformatics
-          contributes</button>
+        <button class="overview-pill-btn" data-target="comparison"><span>05</span>Common analysis workflow</button>
+        <button class="overview-pill-btn" data-target="assay-comparison"><span>06</span>TMB and HRD: why assay results
+          differ</button>
+        <button class="overview-pill-btn" data-target="specifications"><span>07</span>Quality control and
+          filtering</button>
+        <button class="overview-pill-btn" data-target="two-perspectives"><span>08</span>Read mapping to the
+          reference</button>
+        <button class="overview-pill-btn" data-target="workflow"><span>09</span>Small variants: an SNV example</button>
+        <button class="overview-pill-btn" data-target="sidebar"><span>10</span>Copy number and fusion examples</button>
+        <button class="overview-pill-btn" data-target="technical-example"><span>11</span>Annotation and
+          curation</button>
+        <button class="overview-pill-btn" data-target="summary"><span>12</span>Clinical report and team handoff</button>
+        <button class="overview-pill-btn" data-target="computer-input"><span>13</span>Input review · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-transfer"><span>14</span>HPC transfer · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-pipeline"><span>15</span>Pipeline run · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-outputs"><span>16</span>Output records · optional
+          detail</button>
       </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Overview and discussion</h3>
+        <h4>Slide map</h4>
+        <ul>
+          <li>The buttons link to the 12 core content slides and four computer-workflow examples.</li>
+          <li>The computer examples use synthetic commands to show input review, HPC transfer, pipeline execution and
+            output curation.</li>
+        </ul>
+      </aside>
     </section>
   </main>
   <!-- ==========================================================================
