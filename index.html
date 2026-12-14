@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
-    Internundervisning - Presentation Template
+    Bioinformatics · The specimen journey
   </title>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,9 +15,11 @@
     rel="stylesheet">
   <!-- Main Presentation Theme -->
   <link rel="stylesheet" href="./src/theme.css">
+
 </head>
 
-<body class="impress-not-supported">
+<body class="impress-not-supported bioinf-deck">
+  <noscript>This slide deck requires JavaScript. Enable JavaScript to use the presentation.</noscript>
   <!-- Fallback message for unsupported / legacy browsers -->
   <div class="fallback-message">
     <h2>
@@ -42,7 +44,7 @@
       <div class="hud-brand">
         <span class="hud-pulse-dot">
         </span>
-        <span style="font-size: 0.7rem;">
+        <span class="hud-department">
           Department of Pathology,
           <br>
           Stavanger University Hospital
@@ -51,7 +53,7 @@
       <div class="hud-top-right">
         <div class="hud-center-title">
           <strong id="hud-chapter-num">
-            01 / 13
+            01 / 18
           </strong>
           <span id="hud-chapter-title">
             Presentation Title
@@ -168,1492 +170,1126 @@
   <div id="live-caption-output" class="live-caption-output" role="status" aria-live="polite" aria-atomic="true" hidden>
   </div>
   <!-- ==========================================================================
-           IMPRESS.JS 3D CANVAS & SLIDES (13-Slide Starter Deck)
+           IMPRESS.JS 3D CANVAS: title, core slides, overview and technical appendix
            ========================================================================== -->
   <main id="impress" data-transition-duration="1000" data-width="1920" data-height="1080">
-    <!-- SLIDE 01: Title & presenters. Replace bracketed text; retain the classes for this layout. -->
-    <section id="intro" data-hud-title="Title &amp; Departmental Framing" class="step" data-x="0" data-y="0" data-z="0"
-      data-rotate-y="0">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            🏥 Stavanger University Hospital
-          </span>
-          <span class="eyebrow purple">
-            Department of Pathology
-          </span>
-          <span class="dna-badge">
-            December 16<sup>th</sup>, 2026
-          </span>
-        </div>
-        <h1 class="intro-hero-title">
-          Large Gene Panels: <span class="gradient-text">Advantages &amp; Disadvantages</span>
-          <br><span style="font-size: 42px; font-weight: 600; color: #94a3b8;">from Bench to Bioinformatics</span>
-        </h1>
-        <div class="presenter-badge-container">
-          <div class="presenter-pill bench">
-            <span>
-              🔬
+    <section id="title" data-hud-title="Large Gene Panels: Bioinformatics"
+      data-caption-phrases="Large gene panels|advantages and disadvantages|bioinformatics|molecular biologist|bioinformatician|Sigmund Sperstad|Håvard Molversmyr|store genpaneler|genpanel|fordeler og ulemper|bioinformatikk|molekylærbiolog|bioinformatiker"
+      class="step" data-x="0" data-y="0" data-z="1500" data-rotate-y="0" data-rotate-z="0">
+      <div class="title-zoom-scene">
+        <div class="slide-header">
+          <div class="eyebrow-container">
+            <span class="eyebrow">
+              🏥 Stavanger University Hospital
             </span>
-            <span>
-              <strong>
-                Sigund Sperstad, PhD
-              </strong>
-              · Molecular Biologist
+            <span class="eyebrow purple">
+              Department of Pathology
+            </span>
+            <span class="dna-badge">
+              December 16<sup>th</sup>, 2026
             </span>
           </div>
-          <div class="presenter-pill bioinfo">
-            <span>
-              💻
-            </span>
-            <span>
-              <strong>
-                Håvard Molversmyr, MSc
-              </strong>
-              · Bioinformatician
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Perspective one]
-          </div>
-          <div class="card-body">
-            [Introduce the first perspective in two short sentences.]
-          </div>
-        </div>
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Perspective two]
-          </div>
-          <div class="card-body">
-            [Introduce the second perspective and its relevance.]
-          </div>
-        </div>
-      </div>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Purpose]
-          </strong>
-          [Explain what the audience should understand by the end.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 02: Two-column cards. Replace bracketed text; retain the classes for this layout. -->
-    <section id="two-cards" data-hud-title="Two-Column Cards" class="step" data-x="1800" data-y="-200" data-z="-500"
-      data-rotate-y="-25">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="grid-2">
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [First topic]
-          </div>
-          <div class="card-body">
-            <ul class="card-list">
-              <li>
+          <h1 class="intro-hero-title">
+            Large Gene Panels: <span class="gradient-text">Advantages &amp; Disadvantages</span>
+            <br><span class="intro-hero-subtitle">from Bench to <strong>Bioinformatics</strong></span>
+          </h1>
+          <div class="presenter-badge-container">
+            <div class="presenter-pill bench handoff-card bench-presenter-badge">
+              <span>
+                🔬
+              </span>
+              <span>
                 <strong>
-                  [Key point]:
+                  Sigmund Sperstad, PhD
                 </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
+                · Molecular Biologist
+              </span>
+            </div>
+            <div class="presenter-pill bioinfo handoff-card bioinfo-presenter-badge">
+              <span>
+                💻
+              </span>
+              <span>
                 <strong>
-                  [Second point]:
+                  Håvard Molversmyr, MSc
                 </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Second topic]
-          </div>
-          <div class="card-body">
-            <ul class="card-list magenta">
-              <li>
-                <strong>
-                  [Key point]:
-                </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
-                <strong>
-                  [Second point]:
-                </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Main takeaway]
-          </strong>
-          [Write the one sentence the audience should remember.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 03: Three-column cards. Replace bracketed text; retain the classes for this layout. -->
-    <section id="three-cards" data-hud-title="Three-Column Cards" class="step" data-x="3600" data-y="0" data-z="-1000"
-      data-rotate-y="-50">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow magenta">
-            [Section label]
-          </span>
-          <span class="pill pill-magenta">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="grid-3">
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Topic 1]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this topic in one or two sentences.]
-            </p>
-            <ul class="card-list">
-              <li>
-                <strong>
-                  [Key point]:
-                </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
-                <strong>
-                  [Second point]:
-                </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Topic 2]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this topic in one or two sentences.]
-            </p>
-            <ul class="card-list magenta">
-              <li>
-                <strong>
-                  [Key point]:
-                </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
-                <strong>
-                  [Second point]:
-                </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="card highlight-purple">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Topic 3]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this topic in one or two sentences.]
-            </p>
-            <ul class="card-list purple">
-              <li>
-                <strong>
-                  [Key point]:
-                </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
-                <strong>
-                  [Second point]:
-                </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="callout warning" style="margin-top: 18px;">
-        <span class="callout-icon">
-          ⚠️
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Important limitation]
-          </strong>
-          [Explain the qualification that affects all three topics.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 04: Metrics & supporting cards. Replace bracketed text; retain the classes for this layout. -->
-    <section id="four-metrics" data-hud-title="Four-Metric Grid" class="step" data-x="4800" data-y="1200" data-z="-800"
-      data-rotate-y="-35">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="metric-hero-grid">
-        <div class="metric-box">
-          <div class="metric-number ">
-            [—]
-          </div>
-          <div class="metric-label">
-            [Metric 1]
-          </div>
-          <div class="metric-sub">
-            [Unit / period / source]
-          </div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-number magenta">
-            [—]
-          </div>
-          <div class="metric-label">
-            [Metric 2]
-          </div>
-          <div class="metric-sub">
-            [Unit / period / source]
-          </div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-number purple">
-            [—]
-          </div>
-          <div class="metric-label">
-            [Metric 3]
-          </div>
-          <div class="metric-sub">
-            [Unit / period / source]
-          </div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-number green">
-            [—]
-          </div>
-          <div class="metric-label">
-            [Metric 4]
-          </div>
-          <div class="metric-sub">
-            [Unit / period / source]
-          </div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [What the numbers show]
-          </div>
-          <div class="card-body">
-            [Describe the comparison or pattern. Include the population, denominator and time
-            period.]
-          </div>
-        </div>
-        <div class="card highlight-green">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [How to interpret them]
-          </div>
-          <div class="card-body">
-            [Add the context and uncertainty needed to interpret these numbers.]
-          </div>
-        </div>
-      </div>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Source]
-          </strong>
-          [Reference and date. Replace every metric placeholder before use.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 05: Comparison table. Replace bracketed text; retain the classes for this layout. -->
-    <section id="comparison" data-hud-title="Comparison Table" class="step" data-x="4600" data-y="2800" data-z="-300"
-      data-rotate-y="0">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>
-              [Criterion]
-            </th>
-            <th>
-              [Option A]
-            </th>
-            <th>
-              [Option B]
-            </th>
-            <th>
-              [Option C]
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <strong>
-                [Criterion 1]
-              </strong>
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>
-                [Criterion 2]
-              </strong>
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td class="highlight-col">
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>
-                [Criterion 3]
-              </strong>
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>
-                [Criterion 4]
-              </strong>
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong>
-                [Criterion 5]
-              </strong>
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-            <td>
-              [Value / description]
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Interpretation]
-          </strong>
-          [Explain the most important difference and the evidence supporting it.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 06: Three specification cards. Replace bracketed text; retain the classes for this layout. -->
-    <section id="specifications" data-hud-title="Specification Cards" class="step" data-x="3600" data-y="4000"
-      data-z="200" data-rotate-y="30">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow purple">
-            [Section label]
-          </span>
-          <span class="pill pill-purple">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="grid-3">
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Option 1]
-          </div>
-          <div class="card-body">
-            <table class="spec-table-compact">
-              <tr>
-                <td class="spec-name">
-                  [Property 1]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 2]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 3]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 4]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 5]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-            </table>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-cyan">
-                [Status / category]
+                · Bioinformatician
               </span>
             </div>
           </div>
         </div>
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Option 2]
-          </div>
-          <div class="card-body">
-            <table class="spec-table-compact">
-              <tr>
-                <td class="spec-name">
-                  [Property 1]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 2]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 3]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 4]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 5]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-            </table>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-magenta">
-                [Status / category]
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="card highlight-purple">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Option 3]
-          </div>
-          <div class="card-body">
-            <table class="spec-table-compact">
-              <tr>
-                <td class="spec-name">
-                  [Property 1]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 2]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 3]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 4]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-              <tr>
-                <td class="spec-name">
-                  [Property 5]
-                </td>
-                <td>
-                  [Value / detail]
-                </td>
-              </tr>
-            </table>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-purple">
-                [Status / category]
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="callout warning" style="margin-top: 18px;">
-        <span class="callout-icon">
-          ⚠️
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Comparison scope]
-          </strong>
-          [Specify versions, conditions or assumptions needed for a fair comparison.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 07: Two speaker perspectives. Replace bracketed text; retain the classes for this layout. -->
-    <section id="two-perspectives" data-hud-title="Two Speaker Perspectives" class="step" data-x="2000" data-y="4600"
-      data-z="700" data-rotate-y="65">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="two-speaker-split">
-        <div class="speaker-card bench-focus">
-          <span class="speaker-tag bench">
-            [Perspective 1]
-          </span>
-          <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 12px;">
-            [Perspective heading]
-          </h3>
-          <ul class="card-list magenta">
-            <li>
-              <strong>
-                [Key point]:
-              </strong>
-              [Add one supporting sentence.]
-            </li>
-            <li>
-              <strong>
-                [Second point]:
-              </strong>
-              [Add an example or implication.]
-            </li>
-            <li>
-              <strong>
-                [Third point]:
-              </strong>
-              [Add a limitation or next step.]
-            </li>
-          </ul>
-        </div>
-        <div class="speaker-card bioinfo-focus">
-          <span class="speaker-tag bioinfo">
-            [Perspective 2]
-          </span>
-          <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 12px;">
-            [Perspective heading]
-          </h3>
-          <ul class="card-list">
-            <li>
-              <strong>
-                [Key point]:
-              </strong>
-              [Add one supporting sentence.]
-            </li>
-            <li>
-              <strong>
-                [Second point]:
-              </strong>
-              [Add an example or implication.]
-            </li>
-            <li>
-              <strong>
-                [Third point]:
-              </strong>
-              [Add a limitation or next step.]
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="callout success" style="margin-top: 18px;">
-        <span class="callout-icon">
-          ✓
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Shared conclusion]
-          </strong>
-          [Connect the two perspectives in one clear sentence.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 08: Workflow & responsibilities. Replace bracketed text; retain the classes for this layout. -->
-    <section id="workflow" data-hud-title="Workflow & Responsibilities" class="step" data-x="400" data-y="4400"
-      data-z="1100" data-rotate-y="100">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow green">
-            [Section label]
-          </span>
-          <span class="pill pill-green">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="pipeline-diagram">
-        <div class="pipeline-step">
-          <span class="pipeline-step-num">
-            Step 01
-          </span>
-          <div class="pipeline-step-title">
-            [Stage 1]
-          </div>
-          <div class="pipeline-step-desc">
-            [Input, action or output]
-          </div>
-        </div>
-        <div class="pipeline-connector">
-          ➜
-        </div>
-        <div class="pipeline-step">
-          <span class="pipeline-step-num">
-            Step 02
-          </span>
-          <div class="pipeline-step-title">
-            [Stage 2]
-          </div>
-          <div class="pipeline-step-desc">
-            [Input, action or output]
-          </div>
-        </div>
-        <div class="pipeline-connector">
-          ➜
-        </div>
-        <div class="pipeline-step">
-          <span class="pipeline-step-num">
-            Step 03
-          </span>
-          <div class="pipeline-step-title">
-            [Stage 3]
-          </div>
-          <div class="pipeline-step-desc">
-            [Input, action or output]
-          </div>
-        </div>
-        <div class="pipeline-connector">
-          ➜
-        </div>
-        <div class="pipeline-step">
-          <span class="pipeline-step-num">
-            Step 04
-          </span>
-          <div class="pipeline-step-title">
-            [Stage 4]
-          </div>
-          <div class="pipeline-step-desc">
-            [Input, action or output]
-          </div>
-        </div>
-        <div class="pipeline-connector">
-          ➜
-        </div>
-        <div class="pipeline-step">
-          <span class="pipeline-step-num">
-            Step 05
-          </span>
-          <div class="pipeline-step-title">
-            [Stage 5]
-          </div>
-          <div class="pipeline-step-desc">
-            [Input, action or output]
-          </div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top: 20px;">
-        <div class="card highlight-green">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Inputs & ownership]
-          </div>
-          <div class="card-body">
-            [Describe the input material, responsible person and handoff.]
-          </div>
-        </div>
-        <div class="card highlight-amber">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [Outputs & quality checks]
-          </div>
-          <div class="card-body">
-            [Describe the output, acceptance criteria and escalation route.]
-          </div>
-        </div>
-      </div>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Main takeaway]
-          </strong>
-          [Write the one sentence the audience should remember.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 09: Main content & sidebar. Replace bracketed text; retain the classes for this layout. -->
-    <section id="sidebar" data-hud-title="Sidebar Layout" class="step" data-x="-1200" data-y="3600" data-z="1300"
-      data-rotate-y="135">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="grid-sidebar">
-        <div>
-          <div class="card highlight-cyan">
+        <div class="grid-2 title-handoff-grid">
+          <div class="card highlight-magenta handoff-card bench-card">
             <div class="card-title">
               <span class="icon">
                 ◆
               </span>
-              [Main explanation]
+              Bench perspective
             </div>
             <div class="card-body">
-              <p>
-                [Use this wider column for the main argument, evidence or example.]
-              </p>
-              <ul class="card-list">
-                <li>
-                  <strong>
-                    [Key point]:
-                  </strong>
-                  [Add one supporting sentence.]
-                </li>
-                <li>
-                  <strong>
-                    [Second point]:
-                  </strong>
-                  [Add an example or implication.]
-                </li>
-                <li>
-                  <strong>
-                    [Third point]:
-                  </strong>
-                  [Add a limitation or next step.]
-                </li>
-              </ul>
+              Sigmund has shown how one panel can cover many biomarkers. The challenges include sample choice,
+              validation and comparing assay-specific TMB or HRD scores.
             </div>
           </div>
-        </div>
-        <div>
-          <div class="card highlight-purple">
+          <div class="card highlight-cyan handoff-card bioinfo-card">
             <div class="card-title">
               <span class="icon">
                 ◆
               </span>
-              [Context / definition]
+              Bioinformatics perspective
             </div>
             <div class="card-body">
-              <p>
-                [Use this narrower column for a definition, limitation or short
-                reference.]
-              </p>
-              <div class="formula-card">
-                [Quantity] = [Input A] / [Input B]
-              </div>
-              <p>
-                [Define the terms and their units.]
-              </p>
+              The bioinformatician checks sequence quality and assay-specific scores, then documents traceable findings
+              and
+              limitations for the pathologist’s review.
             </div>
+            <div class="bioinfo-portal" aria-hidden="true"><span>DATA</span><b>→</b><span>INSIGHT</span></div>
+          </div>
+        </div>
+        <!-- <div class="callout info callout-compact together-card">
+          <span class="callout-icon">
+            💡
+          </span>
+          <div class="callout-content">
+            <strong>
+              Together
+            </strong>
+            We validate the complete test, investigate discordant results and improve quality across the whole pathway.
+          </div>
+        </div> -->
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Large Gene Panels: Advantages &amp; Disadvantages</h3>
+        <h4>Handoff</h4>
+        <ul>
+          <li>Depending on local workflow, molecular biologists prepare DNA/RNA libraries, perform sequencing and assess
+            wet-lab quality.</li>
+          <li>Bioinformatics checks sequencing data, runs validated analyses and prepares findings with evidence and
+            limitations for clinical review.</li>
+          <li>The pathologist interprets the report with morphology and other clinical information.</li>
+        </ul>
+      </aside>
+    </section>
+    <section id="intro" data-hud-title="Bioinformatics in the specimen journey"
+      data-caption-phrases="specimen journey|biopsy|sequencing data|bioinformatics|pathologist|molecular findings|prøveforløp|vevsbiopsi|sekvenseringsdata|bioinformatikk|patolog|molekylære funn|neste generasjons sekvensering|NGS"
+      class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Specimen journey</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Bioinformatics in the specimen journey</h2>
+        <p class="slide-subtitle">How sequencing data become findings a pathologist can interpret.</p>
+      </div>
+      <img class="bio-figure" src="./assets/specimen-journey.svg"
+        alt="Biopsy, wet lab, sequencing, bioinformatics, then clinical review.">
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>The laboratory generates sequencing data. Bioinformatics checks and analyses those data for
+            review.</strong> Each part of the pathway contributes to the final interpretation.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Bioinformatics in the specimen journey</h3>
+        <h4>Bioinformatics</h4>
+        <ul>
+          <li>Bioinformatics applies computational methods and biological knowledge to sequencing data.</li>
+          <li>The work includes data checks, alignment, variant analysis and annotation. The assay determines which
+            analyses the data can support.</li>
+          <li>The output supports review. It does not replace the pathologist’s integrated interpretation.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"
+              target="_blank" rel="noopener">National Cancer Institute: Biomarker Testing for Cancer Treatment</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="two-cards" data-hud-title="Different roles, shared responsibility"
+      data-caption-phrases="molecular biologist|bioinformatician|pathologist|clinical interpretation|shared responsibility|molekylærbiolog|bioinformatiker|patolog|klinisk tolkning|felles ansvar|kvalitetskontroll"
+      class="step" data-x="1800" data-y="-200" data-z="-500" data-rotate-y="-25">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Roles &amp; responsibilities</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Different roles, shared responsibility</h2>
+        <p class="slide-subtitle">Molecular biologists, bioinformaticians and pathologists have different roles. Quality
+          assessment links the team.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight-magenta">
+          <div class="card-title">Molecular biologist</div>
+          <div class="card-body">
+            <p>Extract DNA/RNA and prepare the sequencing library.</p>
+            <p>Run sequencing and assess wet-lab quality.</p>
+          </div>
+        </div>
+        <div class="card highlight-cyan">
+          <div class="card-title">Bioinformatics</div>
+          <div class="card-body">
+            <p>Process sequencing files and assess data quality.</p>
+            <p>Identify findings within assay scope and keep the analysis traceable.</p>
+          </div>
+        </div>
+        <div class="card highlight-purple">
+          <div class="card-title">Clinical interpretation</div>
+          <div class="card-body">
+            <p>Pathologists integrate findings with morphology and other results.</p>
+            <p>The clinical team considers diagnosis and treatment in context.</p>
           </div>
         </div>
       </div>
-      <div class="callout warning" style="margin-top: 18px;">
-        <span class="callout-icon">
-          ⚠️
-        </span>
+      <div class="callout info">
         <div class="callout-content">
-          <strong>
-            [Assumption]
-          </strong>
-          [State the assumption that limits the example or calculation.]
+          <strong>Shared work:</strong> Investigate unexpected results and quality problems together. Agree what the
+          assay can support in the report.
         </div>
       </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Different roles, shared responsibility</h3>
+        <h4>Roles</h4>
+        <ul>
+          <li>Molecular biologists prepare DNA/RNA and libraries, perform sequencing and assess wet-lab quality,
+            according to local responsibilities.</li>
+          <li>Bioinformatics staff process sequencing files, assess analytical quality, run validated analyses and
+            maintain traceable results.</li>
+          <li>Pathologists integrate molecular findings with morphology and other results. The treating team considers
+            diagnosis and treatment in context.</li>
+        </ul>
+        <h4>Shared work</h4>
+        <ul>
+          <li>Laboratory validation, troubleshooting and review of unexpected results can involve several professions.
+          </li>
+          <li>Report authorisation and role boundaries depend on the laboratory’s quality system.</li>
+        </ul>
+      </aside>
     </section>
-    <!-- SLIDE 10: Code window & explanation. Replace bracketed text; retain the classes for this layout. -->
-    <section id="technical-example" data-hud-title="Technical Example" class="step" data-x="-2400" data-y="2400"
-      data-z="1200" data-rotate-y="170">
+    <section id="three-cards" data-hud-title="The specimen sets the limits"
+      data-caption-phrases="tissue specimen|tumour content|DNA quality|RNA quality|sequencing library|low tumour content|degraded DNA|vevsprøve|tumorinnhold|tumorandel|DNA-kvalitet|RNA-kvalitet|sekvenseringsbibliotek|lav tumorandel|degradert DNA|biopsi"
+      class="step" data-x="3600" data-y="0" data-z="-1000" data-rotate-y="-50">
       <div class="slide-header">
         <div class="eyebrow-container">
-          <span class="eyebrow">
-            [Section label]
-          </span>
-          <span class="pill pill-cyan">
-            [Topic label]
-          </span>
+          <span class="eyebrow">Specimen quality</span>
         </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
+        <h2 class="slide-title"><span class="gradient-text">The specimen sets the limits</h2>
+        <p class="slide-subtitle">Analysis starts before the computer receives sequencing files.</p>
+      </div>
+      <img class="bio-figure" src="./assets/tissue-to-library.svg"
+        alt="Mixed tumour and other cells in tissue, followed by nucleic acid extraction and library preparation.">
+      <div class="grid-2">
+        <div class="card highlight-magenta">
+          <div class="card-title">What enters the process</div>
+          <div class="card-body">Selected tissue, extracted DNA/RNA and a prepared sequencing library.</div>
+        </div>
+        <div class="card highlight-cyan">
+          <div class="card-title">Why it matters later</div>
+          <div class="card-body">Low tumour content or degraded nucleic acid can reduce sensitivity for some
+            alterations.</div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>The specimen sets the limits</h3>
+        <h4>Specimen and library</h4>
+        <ul>
+          <li>Pathologists assess tissue suitability and tumour content. Molecular biologists extract DNA or RNA and
+            prepare a sequencing library.</li>
+          <li>Input type, quality and quantity affect assay performance. Low tumour content or degraded nucleic acid can
+            reduce sensitivity for some alterations.</li>
+        </ul>
+        <h4>Analytical limits</h4>
+        <ul>
+          <li>The effect depends on the alteration, assay design and validated thresholds.</li>
+          <li>Computational analysis cannot recover sequence information the assay did not measure.</li>
+        </ul>
+      </aside>
+    </section>
+    <section id="four-metrics" data-hud-title="Sequencing produces short reads"
+      data-caption-phrases="sequencing reads|FASTQ|FASTQ.gz|Phred score|Q score|Q30|Q thirty|base call|quality score|ASCII|sekvenseringsavlesning|FASTQ-fil|Phred-score|Q-score|Q tretti|basekall|kvalitetspoeng|basekvalitet|ASCII-tegn"
+      class="step" data-x="4800" data-y="1200" data-z="-800" data-rotate-y="-35">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Sequencing output</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Sequencing produces short reads</h2>
+        <p class="slide-subtitle">A read records the nucleotide sequence of a DNA or cDNA fragment.</p>
+      </div>
+      <img class="bio-figure" src="./assets/sequencing-reads.svg"
+        alt="Short DNA sequences and a simplified four-line FASTQ record with sequence and quality characters.">
+      <button type="button" class="qscore-open" aria-haspopup="dialog" aria-controls="qscore-dialog">View Phred / ASCII
+        quality table</button>
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>FASTQ stores each read and a quality score for every base call.</strong> Instrument signals become
+          base
+          calls, then software assigns reads to samples and writes the files.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Sequencing produces short reads</h3>
+        <h4>Reads and files</h4>
+        <ul>
+          <li>Base calling converts instrument signals into nucleotide calls. Many targeted RNA workflows convert RNA to
+            cDNA before sequencing.</li>
+          <li>Illumina instruments may produce BCL output. Conversion and demultiplexing assign reads to samples and
+            write FASTQ files.</li>
+          <li>A FASTQ record contains a read identifier, sequence, separator and one encoded quality score for each
+            base. Paired-end runs usually provide R1 and R2 files.</li>
+        </ul>
+        <h4>Phred quality scores</h4>
+        <ul>
+          <li>The base caller estimates the probability that each base call is incorrect. The Phred score converts that
+            probability to a logarithmic scale.</li>
+          <li>In common Phred+33 FASTQ encoding, the quality character represents Q plus 33 in ASCII. Encoding
+            conventions depend on the file format version.</li>
+          <li>Q30 corresponds to an estimated error probability of 0.001, or 0.1%. Q40 corresponds to 0.0001, or 0.01%.
+            These scores describe base-call confidence, not clinical significance.</li>
+        </ul>
+        <div class="notes-equation"
+          aria-label="Q equals minus ten times the base ten logarithm of the base-call error probability"><var>Q</var> =
+          −10 log<sub>10</sub>(<var>P</var><sub>error</sub>)</div>
+        <p class="notes-equation-detail"><var>P</var><sub>error</sub> = 10<sup>−<var>Q</var>/10</sup></p>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a
+              href="https://supportassets.illumina.com/informatics/sequencing-data-analysis/sequence-file-formats.html"
+              target="_blank" rel="noopener">Illumina: Sequencing file formats</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="comparison" data-hud-title="A repeatable workflow, with different branches"
+      data-caption-phrases="quality control and filtering|read mapping|variant calling|small variants|copy-number alterations|gene fusions|annotation|clinical review|kvalitetskontroll|filtrering|lesekartlegging|variantpåvisning|små varianter|kopitallsendringer|genfusjoner|annotering|klinisk vurdering"
+      class="step" data-x="4600" data-y="2800" data-z="-300" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Common analysis workflow</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">A repeatable workflow, with different branches</span></h2>
+        <p class="slide-subtitle">Common foundations support several kinds of analysis.</p>
+      </div>
+      <div class="bio-flow">
+        <span>QC &amp;<br>read filtering</span>
+        <b>→</b>
+        <span>Map reads<br>to a reference</span>
+        <b>→</b>
+        <span>Detect<br>changes</span>
+        <b>→</b>
+        <span>Annotate<br>&amp; prioritise</span>
+        <b>→</b>
+        <span>Review<br>&amp; report</span>
+      </div>
+      <p class="bio-branch-caption">Detection branches selected for the test’s purpose</p>
+      <div class="bio-branches">
+        <span>SNVs / short indels</span>
+        <span>Extra or missing copies</span>
+        <span>Joined genes</span>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>Validated workflows share core steps.</strong>The detection branch and scoring method depend on the
+          assay and clinical question.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>A repeatable workflow, with different branches</h3>
+        <h4>Common steps</h4>
+        <ul>
+          <li>A typical sequence-data workflow checks and filters reads, aligns them to a reference, calls variants,
+            annotates candidates, then reviews and reports supported findings.</li>
+          <li>Quality checks occur at several points. Read filtering and candidate-variant filtering address different
+            data.</li>
+        </ul>
+        <h4>Analysis branches</h4>
+        <ul>
+          <li>Small variants, copy-number changes and gene fusions require different evidence and methods. Biomarker
+            analyses such as TMB, MSI and HRD also use assay-specific approaches.</li>
+          <li>A validated pipeline defines the intended use, analytical methods and acceptance criteria. The method
+            varies with the assay and clinical question.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 analysis methods</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="assay-comparison" data-hud-title="Why assay results can differ"
+      data-caption-phrases="tumour mutational burden|TMB|homologous recombination deficiency|HRD|microsatellite instability|MSI|loss of heterozygosity|LOH|telomeric allelic imbalance|TAI|large-scale state transitions|LST|tumormutasjonsbyrde|homolog rekombinasjonsdefekt|mikrosatellittinstabilitet|tap av heterozygositet|telomerisk allel ubalanse|genomiske arr|cut-off"
+      class="step" data-x="5000" data-y="3900" data-z="-500" data-rotate-y="10">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Assay comparability</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Why assay results can differ</span></h2>
+        <p class="slide-subtitle">The same biomarker label may come from different assay designs and scoring rules.</p>
+      </div>
+      <div class="grid-2 assay-comparison-grid">
+        <div class="card assay-card highlight-cyan">
+          <div class="assay-card-heading">
+            <span class="assay-mark">TMB</span>
+            <div>
+              <h3>Tumour mutational burden</h3>
+              <p>Often reported as mutations per megabase</p>
+            </div>
+          </div>
+          <div class="tmb-equation"
+            aria-label="Qualifying variants divided by callable coding territory gives mutations per megabase">
+            <span>Qualifying variants</span><b>/</b><span>Callable panel territory
+              (Mb)</span><b>=</b><strong>mutations/Mb</strong>
+          </div>
+          <div class="assay-steps" aria-label="Factors that can affect a TMB estimate">
+            <span>Panel size<br>and gene content</span>
+            <span>Variant<br>filters</span>
+            <span>Calibration<br>and threshold</span>
+          </div>
+        </div>
+        <div class="card assay-card highlight-purple">
+          <div class="assay-card-heading">
+            <span class="assay-mark">HRD</span>
+            <div>
+              <h3>Homologous recombination deficiency</h3>
+              <p>Some assays score genomic scars</p>
+            </div>
+          </div>
+          <div class="assay-tags" aria-label="Examples of genomic-scar features used in some HRD assays">
+            <span>LOH</span><span>TAI</span><span>LST</span>
+          </div>
+          <p class="assay-caption">Examples of features used in some genomic-scar methods</p>
+          <div class="assay-steps" aria-label="Factors that can affect an HRD result">
+            <span>Features<br>measured</span>
+            <span>Scoring<br>model</span>
+            <span>Validated<br>cut-off</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>A shared label or unit does not make results interchangeable.</strong>Interpret each result with the
+          assay, validated method and clinical cut-off that produced it. MSI methods also vary by marker selection and
+          validated calling rules.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Why assay results can differ</h3>
+        <h4>Tumour mutational burden</h4>
+        <ul>
+          <li>Panel TMB is commonly reported as the number of qualifying variants per megabase of callable territory.
+            The displayed equation is schematic because assays define their own territory and qualifying variants.</li>
+          <li>Panel size, gene content, variant inclusion, germline and artefact filtering, and calibration can affect
+            the estimate.</li>
+          <li>The Friends of Cancer Research phase II study evaluated TruSight Oncology 500 and Oncomine Comprehensive
+            Assay Plus among other panels and reported variation in panel TMB estimates.</li>
+          <li>Matching units do not establish that scores or clinical cut-offs are interchangeable.</li>
+        </ul>
+        <h4>Homologous recombination deficiency and MSI</h4>
+        <ul>
+          <li>Some HRD genomic-scar methods use loss of heterozygosity (LOH), telomeric allelic imbalance (TAI) and
+            large-scale state transitions (LST). Assays can differ in the features, scoring model and threshold.</li>
+          <li>MSI methods also depend on marker selection and validated calling rules. A biomarker label alone does not
+            define the measurement method.</li>
+          <li>Cross-assay comparison depends on the assay definitions, validation evidence and clinical context. No
+            universal conversion applies across scores.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/34606929/" target="_blank" rel="noopener">Friends of Cancer
+              Research: TMB Harmonization Project, phase II</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12212637/" target="_blank" rel="noopener">Evaluative
+              methodology for HRD testing and score consistency</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="specifications" data-hud-title="Quality control: can we trust the evidence?"
+      data-caption-phrases="quality control|QC|base-call quality|coverage|sample identity|contamination|quality threshold|kvalitetskontroll|basekallskvalitet|dekning|prøveidentitet|kontaminasjon|kontaminering|kvalitetsterskel|sekvenseringskvalitet"
+      class="step" data-x="3600" data-y="4000" data-z="200" data-rotate-y="30">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">QC &amp; filtering</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Quality control: can we trust the evidence?</span></h2>
+        <p class="slide-subtitle">QC means checking whether the data are suitable for the intended question.</p>
+      </div>
+      <img class="bio-figure" src="./assets/read-quality.svg"
+        alt="Usable reads retained, unreliable ends trimmed, unusable reads excluded; schematic question marks represent uncertainty.">
+      <div class="grid-3">
+        <div class="card highlight-cyan">
+          <div class="card-title">Read quality</div>
+          <div class="card-body">Are the base calls reliable?</div>
+        </div>
+        <div class="card highlight-purple">
+          <div class="card-title">Coverage</div>
+          <div class="card-body">Does each target have sufficient coverage?</div>
+        </div>
+        <div class="card highlight-magenta">
+          <div class="card-title">Sample checks</div>
+          <div class="card-body">Do sample identity and contamination checks pass?</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">A region that fails QC may need repeat testing or a limitation in the report.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Quality control: can we trust the evidence?</h3>
+        <h4>Quality measures</h4>
+        <ul>
+          <li>Base-call quality estimates confidence in individual nucleotide calls. Coverage measures the evidence
+            available at each target region.</li>
+          <li>Sample checks can assess identity, contamination and molecular complexity when the assay supports those
+            checks.</li>
+          <li>Total read count or file size alone does not show whether every region has sufficient coverage.</li>
+        </ul>
+        <h4>Interpretation</h4>
+        <ul>
+          <li>Trimming, filtering and acceptance thresholds follow the validated workflow.</li>
+          <li>Duplicate reads can come from the same original molecule, so repeated observations do not always represent
+            independent evidence.</li>
+          <li>A region that fails quality criteria may require repeat testing or a report limitation.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 analysis methods</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="two-perspectives" data-hud-title="Mapping: where does each read belong?"
+      data-caption-phrases="read mapping|alignment|reference genome|BAM|CRAM|mapping quality|repetitive regions|lesekartlegging|alignering|referansegenom|kartleggingskvalitet|repetitive regioner|sekvenslesning|avlesning"
+      class="step" data-x="2000" data-y="4600" data-z="700" data-rotate-y="65">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Read mapping</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Mapping: where does each read belong?</span></h2>
+        <p class="slide-subtitle">Place short sequences against a reference genome.</p>
+      </div>
+      <img class="bio-figure" src="./assets/read-mapping.svg"
+        alt="Overlapping short reads align along a longer reference sequence.">
+      <div class="grid-2">
+        <div class="card highlight-cyan">
+          <div class="card-title">The analogy</div>
+          <div class="card-body">Put short excerpts back onto the right page of a book.</div>
+        </div>
+        <div class="card highlight-purple">
+          <div class="card-title">The practical result</div>
+          <div class="card-body">An alignment file (BAM/CRAM) records where reads fit.</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">Some reads fit several places. Mapping uncertainty affects later findings.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Mapping: where does each read belong?</h3>
+        <h4>Alignment to a reference</h4>
+        <ul>
+          <li>An aligner places reads against a reference genome and records the likely genomic coordinates.</li>
+          <li>The reference genome supplies coordinates. It is not a matched normal sample from the patient.</li>
+          <li>BAM and CRAM files store read alignments. The displayed reads are schematic.</li>
+        </ul>
+        <h4>Mapping uncertainty</h4>
+        <ul>
+          <li>Repetitive regions can allow more than one plausible read placement. RNA alignment must account for
+            splicing.</li>
+          <li>Mapping quality and reference choice affect downstream variant analysis.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a
+              href="https://supportassets.illumina.com/informatics/sequencing-data-analysis/sequence-file-formats.html"
+              target="_blank" rel="noopener">Illumina: Sequencing file formats</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="workflow" data-hud-title="Analysis example: a base substitution"
+      data-caption-phrases="single-nucleotide variant|SNV|A-to-T substitution|base substitution|variant calling|VCF|variant allele fraction|somatic|germline|enkeltbasevariant|basebytte|basesubstitusjon|variantpåvisning|variantkall|variantallelfrekvens|somatisk|kimbanemutasjon|arvelig variant"
+      class="step" data-x="400" data-y="4400" data-z="1100" data-rotate-y="100">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Small variants</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Analysis example: a base substitution</span></h2>
+        <p class="slide-subtitle">A single-nucleotide variant (SNV): an A-to-T substitution relative to the reference.
+        </p>
+      </div>
+      <img class="bio-figure" src="./assets/small-variant.svg"
+        alt="Five synthetic reads; three have a highlighted T where the reference has an A.">
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>Variant calling:</strong> compare reads with the reference and flag differences that meet
+          assay-specific
+          evidence thresholds.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Analysis example: a base substitution</h3>
+        <h4>Variant types</h4>
+        <ul>
+          <li>The schematic shows an A-to-T single-nucleotide variant (SNV) relative to the reference sequence.</li>
+          <li>An insertion or deletion is an indel. SNV is the general term for a single-nucleotide difference. SNP
+            conventionally refers to a polymorphism observed in a population.</li>
+        </ul>
+        <h4>Calling and interpretation</h4>
+        <ul>
+          <li>A variant caller applies assay-specific evidence rules to read data. The illustrated count of three
+            differing reads out of five is not a clinical calling threshold.</li>
+          <li>A VCF file commonly stores candidate variants. A candidate call does not establish pathogenicity or
+            treatment relevance.</li>
+          <li>Without matched normal analysis, a tumour-only result may not reliably distinguish somatic from germline
+            origin.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
+              target="_blank" rel="noopener">Illumina: Small variant analysis</a></li>
+          <li><a
+              href="https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/single-nucleotide-variant"
+              target="_blank" rel="noopener">National Cancer Institute: Single-nucleotide variant</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="sidebar" data-hud-title="Copy-number and fusion analysis"
+      data-caption-phrases="copy-number alteration|copy-number variation|CNV|amplification|gene fusion|split reads|RNA|kopitallsendring|kopitallsvariasjon|genamplifikasjon|genfusjon|fusjonsgen|split reads|splittavlesninger|RNA-analyse"
+      class="step" data-x="-1200" data-y="3600" data-z="1300" data-rotate-y="135">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Copy-number and fusions</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Copy-number and fusion analysis</span></h2>
+        <p class="slide-subtitle">Different biological changes require different evidence and algorithms.</p>
+      </div>
+      <img class="bio-figure" src="./assets/copies-and-fusions.svg"
+        alt="Schematic extra gene copies compared with a baseline, and gene A joined to gene B.">
+      <div class="grid-2">
+        <div class="card highlight-cyan">
+          <div class="card-title">Copy-number analysis</div>
+          <div class="card-body">Compare normalised signal across genomic regions.<br>Example question: is this gene
+            amplified?
+          </div>
+        </div>
+        <div class="card highlight-magenta">
+          <div class="card-title">Fusion analysis</div>
+          <div class="card-body">Look for evidence of a rearrangement joining genes.<br>Example question: does the RNA
+            assay detect an expressed fusion?
+          </div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">The panel, DNA/RNA input and validation determine which questions the test can
+          answer.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Copy-number and fusion analysis</h3>
+        <h4>Copy-number analysis</h4>
+        <ul>
+          <li>Copy-number methods compare normalised signal across genomic regions with a baseline. Tumour purity,
+            ploidy and assay design can affect the estimate.</li>
+          <li>Read depth alone does not provide an exact copy count in every sample.</li>
+        </ul>
+        <h4>Fusion analysis</h4>
+        <ul>
+          <li>Split reads or read pairs can support a rearrangement joining genes. RNA analysis can show an expressed
+            fusion. Some DNA assays detect the underlying rearrangement.</li>
+          <li>The panel, DNA or RNA input and validation determine which alterations the test can detect.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://help.connected.illumina.com/tso500/dragen-tso-500-guides/dragen-tso-500-v2.6/overview-1"
+              target="_blank" rel="noopener">Illumina: DRAGEN TruSight Oncology 500 copy-number and fusion workflows</a>
+          </li>
+        </ul>
+      </aside>
+    </section>
+    <section id="technical-example" data-hud-title="Annotation: give a finding biological context"
+      data-caption-phrases="variant annotation|transcript|missense variant|amino-acid substitution|clinical curation|variant prioritisation|annotering|transkript|missensevariant|aminosyresubstitusjon|klinisk tolkning|variantprioritering|klinisk evidens|biologisk konsekvens"
+      class="step" data-x="-2400" data-y="2400" data-z="1200" data-rotate-y="170">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Annotation &amp; curation</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">Annotation: give a finding biological context</span></h2>
+        <p class="slide-subtitle">Annotation adds gene, transcript and predicted consequence. Clinical curation reviews
+          disease-specific evidence.</p>
+      </div>
+      <div class="bio-flow">
+        <span>Candidate<br>change</span>
+        <b>→</b>
+        <span>Which<br>gene?</span>
+        <b>→</b>
+        <span>What effect<br>on its product?</span>
+        <b>→</b>
+        <span>What evidence<br>is available?</span>
+      </div>
+      <div class="grid-2">
+        <div class="card highlight-cyan">
+          <div class="card-title">A simplified example</div>
+          <div class="card-body">A missense variant changes an amino acid. Review the evidence for the relevant disease.
+          </div>
+        </div>
+        <div class="card highlight-purple">
+          <div class="card-title">Prioritisation and filtering</div>
+          <div class="card-body">Filter technical artefacts and prioritise candidates for clinical review.</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">
+          <strong>Annotation adds information; it does not establish a diagnosis.</strong>Some findings remain
+          uncertain.
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Annotation: give a finding biological context</h3>
+        <h4>Annotation</h4>
+        <ul>
+          <li>Variant annotation can add the gene, transcript, predicted consequence and population frequency to a
+            candidate variant.</li>
+          <li>A missense annotation predicts an amino-acid substitution. The prediction alone does not establish
+            pathogenicity or treatment response.</li>
+        </ul>
+        <h4>Curation and filtering</h4>
+        <ul>
+          <li>Clinical curation evaluates disease-specific evidence from knowledge bases and literature.</li>
+          <li>Read filtering removes unreliable sequencing observations. Candidate filtering prioritises called variants
+            for review. These are separate operations.</li>
+          <li>Reference genome, transcript, software and database versions support reproducibility and traceability.
+          </li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://www.ensembl.org/info/docs/tools/vep/index.html" target="_blank" rel="noopener">Ensembl:
+              Variant Effect Predictor</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="summary" data-hud-title="The report: findings with their limits"
+      data-caption-phrases="molecular report|pathologist|clinical interpretation|assay scope|quality limitations|treatment selection|biomarker|molekylærrapport|patolog|klinisk tolkning|analyseomfang|kvalitetsbegrensninger|behandlingsvalg|biomarkør|behandlingsbeslutning"
+      class="step" data-x="-2200" data-y="400" data-z="500" data-rotate-y="245">
+      <div class="slide-header">
+        <div class="eyebrow-container">
+          <span class="eyebrow">Clinical report</span>
+        </div>
+        <h2 class="slide-title"><span class="gradient-text">The report: findings with their limits</span></h2>
+        <p class="slide-subtitle">A reviewed molecular report supports the pathologist’s interpretation.</p>
+      </div>
+      <div class="grid-sidebar">
+        <div class="bio-report">
+          <div class="bio-report-top">MOLECULAR FINDINGS · teaching example</div>
+          <h3>Sample &amp; test</h3>
+          <p>Tissue specimen, targeted DNA/RNA panel</p>
+          <h3>Reviewed finding</h3>
+          <p>A candidate variant with supporting evidence</p>
+          <h3>Quality &amp; limitations</h3>
+          <p>Assay scope and any regions that did not meet quality thresholds</p>
+          <h3>Interpretive context</h3>
+          <p>Relevant evidence, uncertainty and authorised review</p>
+        </div>
+        <div>
+          <h3 class="bio-side-title">From results to decisions</h3>
+          <p class="bio-lead"><strong>Bioinformatics:</strong> checks data suitability, detects assay-supported
+            findings, and records evidence and limitations.</p>
+          <p class="bio-lead"><strong>Pathologist:</strong> combines molecular findings with morphology and other
+            results.</p>
+          <p class="bio-lead"><strong>Treating team:</strong> considers diagnosis, treatment options and the patient’s
+            situation.</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-content">A negative panel result does not exclude malignancy or alterations outside the
+          assay’s validated scope.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>The report: findings with their limits</h3>
+        <h4>Reporting stages</h4>
+        <ul>
+          <li>Pipeline output contains computational findings and quality metrics. Laboratory review assesses whether
+            the result meets the assay’s requirements.</li>
+          <li>The molecular report states the test scope, methods, findings, supporting evidence, quality limitations
+            and authorised review.</li>
+          <li>The pathologist integrates molecular results with morphology and other clinical information. The treating
+            team considers diagnosis and treatment options in the patient’s context.</li>
+        </ul>
+        <h4>Limits</h4>
+        <ul>
+          <li>A negative panel result applies only to the alterations and regions the validated assay can assess. It
+            does not exclude malignancy or changes outside that scope.</li>
+          <li>A biomarker may inform treatment selection. It does not guarantee treatment benefit.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment"
+              target="_blank" rel="noopener">National Cancer Institute: Interpreting biomarker test results</a></li>
+        </ul>
+      </aside>
+    </section>
+    <section id="computer-input" class="step bio-compute" data-hud-title="Inspect the input files"
+      data-caption-phrases="FASTQ|sample sheet|sample ID|R1|R2|R one|R two|gzip|SHA-256|checksum|file integrity|FASTQ-fil|prøveark|prøve-ID|R en|R to|kontrollsum|filintegritet|sekvensfiler"
+      data-x="-4200" data-y="4000" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container"><span class="eyebrow">Input review · 1 of 4</span></div>
+        <h2 class="slide-title"><span class="gradient-text">Inspect the input files</span></h2>
+        <p class="slide-subtitle">Confirm file names, sample IDs and sample-sheet paths before analysis.</p>
+      </div>
+      <div class="grid-sidebar">
+        <pre class="bio-terminal bio-terminal-scroll" tabindex="0" role="region"
+          aria-label="Synthetic input inspection terminal" aria-describedby="input-terminal-help"><code><span class="comment"># Synthetic terminal transcript — displayed commands only</span>
+<span class="command">$ cd run_042</span>
+<span class="command">$ pwd</span>
+<span class="result">/project/oncology/sequencing/run_042</span>
+<span class="comment"># 1. List the sequencing files</span>
+<span class="command">$ ls -lh *.fastq.gz</span>
+<span class="result">-rw-r-----  analyst  oncology  412M  S001_R1.fastq.gz</span>
+<span class="result">-rw-r-----  analyst  oncology  427M  S001_R2.fastq.gz</span>
+<span class="result">-rw-r-----  analyst  oncology  386M  S002_R1.fastq.gz</span>
+<span class="result">-rw-r-----  analyst  oncology  398M  S002_R2.fastq.gz</span>
+<span class="comment"># 2. Preview the sample sheet; long rows continue to the right</span>
+<span class="command">$ head -n 3 samples.csv</span>
+<span class="result">sample_id,read1,read2,library_type,panel,run_id</span>
+<span class="result">S001,/project/oncology/sequencing/run_042/S001_R1.fastq.gz,/project/oncology/sequencing/run_042/S001_R2.fastq.gz,DNA,tumour_panel,run_042</span>
+<span class="result">S002,/project/oncology/sequencing/run_042/S002_R1.fastq.gz,/project/oncology/sequencing/run_042/S002_R2.fastq.gz,DNA,tumour_panel,run_042</span>
+<span class="comment"># 3. Check that each R1 file has a matching R2 file</span>
+<span class="command">$ for r1 in *_R1.fastq.gz; do</span>
+<span class="command">    r2=&quot;${r1%_R1.fastq.gz}_R2.fastq.gz&quot;</span>
+<span class="command">    if test -f &quot;$r2&quot;; then</span>
+<span class="command">      printf &quot;PAIR FOUND: %s + %s\n&quot; &quot;$r1&quot; &quot;$r2&quot;</span>
+<span class="command">    else</span>
+<span class="command">      printf &quot;MISSING FILE: %s\n&quot; &quot;$r2&quot;</span>
+<span class="command">    fi</span>
+<span class="command">  done</span>
+<span class="result">PAIR FOUND: S001_R1.fastq.gz + S001_R2.fastq.gz</span>
+<span class="result">PAIR FOUND: S002_R1.fastq.gz + S002_R2.fastq.gz</span>
+<span class="comment"># 4. Preview two FASTQ records (sequences shortened here)</span>
+<span class="command">$ gzip -cd S001_R1.fastq.gz | head -n 8</span>
+<span class="result">@S001_read_000001/1</span>
+<span class="result">ACGTACCTGATC</span>
+<span class="result">+</span>
+<span class="result">?BDEFFEDCBA8</span>
+<span class="result">@S001_read_000002/1</span>
+<span class="result">TGATCGGACTAAC</span>
+<span class="result">+</span>
+<span class="result">BDEFFFFEDCB9</span>
+<span class="comment"># 5. Check compressed-file integrity</span>
+<span class="command">$ gzip -t *.fastq.gz &amp;&amp; printf &quot;Compressed files: OK\n&quot;</span>
+<span class="result">Compressed files: OK</span>
+<span class="comment"># 6. Record checksums before transferring the run</span>
+<span class="command">$ sha256sum *.fastq.gz &gt; checksums.sha256</span>
+<span class="command">$ sha256sum -c checksums.sha256</span>
+<span class="result">S001_R1.fastq.gz: OK</span>
+<span class="result">S001_R2.fastq.gz: OK</span>
+<span class="result">S002_R1.fastq.gz: OK</span>
+<span class="result">S002_R2.fastq.gz: OK</span>
+<span class="comment"># File presence and integrity checks do not establish biological quality.</span></code></pre>
+        <div>
+          <h3 class="bio-side-title">A terminal is a text interface</h3>
+          <ol class="bio-compute-steps">
+            <li><strong>List</strong> the input files.</li>
+            <li><strong>Match</strong> each sample ID to its files.</li>
+            <li><strong>Record</strong> what will enter the analysis.</li>
+          </ol>
+        </div>
+      </div>
+      <p id="input-terminal-help" class="bio-compute-caption"><strong>Scroll vertically and horizontally to explore the
+          transcript.</strong><br>Illustrative commands and identifiers throughout these four slides; no patient data
+        or live job.</p>
+      <div class="callout info">
+        <div class="callout-content">A sample sheet links each sample ID to its read files and assay details.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Inspect the input files</h3>
+        <h4>Files and sample sheet</h4>
+        <ul>
+          <li>The transcript uses synthetic file names, sample identifiers, sizes and output. No patient data or live
+            job appears.</li>
+          <li><code>ls -lh</code> lists matching FASTQ files with sizes and permissions. The sample sheet associates a
+            sample ID with read paths and assay metadata.</li>
+          <li>The shell loop checks whether each R1 file has an expected R2 partner. File presence alone does not
+            confirm matching read counts, synchronised read identifiers or sample identity.</li>
+        </ul>
+        <h4>FASTQ and file integrity</h4>
+        <ul>
+          <li><code>gzip -cd</code> streams decompressed text. <code>head -n 8</code> displays two four-line FASTQ
+            records.</li>
+          <li><code>gzip -t</code> checks compressed-file integrity. It does not validate FASTQ structure or biological
+            quality.</li>
+          <li><code>sha256sum</code> creates or checks a checksum manifest. Matching checksums confirm file contents
+            match the manifest, not that the sample is correctly identified.</li>
+        </ul>
+      </aside>
+    </section>
+    <section id="computer-transfer" class="step bio-compute" data-hud-title="Send the data to HPC"
+      data-caption-phrases="high-performance computing|HPC|SSH|rsync|checksum|secure transfer|høyytelsesdatabehandling|HPC|SSH|rsync|kontrollsum|sikker filoverføring|beregningsklynge"
+      data-x="-4200" data-y="2500" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container"><span class="eyebrow">HPC transfer · 2 of 4</span></div>
+        <h2 class="slide-title"><span class="gradient-text">Send the data to HPC</span></h2>
+        <p class="slide-subtitle">Copy the run, verify the transfer, then make it available to the analysis.</p>
+      </div>
+      <div class="grid-sidebar">
+        <pre class="bio-terminal bio-terminal-scroll" tabindex="0" role="region"
+          aria-label="Synthetic transfer and verification transcript"><code><span class="comment"># Synthetic transcript: transfer a prepared run</span>
+<span class="comment"># Start in the directory containing run_042/</span>
+<span class="comment"># 1. Create the destination on the approved HPC system</span>
+<span class="command">$ ssh analyst@hpc.example &quot;mkdir -p /project/oncology/sequencing/run_042&quot;</span>
+<span class="comment"># 2. Copy reads, sample sheet and checksum manifest</span>
+<span class="comment"># The trailing slash copies the contents of run_042/</span>
+<span class="command">$ rsync -av --progress run_042/ analyst@hpc.example:/project/oncology/sequencing/run_042/</span>
+<span class="result">sending incremental file list</span>
+<span class="result">S001_R1.fastq.gz</span>
+<span class="result">S001_R2.fastq.gz</span>
+<span class="result">S002_R1.fastq.gz</span>
+<span class="result">S002_R2.fastq.gz</span>
+<span class="result">samples.csv</span>
+<span class="result">checksums.sha256</span>
+<span class="comment"># 3. Connect to the HPC login node</span>
+<span class="command">$ ssh analyst@hpc.example</span>
+<span class="command">$ cd /project/oncology/sequencing/run_042</span>
+<span class="comment"># 4. Verify the copies against the source checksums</span>
+<span class="command">$ sha256sum -c checksums.sha256</span>
+<span class="result">S001_R1.fastq.gz: OK</span>
+<span class="result">S001_R2.fastq.gz: OK</span>
+<span class="result">S002_R1.fastq.gz: OK</span>
+<span class="result">S002_R2.fastq.gz: OK</span>
+<span class="comment"># 5. Check the input paths used by the remote analysis</span>
+<span class="command">$ head -n 3 samples.csv</span>
+<span class="result">sample_id,read1,read2,library_type,panel,run_id</span>
+<span class="result">S001,/project/oncology/sequencing/run_042/S001_R1.fastq.gz,/project/oncology/sequencing/run_042/S001_R2.fastq.gz,DNA,tumour_panel,run_042</span>
+<span class="result">S002,/project/oncology/sequencing/run_042/S002_R1.fastq.gz,/project/oncology/sequencing/run_042/S002_R2.fastq.gz,DNA,tumour_panel,run_042</span>
+<span class="comment"># Matching checksums confirm file integrity, not sample identity.</span>
+<span class="comment"># The source files remain in place; rsync here copies rather than moves.</span></code></pre>
+        <div>
+          <h3 class="bio-side-title">High-performance computing (HPC)</h3>
+          <p class="bio-lead">Large analyses run on managed, shared servers.</p>
+          <p class="bio-lead">A checksum is a file fingerprint: matching fingerprints help confirm that the copy is
+            intact.</p>
+        </div>
+      </div>
+      <p class="bio-compute-caption">Synthetic transcript · scroll vertically and horizontally for all commands and
+        output.</p>
+      <div class="callout info">
+        <div class="callout-content">Use approved infrastructure and access controls. The original data remain available
+          after transfer.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Send the data to HPC</h3>
+        <h4>Transfer</h4>
+        <ul>
+          <li>HPC means high-performance computing. The example uses synthetic paths and a placeholder host name.</li>
+          <li><code>ssh</code> opens a remote connection. <code>rsync -av --progress</code> copies the run contents over
+            SSH and shows transfer progress.</li>
+          <li>The source files remain in place. A successful transfer listing does not replace checksum verification.
+          </li>
+        </ul>
+        <h4>Verification and access</h4>
+        <ul>
+          <li><code>sha256sum -c</code> checks the copied files against the source manifest. Matching hashes verify file
+            integrity, not sample identity or biological quality.</li>
+          <li>If the destination path changes, the sample sheet must point to the correct remote files.</li>
+          <li>Transfer method, encryption, permissions and storage location follow local information-security and
+            retention requirements.</li>
+        </ul>
+      </aside>
+    </section>
+    <section id="computer-pipeline" class="step bio-compute" data-hud-title="Run and monitor the pipeline"
+      data-caption-phrases="Slurm|Nextflow|sbatch|squeue|pipeline|workflow|job ID|QC|jobbskript|arbeidsflyt|pipeline|jobb-ID|kø|beregningsressurser|kvalitetskontroll"
+      data-x="-4200" data-y="1000" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container"><span class="eyebrow">Pipeline run · 3 of 4</span></div>
+        <h2 class="slide-title"><span class="gradient-text">Run and monitor the pipeline</span></h2>
+        <p class="slide-subtitle">One submitted job can coordinate many tools and analysis steps.</p>
+      </div>
+      <div class="grid-2">
+        <pre class="bio-terminal bio-terminal-scroll" tabindex="0" role="region"
+          aria-label="Synthetic job submission and monitoring transcript"><code><span class="comment"># Synthetic transcript: submit and monitor</span>
+<span class="command">$ cd /project/oncology/sequencing/run_042</span>
+<span class="comment"># Create the log directory before submitting</span>
+<span class="command">$ mkdir -p logs results</span>
+<span class="comment"># Submit the prepared script shown in the right pane</span>
+<span class="command">$ sbatch run-panel.sh</span>
+<span class="result">Submitted batch job 8421</span>
+<span class="comment"># Check whether the job is waiting or running</span>
+<span class="command">$ squeue -j 8421 -o &quot;%.8i %.12j %.10T %.20R&quot;</span>
+<span class="result">JOBID    NAME         STATE      NODELIST(REASON)</span>
+<span class="result">8421     panel        PENDING    (Resources)</span>
+<span class="comment"># A later status check</span>
+<span class="command">$ squeue -j 8421 -o &quot;%.8i %.12j %.10T %.20R&quot;</span>
+<span class="result">8421     panel        RUNNING    compute-03</span>
+<span class="comment"># Inspect the execution log (illustrative messages)</span>
+<span class="command">$ tail -n 8 logs/panel-8421.log</span>
+<span class="result">[workflow] Input: samples.csv; samples: 2</span>
+<span class="result">[workflow] Read QC and filtering complete</span>
+<span class="result">[workflow] Alignment complete</span>
+<span class="result">[workflow] SNV/indel and copy-number analyses complete</span>
+<span class="result">[workflow] Annotation complete</span>
+<span class="result">[workflow] Execution report: results/execution.html</span>
+<span class="result">[workflow] Task trace: results/tasks.tsv</span>
+<span class="result">[workflow] Run complete; sample QC review still required</span>
+<span class="comment"># Locate outputs for review</span>
+<span class="command">$ ls results/</span>
+<span class="result">alignments/  variants/  qc/  execution.html  tasks.tsv</span>
+<span class="comment"># PENDING means queued; RUNNING means resources are allocated.</span>
+<span class="comment"># Completion is an execution status, not clinical approval.</span></code></pre>
+        <pre class="bio-terminal bio-terminal-scroll" tabindex="0" role="region"
+          aria-label="Illustrative pipeline job script"><code><span class="comment">#!/usr/bin/env bash</span>
+<span class="comment"># run-panel.sh — illustrative site-configured job script</span>
+<span class="command">#SBATCH --job-name=panel</span>
+<span class="command">#SBATCH --cpus-per-task=2</span>
+<span class="command">#SBATCH --mem=4G</span>
+<span class="command">#SBATCH --time=04:00:00</span>
+<span class="command">#SBATCH --output=logs/panel-%j.log</span>
+<span class="comment"># These resources are for the workflow controller.</span>
+<span class="comment"># Analysis tasks request their own resources via the slurm profile.</span>
+<span class="command">set -euo pipefail</span>
+<span class="command">cd /project/oncology/sequencing/run_042</span>
+<span class="comment"># Load the site-provided Nextflow environment</span>
+<span class="command">module load nextflow</span>
+<span class="command">mkdir -p results</span>
+<span class="comment"># Select a pipeline release and the configured HPC profile</span>
+<span class="comment"># --input and --outdir are defined by this example pipeline</span>
+<span class="command">nextflow run /pipelines/panel/1.0/main.nf \</span>
+<span class="command">  -profile slurm \</span>
+<span class="command">  --input samples.csv \</span>
+<span class="command">  --outdir results \</span>
+<span class="command">  -with-report results/execution.html \</span>
+<span class="command">  -with-trace results/tasks.tsv</span>
+<span class="comment"># The profile defines the scheduler, task resources and software.</span>
+<span class="comment"># DNA inputs here use DNA analysis branches; RNA fusion analysis</span>
+<span class="comment"># requires suitable RNA inputs and its own validated workflow.</span>
+<span class="comment"># execution.html: computational execution summary</span>
+<span class="comment"># tasks.tsv: per-task status and resource-use records</span>
+<span class="comment"># Clinical interpretation follows sample and result QC.</span></code></pre>
+      </div>
+      <p class="bio-compute-caption">Left: submission and status · Right: job script · Both examples are synthetic and
+        scrollable.</p>
+      <div class="bio-flow"><span>QC</span><b>→</b><span>Mapping</span><b>→</b><span>Analysis
+          branches</span><b>→</b><span>Annotated results</span></div>
+      <div class="callout info">
+        <div class="callout-content"><strong>The scheduler allocates resources; the workflow engine coordinates the
+            analysis steps.</strong>A completed computer job still needs quality review.</div>
+      </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Run and monitor the pipeline</h3>
+        <h4>Slurm submission</h4>
+        <ul>
+          <li><code>sbatch</code> submits a job script to Slurm. Slurm returns a job ID. <code>squeue</code> shows
+            whether the job is waiting or running.</li>
+          <li><code>PENDING</code> means the job waits for resources or another condition. <code>RUNNING</code> means
+            the scheduler has started it.</li>
+          <li>The shown job ID, resource requests, paths and log messages are synthetic. Resource needs depend on the
+            validated workflow and sample.</li>
+        </ul>
+        <h4>Nextflow and outputs</h4>
+        <ul>
+          <li>The Bash script loads a site-provided Nextflow environment and starts a configured pipeline. The fictional
+            <code>-profile slurm</code> supplies site-specific scheduler and task settings.
+          </li>
+          <li>The example input and output parameters belong to this fictional pipeline. They are not universal Nextflow
+            options.</li>
+          <li>The execution report and task trace describe computational execution. A completed job does not establish
+            sample QC or clinical approval.</li>
+          <li>Reproducibility depends on recording pipeline, software, reference, annotation and parameter versions.
+          </li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="notes-sources">
+          <li><a href="https://slurm.schedmd.com/sbatch.html" target="_blank" rel="noopener">Slurm: sbatch</a></li>
+          <li><a href="https://slurm.schedmd.com/squeue.html" target="_blank" rel="noopener">Slurm: squeue</a></li>
+          <li><a href="https://docs.seqera.io/nextflow/reports/" target="_blank" rel="noopener">Nextflow: Reports</a>
+          </li>
+        </ul>
+      </aside>
+    </section>
+    <section id="computer-outputs" class="step bio-compute" data-hud-title="Manage, curate and store the outputs"
+      data-caption-phrases="BAM|VCF|QC report|pipeline version|data curation|audit trail|approved report|storage|BAM-fil|VCF-fil|kvalitetsrapport|pipelineversjon|kuratering|revisjonsspor|sporbarhet|godkjent rapport|datalagring|tilgangskontroll|sikkerhetskopi"
+      data-x="-4200" data-y="-500" data-z="0" data-rotate-y="0">
+      <div class="slide-header">
+        <div class="eyebrow-container"><span class="eyebrow">Output records · 4 of 4</span></div>
+        <h2 class="slide-title"><span class="gradient-text">Manage, curate and store the outputs</span></h2>
+        <p class="slide-subtitle">Retain files, software versions, review decisions and the released report together.
         </p>
       </div>
       <div class="grid-sidebar">
-        <div class="code-window">
-          <div class="code-header">
-            <div class="code-dots">
-              <span class="code-dot red">
-              </span>
-              <span class="code-dot yellow">
-              </span>
-              <span class="code-dot green">
-              </span>
-            </div>
-            <span class="code-title">
-              [Example / filename]
-            </span>
-          </div>
-          <div class="code-body">
-            <pre><span class="tok-comment"># [Replace with code, a report excerpt or pseudocode]</span>
-<span class="tok-kw">[Step one]</span>  <span class="tok-str">[Input]</span>
-<span class="tok-fn">[Operation]</span> <span class="tok-val">[Parameter]</span>
-<span class="tok-tag">[Output]</span>    [Result]
-
-<span class="tok-warn">[Important condition or exception]</span></pre>
-          </div>
-        </div>
-        <div class="card highlight-amber">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [What to notice]
-          </div>
-          <div class="card-body">
-            [Explain the example in language appropriate for the audience.]
-            <ul class="card-list">
-              <li>
-                <strong>
-                  [Key point]:
-                </strong>
-                [Add one supporting sentence.]
-              </li>
-              <li>
-                <strong>
-                  [Second point]:
-                </strong>
-                [Add an example or implication.]
-              </li>
-              <li>
-                <strong>
-                  [Third point]:
-                </strong>
-                [Add a limitation or next step.]
-              </li>
-            </ul>
-          </div>
+        <pre class="bio-terminal"><code><span class="comment">run_042/</span>
+<span class="result">├── inputs/       FASTQ + sample sheet</span>
+<span class="result">├── results/      BAM + VCF + tables</span>
+<span class="result">├── qc/           quality summaries</span>
+<span class="result">├── logs/         versions + logs</span>
+<span class="result">├── review/       decisions + evidence</span>
+<span class="result">└── released/     approved report</span></code></pre>
+        <div>
+          <ol class="bio-compute-steps">
+            <li><strong>Manage:</strong> link outputs to the sample and analysis run.</li>
+            <li><strong>Curate:</strong> review quality and evidence; record decisions and who made them.</li>
+            <li><strong>Store:</strong> retain an approved, versioned record with controlled access and tested backups.
+            </li>
+          </ol>
         </div>
       </div>
-      <div class="callout info" style="margin-top: 18px;">
-        <span class="callout-icon">
-          💡
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Interpretation]
-          </strong>
-          [Explain what the output does and does not establish.]
+      <div class="callout info">
+        <div class="callout-content">Keep working files separate from the approved report and retained analysis record.
         </div>
       </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Manage, curate and store the outputs</h3>
+        <h4>Analysis record</h4>
+        <ul>
+          <li><code>inputs/</code> holds source FASTQ files and sample metadata. <code>results/</code> holds alignments,
+            candidate variants and other analysis outputs.</li>
+          <li><code>qc/</code> holds quality summaries. <code>logs/</code> holds execution messages and software
+            details. <code>review/</code> records curation decisions and supporting evidence.</li>
+          <li><code>released/</code> identifies the approved report version. The directory tree is schematic. Local
+            systems may store the same records in other places.</li>
+        </ul>
+        <h4>Curation and retention</h4>
+        <ul>
+          <li>Link each reviewed finding to its evidence, reviewer, date, software and reference versions, and report
+            version.</li>
+          <li>Keep working results separate from approved releases. Track later report changes with version history.
+          </li>
+          <li>Retention periods, access controls, backups and restoration checks follow local policy. HPC scratch
+            storage may be temporary.</li>
+        </ul>
+      </aside>
     </section>
-    <!-- SLIDE 11: Summary cards & category pills. Replace bracketed text; retain the classes for this layout. -->
-    <section id="summary" data-hud-title="Summary Cards" class="step" data-x="-2200" data-y="400" data-z="500"
-      data-rotate-y="245">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow green">
-            [Section label]
-          </span>
-          <span class="pill pill-green">
-            [Topic label]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Slide title]:
-          <span class="gradient-text">
-            [Main subject]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Add a short introduction or the question this slide addresses.]
-        </p>
-      </div>
-      <div class="grid-2">
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [1. Takeaway]
-          </div>
-          <div class="card-body">
-            [Write a short, specific conclusion and its practical implication.]
-          </div>
-        </div>
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [2. Takeaway]
-          </div>
-          <div class="card-body">
-            [Write a short, specific conclusion and its practical implication.]
-          </div>
-        </div>
-        <div class="card highlight-purple">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [3. Takeaway]
-          </div>
-          <div class="card-body">
-            [Write a short, specific conclusion and its practical implication.]
-          </div>
-        </div>
-        <div class="card highlight-green">
-          <div class="card-title">
-            <span class="icon">
-              ◆
-            </span>
-            [4. Takeaway]
-          </div>
-          <div class="card-body">
-            [Write a short, specific conclusion and its practical implication.]
-          </div>
-        </div>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
-        <span class="pill pill-cyan">
-          [Label 1]
-        </span>
-        <span class="pill pill-magenta">
-          [Label 2]
-        </span>
-        <span class="pill pill-purple">
-          [Label 3]
-        </span>
-        <span class="pill pill-green">
-          [Label 4]
-        </span>
-        <span class="pill pill-amber">
-          [Label 5]
-        </span>
-        <span class="pill pill-red">
-          [Label 6]
-        </span>
-      </div>
-      <div class="callout success" style="margin-top: 18px;">
-        <span class="callout-icon">
-          ✓
-        </span>
-        <div class="callout-content">
-          <strong>
-            [Next step]
-          </strong>
-          [Finish with a concrete action or question for discussion.]
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 12: Four-column decisions and paired callouts. Replace bracketed text. -->
-    <section id="decisions" data-hud-title="Four-Column Decisions" class="step" data-x="-1100" data-y="-1500"
-      data-z="200" data-rotate-y="285">
-      <div class="slide-header">
-        <div class="eyebrow-container">
-          <span class="eyebrow amber">
-            [Section label]
-          </span>
-          <span class="pill pill-amber">
-            [Decision / next steps]
-          </span>
-        </div>
-        <h2 class="slide-title">
-          [Decision title]:
-          <span class="gradient-text">
-            [Next steps]
-          </span>
-        </h2>
-        <p class="slide-subtitle">
-          [Introduce the options, responsibilities or actions to compare.]
-        </p>
-      </div>
-      <div class="grid-4">
-        <div class="card highlight-cyan">
-          <div class="card-title">
-            [Option 1]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this option or action in one short sentence.]
-            </p>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-cyan">
-                [Status]
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="card highlight-magenta">
-          <div class="card-title">
-            [Option 2]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this option or action in one short sentence.]
-            </p>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-magenta">
-                [Status]
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="card highlight-purple">
-          <div class="card-title">
-            [Option 3]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this option or action in one short sentence.]
-            </p>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-purple">
-                [Status]
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="card highlight-green">
-          <div class="card-title">
-            [Option 4]
-          </div>
-          <div class="card-body">
-            <p>
-              [Describe this option or action in one short sentence.]
-            </p>
-            <div style="margin-top: 14px;">
-              <span class="pill pill-green">
-                [Status]
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top: 20px;">
-        <div class="callout warning">
-          <span class="callout-icon">
-            ⚠️
-          </span>
-          <div class="callout-content">
-            <strong>
-              [Open question]
-            </strong>
-            [Describe the uncertainty or dependency to resolve.]
-          </div>
-        </div>
-        <div class="callout success">
-          <span class="callout-icon">
-            ✓
-          </span>
-          <div class="callout-content">
-            <strong>
-              [Agreed next step]
-            </strong>
-            [Name the action, owner and intended timing.]
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- SLIDE 13: Overview & discussion. Replace bracketed text; retain the classes for this layout. -->
-    <section id="overview" data-hud-title="Overview & Discussion" class="step" data-x="1200" data-y="1400" data-z="4800"
-      data-scale="5.2">
-      <div class="eyebrow-container" style="justify-content: center;">
-        <span class="eyebrow purple">
-          [Closing section]
-        </span>
-        <span class="pill pill-cyan">
-          [Questions & discussion]
-        </span>
-      </div>
-      <h2 class="slide-title">
-        [Discussion title]
-      </h2>
-      <p>
-        [Add a closing question or a brief invitation to discuss the topics below.]
-      </p>
+    <section id="overview" data-hud-title="Overview &amp; discussion"
+      data-caption-phrases="bioinformatics|bioinformatics workflow|FASTQ|TMB|HRD|MSI|SNV|copy number|gene fusion|annotation|HPC|Nextflow|bioinformatikk|bioinformatisk arbeidsflyt|sekvensering|kopitallsendring|genfusjon|annotering|oversikt|diskusjon"
+      class="step" data-x="1200" data-y="1400" data-z="4800" data-scale="5.2">
+      <h2 class="slide-title"><span class="gradient-text">Overview &amp; discussion</span></h2>
+      <p>Select a topic to revisit it. Press <strong>N</strong> for presenter notes and sources. The four computer
+        slides
+        contain optional implementation detail.</p>
       <div class="overview-grid">
-        <button class="overview-pill-btn" data-target="intro">
-          <span>
-            01 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 1 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="two-cards">
-          <span>
-            02 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 2 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="three-cards">
-          <span>
-            03 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 3 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="four-metrics">
-          <span>
-            04 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 4 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="comparison">
-          <span>
-            05 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 5 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="specifications">
-          <span>
-            06 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 6 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="two-perspectives">
-          <span>
-            07 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 7 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="workflow">
-          <span>
-            08 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 8 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="sidebar">
-          <span>
-            09 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 9 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="technical-example">
-          <span>
-            10 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 10 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="summary">
-          <span>
-            11 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 11 title]
-          </strong>
-        </button>
-        <button class="overview-pill-btn" data-target="decisions">
-          <span>
-            12 · [TOPIC]
-          </span>
-          <strong>
-            [Topic 12 title]
-          </strong>
-        </button>
+        <button class="overview-pill-btn" data-target="intro"><span>01</span>Bioinformatics in the specimen
+          journey</button>
+        <button class="overview-pill-btn" data-target="two-cards"><span>02</span>Different roles, shared
+          responsibility</button>
+        <button class="overview-pill-btn" data-target="three-cards"><span>03</span>The specimen sets the limits</button>
+        <button class="overview-pill-btn" data-target="four-metrics"><span>04</span>Sequencing produces short
+          reads</button>
+        <button class="overview-pill-btn" data-target="comparison"><span>05</span>Common analysis workflow</button>
+        <button class="overview-pill-btn" data-target="assay-comparison"><span>06</span>TMB and HRD: why assay results
+          differ</button>
+        <button class="overview-pill-btn" data-target="specifications"><span>07</span>Quality control and
+          filtering</button>
+        <button class="overview-pill-btn" data-target="two-perspectives"><span>08</span>Read mapping to the
+          reference</button>
+        <button class="overview-pill-btn" data-target="workflow"><span>09</span>Small variants: an SNV example</button>
+        <button class="overview-pill-btn" data-target="sidebar"><span>10</span>Copy number and fusion examples</button>
+        <button class="overview-pill-btn" data-target="technical-example"><span>11</span>Annotation and
+          curation</button>
+        <button class="overview-pill-btn" data-target="summary"><span>12</span>Clinical report and team handoff</button>
+        <button class="overview-pill-btn" data-target="computer-input"><span>13</span>Input review · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-transfer"><span>14</span>HPC transfer · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-pipeline"><span>15</span>Pipeline run · optional
+          detail</button>
+        <button class="overview-pill-btn" data-target="computer-outputs"><span>16</span>Output records · optional
+          detail</button>
       </div>
+      <aside class="speaker-notes" hidden>
+        <h3>Overview and discussion</h3>
+        <h4>Slide map</h4>
+        <ul>
+          <li>The buttons link to the 12 core content slides and four computer-workflow examples.</li>
+          <li>The computer examples use synthetic commands to show input review, HPC transfer, pipeline execution and
+            output curation.</li>
+        </ul>
+      </aside>
     </section>
   </main>
   <!-- ==========================================================================
@@ -1664,12 +1300,12 @@
   </script>
   <!-- Fallback if vendor path is not served directly (e.g. static /public or CDN) -->
   <script>
-    if (typeof impress === 'undefined') {
+    if (typeof impress !== 'function') {
       document.write('<script src="./public/vendor/impress.js"><\/script>');
     }
   </script>
   <script>
-    if (typeof impress === 'undefined') {
+    if (typeof impress !== 'function') {
       document.write('<script src="https://cdn.jsdelivr.net/gh/impress/impress.js@2.0.0/js/impress.js"><\/script>');
     }
   </script>
@@ -1723,6 +1359,147 @@
 
       var dots = Array.prototype.slice.call(dotsContainer.querySelectorAll('.hud-dot'));
 
+      // Move the original terminal into a modal top-layer dialog, preserving selection and scroll.
+      const terminalDialog = document.getElementById('terminal-dialog');
+      let expandedTerminal = null;
+      let lastTerminal = null;
+      const terminalKeys = new Set();
+
+      function collapseTerminal() {
+        if (!expandedTerminal) return;
+        const { frame, pane, button, marker } = expandedTerminal;
+        const top = pane.scrollTop;
+        const left = pane.scrollLeft;
+        terminalDialog.close();
+        marker.replaceWith(frame);
+        button.textContent = '⛶ Expand · E';
+        button.setAttribute('aria-expanded', 'false');
+        button.title = 'Expand terminal (E)';
+        expandedTerminal = null;
+        pane.scrollTop = top;
+        pane.scrollLeft = left;
+        button.focus({ preventScroll: true });
+      }
+
+      function toggleTerminal(frame) {
+        if (expandedTerminal) { collapseTerminal(); return; }
+        const pane = frame.querySelector('.bio-terminal-scroll');
+        const button = frame.querySelector('.terminal-expand');
+        const marker = document.createComment('Terminal position in slide');
+        const top = pane.scrollTop;
+        const left = pane.scrollLeft;
+        frame.before(marker);
+        expandedTerminal = { frame, pane, button, marker };
+        lastTerminal = frame;
+        button.textContent = '⛶ Collapse · E';
+        button.setAttribute('aria-expanded', 'true');
+        button.title = 'Collapse terminal (E or Esc)';
+        terminalDialog.setAttribute('aria-label', pane.getAttribute('aria-label'));
+        terminalDialog.append(frame);
+        terminalDialog.showModal();
+        pane.focus({ preventScroll: true });
+        pane.scrollTop = top;
+        pane.scrollLeft = left;
+      }
+
+      document.querySelectorAll('.bio-terminal-scroll').forEach(function (pane) {
+        const frame = document.createElement('div');
+        frame.className = 'terminal-frame';
+        pane.before(frame);
+        frame.append(pane);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'terminal-expand';
+        button.textContent = '⛶ Expand · E';
+        button.title = 'Expand terminal (E)';
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-controls', 'terminal-dialog');
+        frame.append(button);
+        frame.addEventListener('focusin', function () { lastTerminal = frame; });
+        button.addEventListener('click', function (event) {
+          event.stopPropagation();
+          toggleTerminal(frame);
+        });
+      });
+      terminalDialog.addEventListener('cancel', function (event) {
+        event.preventDefault();
+        collapseTerminal();
+      });
+      // Capture before impress.js: a modal terminal must not navigate the deck.
+      window.addEventListener('keydown', function (event) {
+        if (previousHandoffKeys.has(event.code)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        if (['ArrowLeft', 'PageUp'].includes(event.key) && isTitleSlideCurrent() && handoffStage > 0) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          previousHandoffKeys.add(event.code);
+          if (!event.repeat) resetTitleHandoff();
+          return;
+        }
+        if ([' ', 'ArrowRight', 'PageDown'].includes(event.key) && (isTitleSlideCurrent() || handoffBusy)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (!event.repeat) advancePresentation();
+          return;
+        }
+        if (document.getElementById('qscore-dialog').open) { event.stopImmediatePropagation(); return; }
+        if (document.getElementById('bio-notes').open) return;
+        const toggle = event.key.toLowerCase() === 'e' && !event.ctrlKey && !event.metaKey && !event.altKey;
+        if (expandedTerminal) {
+          terminalKeys.add(event.code);
+          event.stopImmediatePropagation();
+          if (toggle || event.key === 'Escape') {
+            event.preventDefault();
+            if (!event.repeat) collapseTerminal();
+          }
+        } else if (toggle) {
+          const focused = document.activeElement.closest('.terminal-frame');
+          const recent = lastTerminal?.closest('.step.active') ? lastTerminal : null;
+          const frame = focused || recent || document.querySelector('.step.active .terminal-frame');
+          if (!frame) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          terminalKeys.add(event.code);
+          if (!event.repeat) toggleTerminal(frame);
+        }
+      }, true);
+      // impress.js advances on keyup too; consume the release on the title slide.
+      window.addEventListener('keyup', function (event) {
+        if (previousHandoffKeys.has(event.code)) {
+          previousHandoffKeys.delete(event.code);
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        if ([' ', 'ArrowRight', 'PageDown'].includes(event.key) && (isTitleSlideCurrent() || handoffBusy)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+      window.addEventListener('keyup', function (event) {
+        if (expandedTerminal || terminalKeys.has(event.code)) {
+          terminalKeys.delete(event.code);
+          event.stopImmediatePropagation();
+        }
+      }, true);
+
+      // Keep terminal interaction local; impress.js listens for navigation on the document.
+      document.querySelectorAll('.bio-terminal-scroll').forEach(function (pane) {
+        ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'click'].forEach(function (type) {
+          pane.addEventListener(type, function (event) { event.stopPropagation(); }, { passive: true });
+        });
+        ['keydown', 'keyup'].forEach(function (type) {
+          pane.addEventListener(type, function (event) {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+              event.stopPropagation();
+            }
+          });
+        });
+      });
+
       // Click on inactive step navigates to it
       steps.forEach(function (step) {
         step.addEventListener('click', function (e) {
@@ -1745,6 +1522,7 @@
         var activeStep = event.target;
         var stepId = activeStep.id;
         var stepIndex = steps.indexOf(activeStep);
+        if (stepId === 'title' || stepId === 'intro') resetTitleHandoff();
 
         // Body class for overview mode
         if (stepId === 'overview') {
@@ -1774,9 +1552,70 @@
         });
       });
 
+      // The title slide uses two deliberate advances for the speaker handoff.
+      let handoffStage = 0;
+      let handoffBusy = false;
+      let zoomAnimationEnd = null;
+      const previousHandoffKeys = new Set();
+      const titleSlide = document.getElementById('title');
+      const titleZoomScene = titleSlide.querySelector('.title-zoom-scene');
+      function resetTitleHandoff() {
+        if (zoomAnimationEnd) {
+          titleZoomScene.removeEventListener('animationend', zoomAnimationEnd);
+          zoomAnimationEnd = null;
+        }
+        handoffStage = 0;
+        handoffBusy = false;
+        document.body.classList.remove('handoff-stage-one');
+        document.body.classList.remove('handoff-zoom-through');
+        btnNext.setAttribute('aria-label', 'Next slide');
+      }
+      function isTitleSlideCurrent() {
+        // impress.js exposes the current step through its `.active` class;
+        // its public API does not provide a currentStep() method.
+        return titleSlide.classList.contains('active') || document.body.classList.contains('impress-on-title');
+      }
+      function advancePresentation() {
+        if (handoffBusy) return;
+        if (!isTitleSlideCurrent()) { api.next(); return; }
+        if (handoffStage === 0) {
+          handoffStage = 1;
+          document.body.classList.add('handoff-stage-one');
+          btnNext.setAttribute('aria-label', 'Zoom through bioinformatics card to first content slide');
+          return;
+        }
+        handoffBusy = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          api.goto('intro', 0);
+          return;
+        }
+        const sceneRect = titleZoomScene.getBoundingClientRect();
+        const wordRect = titleSlide.querySelector('.intro-hero-subtitle strong').getBoundingClientRect();
+        const focusX = wordRect.left + wordRect.width / 2;
+        const focusY = wordRect.top + wordRect.height / 2;
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-x', `${((focusX - sceneRect.left) / sceneRect.width) * 100}%`);
+        titleZoomScene.style.setProperty('--handoff-zoom-origin-y', `${((focusY - sceneRect.top) / sceneRect.height) * 100}%`);
+        document.querySelectorAll('#presentation-hud .hud-brand, #presentation-hud .hud-top-right').forEach(function (panel) {
+          const panelRect = panel.getBoundingClientRect();
+          panel.style.setProperty('--handoff-panel-origin-x', `${focusX - panelRect.left}px`);
+          panel.style.setProperty('--handoff-panel-origin-y', `${focusY - panelRect.top}px`);
+        });
+        zoomAnimationEnd = function (event) {
+          if (event.target !== titleZoomScene || event.animationName !== 'handoff-title-zoom') return;
+          titleZoomScene.removeEventListener('animationend', zoomAnimationEnd);
+          zoomAnimationEnd = null;
+          api.goto('intro', 0);
+        };
+        titleZoomScene.addEventListener('animationend', zoomAnimationEnd);
+        document.body.classList.add('handoff-zoom-through');
+      }
+
       // HUD Button Listeners
-      btnPrev.addEventListener('click', function () { api.prev(); });
-      btnNext.addEventListener('click', function () { api.next(); });
+      btnPrev.addEventListener('click', function () {
+        if (isTitleSlideCurrent() && handoffStage > 0) resetTitleHandoff();
+        else api.prev();
+      });
+      btnNext.addEventListener('click', function () { advancePresentation(); });
       btnOverview.addEventListener('click', function () { api.goto('overview'); });
 
       // Toggle HUD visibility (H key or eye button)
@@ -1822,7 +1661,9 @@
           '• C: Toggle Norwegian live captions (browser speech recognition may use an online service)\n' +
           '• Click any card in 3D space: Fly camera to card\n' +
           '• Click dots on bottom bar: Quick jump to topic\n' +
-          '• F: Fullscreen mode'
+          '• F: Fullscreen mode\n' +
+          '• N: Presenter notes and sources\n' +
+          '• E: Expand / collapse the focused terminal (Esc also collapses)'
         );
       });
 
@@ -1846,6 +1687,320 @@
       api.init();
     });
   </script>
+
+  <dialog id="terminal-dialog" aria-label="Expanded terminal"></dialog>
+
+  <dialog id="bio-notes" aria-labelledby="bio-notes-title"><button class="hud-btn" type="button"
+      onclick="this.closest('dialog').close()">Close</button>
+    <h2 id="bio-notes-title">Presenter notes</h2>
+    <div id="bio-notes-content"></div>
+  </dialog>
+  <script>
+    document.addEventListener('keydown', function (event) {
+      const dialog = document.getElementById('bio-notes');
+      if (dialog.open) {
+        event.stopImmediatePropagation();
+        if (event.key === 'Escape' || event.key.toLowerCase() === 'n') { event.preventDefault(); dialog.close(); }
+        return;
+      }
+      if (event.key.toLowerCase() !== 'n' || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      const notes = document.querySelector('.step.active .speaker-notes');
+      document.getElementById('bio-notes-content').innerHTML = notes ? notes.innerHTML : '<p>Discussion and topic navigation.</p>';
+      dialog.showModal();
+    }, true);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('impress').dataset.transitionDuration = '0';
+  </script>
+
+  <dialog id="qscore-dialog" aria-labelledby="qscore-title">
+    <button type="button" class="hud-btn qscore-close">Close</button>
+    <h2 id="qscore-title">Phred quality scores and FASTQ characters</h2>
+    <p>For a Phred+33 FASTQ record, the ASCII code is <strong>Q + 33</strong>. The quality character encodes the
+      estimated probability that the corresponding base call is incorrect.</p>
+    <div class="qscore-formulas"><span><var>Q</var> = −10
+        log<sub>10</sub>(<var>P</var><sub>error</sub>)</span><span>ASCII = <var>Q</var> + 33</span></div>
+    <div class="qscore-table-wrap" tabindex="0" aria-label="Scrollable Phred quality score table">
+      <table class="qscore-table">
+        <thead>
+          <tr>
+            <th scope="col">Q score</th>
+            <th scope="col">P<sub>error</sub></th>
+            <th scope="col">Phred score</th>
+            <th scope="col">ASCII character</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">0</th>
+            <td>1</td>
+            <td>0</td>
+            <td><code>!</code> <span class="ascii-code">(33)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">1</th>
+            <td>0.794</td>
+            <td>1</td>
+            <td><code>&quot;</code> <span class="ascii-code">(34)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>0.631</td>
+            <td>2</td>
+            <td><code>#</code> <span class="ascii-code">(35)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>0.501</td>
+            <td>3</td>
+            <td><code>$</code> <span class="ascii-code">(36)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">4</th>
+            <td>0.398</td>
+            <td>4</td>
+            <td><code>%</code> <span class="ascii-code">(37)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">5</th>
+            <td>0.316</td>
+            <td>5</td>
+            <td><code>&amp;</code> <span class="ascii-code">(38)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">6</th>
+            <td>0.251</td>
+            <td>6</td>
+            <td><code>&#x27;</code> <span class="ascii-code">(39)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">7</th>
+            <td>0.2</td>
+            <td>7</td>
+            <td><code>(</code> <span class="ascii-code">(40)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">8</th>
+            <td>0.158</td>
+            <td>8</td>
+            <td><code>)</code> <span class="ascii-code">(41)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">9</th>
+            <td>0.126</td>
+            <td>9</td>
+            <td><code>*</code> <span class="ascii-code">(42)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">10</th>
+            <td>0.1</td>
+            <td>10</td>
+            <td><code>+</code> <span class="ascii-code">(43)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">11</th>
+            <td>0.0794</td>
+            <td>11</td>
+            <td><code>,</code> <span class="ascii-code">(44)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">12</th>
+            <td>0.0631</td>
+            <td>12</td>
+            <td><code>-</code> <span class="ascii-code">(45)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">13</th>
+            <td>0.0501</td>
+            <td>13</td>
+            <td><code>.</code> <span class="ascii-code">(46)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">14</th>
+            <td>0.0398</td>
+            <td>14</td>
+            <td><code>/</code> <span class="ascii-code">(47)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">15</th>
+            <td>0.0316</td>
+            <td>15</td>
+            <td><code>0</code> <span class="ascii-code">(48)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">16</th>
+            <td>0.0251</td>
+            <td>16</td>
+            <td><code>1</code> <span class="ascii-code">(49)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">17</th>
+            <td>0.02</td>
+            <td>17</td>
+            <td><code>2</code> <span class="ascii-code">(50)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">18</th>
+            <td>0.0158</td>
+            <td>18</td>
+            <td><code>3</code> <span class="ascii-code">(51)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">19</th>
+            <td>0.0126</td>
+            <td>19</td>
+            <td><code>4</code> <span class="ascii-code">(52)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">20</th>
+            <td>0.01</td>
+            <td>20</td>
+            <td><code>5</code> <span class="ascii-code">(53)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">21</th>
+            <td>0.00794</td>
+            <td>21</td>
+            <td><code>6</code> <span class="ascii-code">(54)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">22</th>
+            <td>0.00631</td>
+            <td>22</td>
+            <td><code>7</code> <span class="ascii-code">(55)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">23</th>
+            <td>0.00501</td>
+            <td>23</td>
+            <td><code>8</code> <span class="ascii-code">(56)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">24</th>
+            <td>0.00398</td>
+            <td>24</td>
+            <td><code>9</code> <span class="ascii-code">(57)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">25</th>
+            <td>0.00316</td>
+            <td>25</td>
+            <td><code>:</code> <span class="ascii-code">(58)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">26</th>
+            <td>0.00251</td>
+            <td>26</td>
+            <td><code>;</code> <span class="ascii-code">(59)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">27</th>
+            <td>0.002</td>
+            <td>27</td>
+            <td><code>&lt;</code> <span class="ascii-code">(60)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">28</th>
+            <td>0.00158</td>
+            <td>28</td>
+            <td><code>=</code> <span class="ascii-code">(61)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">29</th>
+            <td>0.00126</td>
+            <td>29</td>
+            <td><code>&gt;</code> <span class="ascii-code">(62)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">30</th>
+            <td>0.001</td>
+            <td>30</td>
+            <td><code>?</code> <span class="ascii-code">(63)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">31</th>
+            <td>7.94e-04</td>
+            <td>31</td>
+            <td><code>@</code> <span class="ascii-code">(64)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">32</th>
+            <td>6.31e-04</td>
+            <td>32</td>
+            <td><code>A</code> <span class="ascii-code">(65)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">33</th>
+            <td>5.01e-04</td>
+            <td>33</td>
+            <td><code>B</code> <span class="ascii-code">(66)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">34</th>
+            <td>3.98e-04</td>
+            <td>34</td>
+            <td><code>C</code> <span class="ascii-code">(67)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">35</th>
+            <td>3.16e-04</td>
+            <td>35</td>
+            <td><code>D</code> <span class="ascii-code">(68)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">36</th>
+            <td>2.51e-04</td>
+            <td>36</td>
+            <td><code>E</code> <span class="ascii-code">(69)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">37</th>
+            <td>2.00e-04</td>
+            <td>37</td>
+            <td><code>F</code> <span class="ascii-code">(70)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">38</th>
+            <td>1.58e-04</td>
+            <td>38</td>
+            <td><code>G</code> <span class="ascii-code">(71)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">39</th>
+            <td>1.26e-04</td>
+            <td>39</td>
+            <td><code>H</code> <span class="ascii-code">(72)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">40</th>
+            <td>1.00e-04</td>
+            <td>40</td>
+            <td><code>I</code> <span class="ascii-code">(73)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">41</th>
+            <td>7.94e-05</td>
+            <td>41</td>
+            <td><code>J</code> <span class="ascii-code">(74)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="qscore-footnote">The table shows Q scores 0–41 (ASCII 33–74). Actual sequencer output ranges and
+      quality-score distributions depend on platform and analysis settings. <a
+        href="https://www.drive5.com/usearch/manual/qscores.gif" target="_blank" rel="noopener">View the referenced
+        chart</a>.</p>
+  </dialog>
+
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('qscore-dialog');
+      document.querySelector('.qscore-open').addEventListener('click', function () { dialog.showModal(); });
+      document.querySelector('.qscore-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
   <!-- Norwegian live captions for the room display and shared screen -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
