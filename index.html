@@ -81,8 +81,8 @@
           <div class="hud-caption-controls">
             <button id="hud-btn-captions" class="hud-btn" type="button" aria-pressed="false"
               aria-label="Start Norsk live captions" title="Start Norsk live captions (C)">
-              <span aria-hidden="true">CC</span>
-              <span>Captions</span>
+              <!-- <span aria-hidden="true">CC</span> -->
+              <span>Enable Live Captions</span>
             </button>
             <label class="caption-language-control" for="caption-language-select">
               <span>Language</span>
@@ -2038,7 +2038,7 @@
       function setButtonState(isListening) {
         captionsButton.setAttribute('aria-pressed', String(isListening));
         captionsButton.classList.toggle('active', isListening);
-        captionsButton.querySelector('span:last-child').textContent = isListening ? 'Stop captions' : 'Captions';
+        captionsButton.querySelector('span:last-child').textContent = isListening ? 'Disable Live Captions' : 'Enable Live Captions';
         languageSelect.disabled = isListening;
         captionsButton.setAttribute('aria-label', (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions. ' + privacyHint);
         captionsButton.title = (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions (C). ' + privacyHint;
