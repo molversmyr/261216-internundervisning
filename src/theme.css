@@ -901,7 +901,8 @@ body.impress-on-overview .step:hover {
   border: 1px solid var(--border-subtle);
   font-size: 12.5px;
   color: var(--text-muted);
-  max-width: 260px;
+  width: fit-content;
+  max-width: min(205px, calc(100vw - 32px));
   text-align: right;
   line-height: 1.35;
   white-space: normal;
@@ -1592,6 +1593,18 @@ body.impress-on-overview .step:not(#overview):hover {
   color: var(--text-muted);
   font-size: 14px;
   text-align: center;
+}
+
+.assay-card.highlight-purple .assay-caption {
+  margin-top: 27px;
+}
+
+.assay-card.highlight-purple .assay-steps {
+  margin-top: 4px;
+}
+
+.assay-card.highlight-purple .assay-tags {
+  margin-top: 25px;
 }
 
 .bio-report {
