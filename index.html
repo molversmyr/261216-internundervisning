@@ -81,8 +81,8 @@
           <div class="hud-caption-controls">
             <button id="hud-btn-captions" class="hud-btn" type="button" aria-pressed="false"
               aria-label="Start Norsk live captions" title="Start Norsk live captions (C)">
-              <span aria-hidden="true">CC</span>
-              <span>Captions</span>
+              <!-- <span aria-hidden="true">CC</span> -->
+              <span>Enable Live Captions</span>
             </button>
             <label class="caption-language-control" for="caption-language-select">
               <span>Language</span>
@@ -2021,6 +2021,10 @@
       var captionMeasureCanvas = document.createElement('canvas');
       var captionMeasureContext = captionMeasureCanvas.getContext('2d');
       var privacyHint = 'Browser speech recognition may process microphone audio online.';
+      var RecognitionPhrase = window.SpeechRecognitionPhrase || window.webkitSpeechRecognitionPhrase;
+      var phraseHintsDisabled = false;
+      var phraseHintNoticeText = 'This speech recognition service does not support slide phrase hints. Continuing without hints.';
+      var phraseHintNoticeTimer = null;
       var braveCheck = Promise.resolve(false);
       var languageNames = {
         'nb-NO': 'Norsk',
@@ -2038,7 +2042,7 @@
       function setButtonState(isListening) {
         captionsButton.setAttribute('aria-pressed', String(isListening));
         captionsButton.classList.toggle('active', isListening);
-        captionsButton.querySelector('span:last-child').textContent = isListening ? 'Stop captions' : 'Captions';
+        captionsButton.querySelector('span:last-child').textContent = isListening ? 'Disable Live Captions' : 'Enable Live Captions';
         languageSelect.disabled = isListening;
         captionsButton.setAttribute('aria-label', (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions. ' + privacyHint);
         captionsButton.title = (isListening ? 'Stop ' : 'Start ') + selectedLanguageName() + ' live captions (C). ' + privacyHint;
@@ -2049,6 +2053,23 @@
         captionOutput.textContent = message;
         captionOutput.classList.add('is-message');
         captionOutput.hidden = false;
+      }
+
+      function showPhraseHintNotice() {
+        if (phraseHintNoticeTimer !== null) window.clearTimeout(phraseHintNoticeTimer);
+        showMessage(phraseHintNoticeText);
+        phraseHintNoticeTimer = window.setTimeout(function () {
+          phraseHintNoticeTimer = null;
+          if (!captionOutput.classList.contains('is-message') || captionOutput.textContent !== phraseHintNoticeText) return;
+
+          captionOutput.textContent = '';
+          captionOutput.classList.remove('is-message');
+          if (captionSentences.length || interimText) {
+            renderCaption();
+          } else {
+            captionOutput.hidden = true;
+          }
+        }, 2500);
       }
 
       function clearSilenceTimer() {
@@ -2145,6 +2166,8 @@
       }
 
       function renderCaption() {
+        if (captionOutput.classList.contains('is-message') && captionOutput.textContent === phraseHintNoticeText) return;
+
         var lines = captionSentences.slice(-2);
         if (interimText) lines = lines.concat(splitCaptionSentences(interimText));
         captionOutput.classList.remove('is-message');
@@ -2163,11 +2186,92 @@
         captionOutput.hidden = !captionOutput.textContent;
       }
 
+      var captionSafeAreaFrame = null;
+      var captionSafeAreaTimer = null;
+
+      function refreshCaptionSafeArea() {
+        var activeStep = document.querySelector('#impress .step.active');
+        var bottomHud = document.querySelector('#presentation-hud .hud-bottom-bar');
+        if (!activeStep || !bottomHud) return;
+
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        var viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+        var viewportUnit = Math.min(viewportWidth, viewportHeight) / 100;
+        var gap = Math.max(6, viewportUnit * 0.8);
+        var slideRect = activeStep.getBoundingClientRect();
+
+        var slideBottom = slideRect.bottom;
+        var hudTop = bottomHud.getBoundingClientRect().top;
+        var availableHeight = Math.max(0, hudTop - slideBottom - gap * 2);
+        var bottomOffset = Math.max(0, viewportHeight - hudTop + gap);
+        var verticalPadding = viewportUnit * 1.1 + 2;
+        var maxTwoLineFontSize = Math.max(0, (availableHeight - verticalPadding) / (1.18 * 2));
+        var preferredFontSize = viewportUnit * 2;
+
+        captionOutput.style.setProperty('--caption-safe-height', availableHeight + 'px');
+        captionOutput.style.setProperty('--caption-safe-bottom', bottomOffset + 'px');
+        captionOutput.style.setProperty('--caption-safe-font-size', Math.min(preferredFontSize, maxTwoLineFontSize) + 'px');
+
+        if (!captionOutput.hidden && !captionOutput.classList.contains('is-message') && captionOutput.textContent) {
+          renderCaption();
+        }
+      }
+
+      function scheduleCaptionSafeAreaUpdate(waitForSlideSettle) {
+        if (captionSafeAreaFrame !== null) window.cancelAnimationFrame(captionSafeAreaFrame);
+        captionSafeAreaFrame = window.requestAnimationFrame(function () {
+          captionSafeAreaFrame = null;
+          refreshCaptionSafeArea();
+        });
+
+        if (captionSafeAreaTimer !== null) window.clearTimeout(captionSafeAreaTimer);
+        if (waitForSlideSettle) {
+          var stage = document.getElementById('impress');
+          var transitionDuration = parseFloat(stage && stage.dataset.transitionDuration) || 1000;
+          captionSafeAreaTimer = window.setTimeout(function () {
+            captionSafeAreaTimer = null;
+            refreshCaptionSafeArea();
+          }, transitionDuration + 80);
+        }
+      }
+
+      document.addEventListener('impress:stepenter', function () {
+        scheduleCaptionSafeAreaUpdate(true);
+      });
+      window.addEventListener('resize', function () {
+        scheduleCaptionSafeAreaUpdate(false);
+      });
+      document.addEventListener('fullscreenchange', function () {
+        scheduleCaptionSafeAreaUpdate(true);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () {
+          scheduleCaptionSafeAreaUpdate(false);
+        });
+      }
+      scheduleCaptionSafeAreaUpdate(true);
+
       function clearRestartTimer() {
         if (restartTimer !== null) {
           window.clearTimeout(restartTimer);
           restartTimer = null;
         }
+      }
+
+      function getSlideCaptionPhrases(step) {
+        step = step || document.querySelector('#impress .step.active');
+        if (!step) return [];
+
+        var phraseList = step.getAttribute('data-caption-phrases') || '';
+        var seen = Object.create(null);
+        return phraseList.split('|').map(function (phrase) {
+          return phrase.trim();
+        }).filter(function (phrase) {
+          var key = phrase.toLocaleLowerCase();
+          if (!phrase || seen[key]) return false;
+          seen[key] = true;
+          return true;
+        }).slice(0, 100);
       }
 
       function detachAndStopRecognition(useAbort) {
@@ -2204,15 +2308,25 @@
         return;
       }
 
-      function scheduleRecognitionRestart() {
+      function scheduleRecognitionRestart(countAsFailure) {
         if (!listening || restartTimer !== null) return;
         restartTimer = window.setTimeout(function () {
           restartTimer = null;
           if (!listening) return;
-          restartFailures += 1;
+          if (countAsFailure !== false) restartFailures += 1;
           startRecognitionSession();
         }, 300);
       }
+
+      document.addEventListener('impress:stepenter', function (event) {
+        if (!listening || phraseHintsDisabled || !RecognitionPhrase || !event.target || !event.target.matches('#impress .step')) return;
+
+        // Phrase hints are fixed when a recognition session starts. Restart the
+        // session on slide changes so the next one receives the new slide's hints.
+        clearRestartTimer();
+        detachAndStopRecognition(true);
+        scheduleRecognitionRestart(false);
+      });
 
       function startRecognitionSession() {
         if (!listening || recognition) return;
@@ -2225,13 +2339,18 @@
         session.continuous = true;
         session.interimResults = true;
         session.maxAlternatives = 1;
+        if (!phraseHintsDisabled && 'phrases' in session && RecognitionPhrase) {
+          session.phrases = getSlideCaptionPhrases().map(function (phrase) {
+            return new RecognitionPhrase(phrase, 5.0);
+          });
+        }
         // Supported by newer Chromium browsers; Safari currently ignores this API option.
         if ('unspokenPunctuation' in session) session.unspokenPunctuation = true;
 
         session.onstart = function () {
           if (recognition !== session || !listening) return;
           restartFailures = 0;
-          if (captionOutput.classList.contains('is-message')) {
+          if (captionOutput.classList.contains('is-message') && captionOutput.textContent !== phraseHintNoticeText) {
             captionOutput.textContent = '';
             captionOutput.classList.remove('is-message');
             captionOutput.hidden = true;
@@ -2262,6 +2381,18 @@
         session.onerror = function (event) {
           if (recognition !== session || !listening) return;
           if (event.error === 'no-speech' || event.error === 'aborted') return;
+
+          if (event.error === 'phrases-not-supported') {
+            // Some browsers expose the phrases API but the selected recognition
+            // model cannot use contextual biasing. Retry without hints instead
+            // of stopping captions altogether.
+            phraseHintsDisabled = true;
+            clearRestartTimer();
+            detachAndStopRecognition(true);
+            // showPhraseHintNotice();
+            scheduleRecognitionRestart(false);
+            return;
+          }
 
           var messages = {
             'not-allowed': 'Microphone access was blocked. Allow microphone access for this page, then try again.',
