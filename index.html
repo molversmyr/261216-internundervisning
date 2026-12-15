@@ -2021,6 +2021,10 @@
       var captionMeasureCanvas = document.createElement('canvas');
       var captionMeasureContext = captionMeasureCanvas.getContext('2d');
       var privacyHint = 'Browser speech recognition may process microphone audio online.';
+      var RecognitionPhrase = window.SpeechRecognitionPhrase || window.webkitSpeechRecognitionPhrase;
+      var phraseHintsDisabled = false;
+      var phraseHintNoticeText = 'This speech recognition service does not support slide phrase hints. Continuing without hints.';
+      var phraseHintNoticeTimer = null;
       var braveCheck = Promise.resolve(false);
       var languageNames = {
         'nb-NO': 'Norsk',
@@ -2049,6 +2053,23 @@
         captionOutput.textContent = message;
         captionOutput.classList.add('is-message');
         captionOutput.hidden = false;
+      }
+
+      function showPhraseHintNotice() {
+        if (phraseHintNoticeTimer !== null) window.clearTimeout(phraseHintNoticeTimer);
+        showMessage(phraseHintNoticeText);
+        phraseHintNoticeTimer = window.setTimeout(function () {
+          phraseHintNoticeTimer = null;
+          if (!captionOutput.classList.contains('is-message') || captionOutput.textContent !== phraseHintNoticeText) return;
+
+          captionOutput.textContent = '';
+          captionOutput.classList.remove('is-message');
+          if (captionSentences.length || interimText) {
+            renderCaption();
+          } else {
+            captionOutput.hidden = true;
+          }
+        }, 2500);
       }
 
       function clearSilenceTimer() {
@@ -2145,6 +2166,8 @@
       }
 
       function renderCaption() {
+        if (captionOutput.classList.contains('is-message') && captionOutput.textContent === phraseHintNoticeText) return;
+
         var lines = captionSentences.slice(-2);
         if (interimText) lines = lines.concat(splitCaptionSentences(interimText));
         captionOutput.classList.remove('is-message');
@@ -2168,6 +2191,22 @@
           window.clearTimeout(restartTimer);
           restartTimer = null;
         }
+      }
+
+      function getSlideCaptionPhrases(step) {
+        step = step || document.querySelector('#impress .step.active');
+        if (!step) return [];
+
+        var phraseList = step.getAttribute('data-caption-phrases') || '';
+        var seen = Object.create(null);
+        return phraseList.split('|').map(function (phrase) {
+          return phrase.trim();
+        }).filter(function (phrase) {
+          var key = phrase.toLocaleLowerCase();
+          if (!phrase || seen[key]) return false;
+          seen[key] = true;
+          return true;
+        }).slice(0, 100);
       }
 
       function detachAndStopRecognition(useAbort) {
@@ -2204,15 +2243,25 @@
         return;
       }
 
-      function scheduleRecognitionRestart() {
+      function scheduleRecognitionRestart(countAsFailure) {
         if (!listening || restartTimer !== null) return;
         restartTimer = window.setTimeout(function () {
           restartTimer = null;
           if (!listening) return;
-          restartFailures += 1;
+          if (countAsFailure !== false) restartFailures += 1;
           startRecognitionSession();
         }, 300);
       }
+
+      document.addEventListener('impress:stepenter', function (event) {
+        if (!listening || phraseHintsDisabled || !RecognitionPhrase || !event.target || !event.target.matches('#impress .step')) return;
+
+        // Phrase hints are fixed when a recognition session starts. Restart the
+        // session on slide changes so the next one receives the new slide's hints.
+        clearRestartTimer();
+        detachAndStopRecognition(true);
+        scheduleRecognitionRestart(false);
+      });
 
       function startRecognitionSession() {
         if (!listening || recognition) return;
@@ -2225,13 +2274,18 @@
         session.continuous = true;
         session.interimResults = true;
         session.maxAlternatives = 1;
+        if (!phraseHintsDisabled && 'phrases' in session && RecognitionPhrase) {
+          session.phrases = getSlideCaptionPhrases().map(function (phrase) {
+            return new RecognitionPhrase(phrase, 5.0);
+          });
+        }
         // Supported by newer Chromium browsers; Safari currently ignores this API option.
         if ('unspokenPunctuation' in session) session.unspokenPunctuation = true;
 
         session.onstart = function () {
           if (recognition !== session || !listening) return;
           restartFailures = 0;
-          if (captionOutput.classList.contains('is-message')) {
+          if (captionOutput.classList.contains('is-message') && captionOutput.textContent !== phraseHintNoticeText) {
             captionOutput.textContent = '';
             captionOutput.classList.remove('is-message');
             captionOutput.hidden = true;
@@ -2262,6 +2316,18 @@
         session.onerror = function (event) {
           if (recognition !== session || !listening) return;
           if (event.error === 'no-speech' || event.error === 'aborted') return;
+
+          if (event.error === 'phrases-not-supported') {
+            // Some browsers expose the phrases API but the selected recognition
+            // model cannot use contextual biasing. Retry without hints instead
+            // of stopping captions altogether.
+            phraseHintsDisabled = true;
+            clearRestartTimer();
+            detachAndStopRecognition(true);
+            // showPhraseHintNotice();
+            scheduleRecognitionRestart(false);
+            return;
+          }
 
           var messages = {
             'not-allowed': 'Microphone access was blocked. Allow microphone access for this page, then try again.',
