@@ -2186,6 +2186,89 @@
         captionOutput.hidden = !captionOutput.textContent;
       }
 
+      var captionSafeAreaFrame = null;
+      var captionSafeAreaTimer = null;
+
+      function refreshCaptionSafeArea() {
+        var activeStep = document.querySelector('#impress .step.active');
+        var bottomHud = document.querySelector('#presentation-hud .hud-bottom-bar');
+        var topHud = document.querySelector('#presentation-hud .hud-top-bar');
+        if (!activeStep || !bottomHud) return;
+
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        var viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+        var viewportUnit = Math.min(viewportWidth, viewportHeight) / 100;
+        var gap = Math.max(6, viewportUnit * 0.8);
+        var slideRect = activeStep.getBoundingClientRect();
+
+        // Keep a small top margin while raising the card to free room below it.
+        var presentationRoot = document.getElementById('impress');
+        if (presentationRoot) {
+          var rootTop = parseFloat(window.getComputedStyle(presentationRoot).top);
+          var currentUpShift = Number.isFinite(rootTop) ? Math.max(0, viewportHeight / 2 - rootTop) : 0;
+          var unshiftedSlideTop = slideRect.top + currentUpShift;
+          var desiredUpShift = viewportUnit * 4;
+          var minimumTopMargin = viewportUnit * 2;
+          var safeUpShift = Math.max(0, Math.min(desiredUpShift, unshiftedSlideTop - minimumTopMargin));
+          document.documentElement.style.setProperty('--presentation-card-upshift', safeUpShift + 'px');
+          slideRect = activeStep.getBoundingClientRect();
+        }
+
+        var slideBottom = slideRect.bottom;
+        var hudTop = bottomHud.getBoundingClientRect().top;
+        var availableHeight = Math.max(0, hudTop - slideBottom - gap * 2);
+        var bottomOffset = Math.max(0, viewportHeight - hudTop + gap);
+        var verticalPadding = viewportUnit * 1.1 + 2;
+        var maxTwoLineFontSize = Math.max(0, (availableHeight - verticalPadding) / (1.18 * 2));
+        var preferredFontSize = viewportUnit * 2;
+
+        if (topHud) {
+          topHud.style.setProperty('--active-slide-center-y', ((slideRect.top + slideRect.bottom) / 2) + 'px');
+        }
+
+        captionOutput.style.setProperty('--caption-safe-height', availableHeight + 'px');
+        captionOutput.style.setProperty('--caption-safe-bottom', bottomOffset + 'px');
+        captionOutput.style.setProperty('--caption-safe-font-size', Math.min(preferredFontSize, maxTwoLineFontSize) + 'px');
+
+        if (!captionOutput.hidden && !captionOutput.classList.contains('is-message') && captionOutput.textContent) {
+          renderCaption();
+        }
+      }
+
+      function scheduleCaptionSafeAreaUpdate(waitForSlideSettle) {
+        if (captionSafeAreaFrame !== null) window.cancelAnimationFrame(captionSafeAreaFrame);
+        captionSafeAreaFrame = window.requestAnimationFrame(function () {
+          captionSafeAreaFrame = null;
+          refreshCaptionSafeArea();
+        });
+
+        if (captionSafeAreaTimer !== null) window.clearTimeout(captionSafeAreaTimer);
+        if (waitForSlideSettle) {
+          var stage = document.getElementById('impress');
+          var transitionDuration = parseFloat(stage && stage.dataset.transitionDuration) || 1000;
+          captionSafeAreaTimer = window.setTimeout(function () {
+            captionSafeAreaTimer = null;
+            refreshCaptionSafeArea();
+          }, transitionDuration + 80);
+        }
+      }
+
+      document.addEventListener('impress:stepenter', function () {
+        scheduleCaptionSafeAreaUpdate(true);
+      });
+      window.addEventListener('resize', function () {
+        scheduleCaptionSafeAreaUpdate(false);
+      });
+      document.addEventListener('fullscreenchange', function () {
+        scheduleCaptionSafeAreaUpdate(true);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () {
+          scheduleCaptionSafeAreaUpdate(false);
+        });
+      }
+      scheduleCaptionSafeAreaUpdate(true);
+
       function clearRestartTimer() {
         if (restartTimer !== null) {
           window.clearTimeout(restartTimer);

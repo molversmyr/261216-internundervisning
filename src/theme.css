@@ -34,6 +34,7 @@
   --font-sans:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  --presentation-card-upshift: 4vmin;
 }
 
 * {
@@ -143,6 +144,11 @@ body::after {
     border-color 0.5s ease,
     box-shadow 0.5s ease;
   cursor: pointer;
+}
+
+/* Raise the complete Impress canvas to make a larger caption strip below slides. */
+.impress-enabled #impress {
+  top: calc(50% - var(--presentation-card-upshift)) !important;
 }
 
 .step.active {
@@ -827,10 +833,18 @@ body.impress-on-overview .step:hover {
 
 /* Top Floating Header */
 .hud-top-bar {
+  position: fixed;
+  top: var(
+    --active-slide-center-y,
+    calc(50% - var(--presentation-card-upshift))
+  );
+  left: 0;
+  width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   padding: 16px 28px;
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
@@ -838,7 +852,7 @@ body.impress-on-overview .step:hover {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-top: 6px;
+  padding-top: 0;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -1036,24 +1050,25 @@ body.impress-on-overview .step:hover {
 }
 
 .live-caption-output {
+  box-sizing: border-box;
   position: fixed;
   z-index: 12000;
   left: 50%;
-  bottom: clamp(72px, 8vh, 120px);
-  width: min(84vw, 1500px);
-  max-height: 30vh;
-  min-height: 4em;
+  bottom: var(--caption-safe-bottom, 9vmin);
+  width: min(78vw, 88vmin);
+  max-height: var(--caption-safe-height, 8vmin);
+  min-height: 0;
   transform: translateX(-50%);
-  padding: clamp(14px, 1.6vw, 28px) clamp(20px, 2.4vw, 42px);
+  padding: 0.55vmin 1vmin;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 16px;
+  border-radius: 0.7vmin;
   background: rgba(5, 10, 20, 0.92);
-  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0.4vmin 1.4vmin rgba(0, 0, 0, 0.5);
   color: #fff;
   font-family: var(--font-sans, Inter, system-ui, sans-serif);
-  font-size: clamp(24px, 2.5vw, 44px);
+  font-size: var(--caption-safe-font-size, 2vmin);
   font-weight: 650;
-  line-height: 1.28;
+  line-height: 1.18;
   text-align: center;
   white-space: pre;
   overflow: hidden;
@@ -1065,9 +1080,9 @@ body.impress-on-overview .step:hover {
 }
 
 .live-caption-output.is-message {
-  width: min(82vw, 1000px);
-  padding: 14px 22px;
-  font-size: clamp(18px, 1.5vw, 26px);
+  width: min(78vw, 90vmin);
+  padding: 0.65vmin 1vmin;
+  font-size: 1.1vmin;
   font-weight: 500;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -1075,9 +1090,8 @@ body.impress-on-overview .step:hover {
 
 @media (max-width: 700px) {
   .live-caption-output {
-    bottom: 64px;
-    width: 92vw;
-    border-radius: 12px;
+    width: min(90vw, 90vmin);
+    border-radius: 1vmin;
   }
 }
 
