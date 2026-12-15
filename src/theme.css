@@ -146,7 +146,7 @@ body::after {
   cursor: pointer;
 }
 
-/* Raise the complete Impress canvas to make a larger caption strip below slides. */
+/* Keep every active slide on one shared center line, slightly above viewport center. */
 .impress-enabled #impress {
   top: calc(50% - var(--presentation-card-upshift)) !important;
 }
@@ -834,10 +834,7 @@ body.impress-on-overview .step:hover {
 /* Top Floating Header */
 .hud-top-bar {
   position: fixed;
-  top: var(
-    --active-slide-center-y,
-    calc(50% - var(--presentation-card-upshift))
-  );
+  top: calc(50% - var(--presentation-card-upshift));
   left: 0;
   width: 100%;
   display: flex;
